@@ -1,0 +1,49 @@
+---
+import { render } from "astro:content";
+import ProductLayout from "../../layouts/ProductLayout.astro";
+import SupportTabs from "../../components/SupportTabs.astro";
+import { getAppDocumentEntry, getCurrentAppEntry } from "../../utils/app";
+
+const appEntry = await getCurrentAppEntry(Astro.request);
+const app = appEntry.data;
+const userGuideEntry = await getAppDocumentEntry(appEntry.data.userGuide);
+const troubleshootingEntry = await getAppDocumentEntry(appEntry.data.troubleshooting);
+const { Content: UserGuideContent } = await render(userGuideEntry);
+const { Content: TroubleshootingContent } = await render(troubleshootingEntry);
+---
+
+<ProductLayout
+  productName={app.name}
+  productIcon={app.icon}
+  gumroadId={app.gumroadId}
+  xHandle={app.xHandle}
+  faviconPath={app.faviconPath}
+  ogImage={app.ogImagePath}
+  pageTitle="Help"
+  pageDescription={app.metaDescription}
+  currentURL={Astro.request.url}
+>
+  <div class="content-help | padded prose layout stack">
+    <SupportTabs currentURL={Astro.request.url} />
+    <h1>{app.name} Help</h1>
+
+    <section class="stack">
+      <h2>User Guide</h2>
+      <UserGuideContent />
+    </section>
+
+    <section class="stack">
+      <h2>Troubleshooting</h2>
+      <TroubleshootingContent />
+    </section>
+
+    <section class="stack">
+      <h2>Contact Us</h2>
+      <p>
+        For any feature requests or bug reports, drop us a message at{" "}
+        <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>. We'd love to hear
+        from you!
+      </p>
+    </section>
+  </div>
+</ProductLayout>

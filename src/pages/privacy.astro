@@ -1,0 +1,28 @@
+---
+import { render } from "astro:content";
+import ProductLayout from "../layouts/ProductLayout.astro";
+import SupportTabs from "../components/SupportTabs.astro";
+import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
+
+const appEntry = await getCurrentAppEntry(Astro.request);
+const privacyEntry = await getAppDocumentEntry(appEntry.data.privacy);
+const app = appEntry.data;
+const { Content } = await render(privacyEntry);
+---
+
+<ProductLayout
+  productName={app.name}
+  productIcon={app.icon}
+  gumroadId={app.gumroadId}
+  xHandle={app.xHandle}
+  faviconPath={app.faviconPath}
+  ogImage={app.ogImagePath}
+  pageTitle="Privacy"
+  pageDescription={app.metaDescription}
+  currentURL={Astro.request.url}
+>
+  <div class="content-help | padded prose layout stack">
+    <SupportTabs currentURL={Astro.request.url} />
+    <Content />
+  </div>
+</ProductLayout>

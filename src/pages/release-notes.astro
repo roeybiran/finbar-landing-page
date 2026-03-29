@@ -1,0 +1,37 @@
+---
+import Fallback from "../components/Fallback.astro";
+import ProductLayout from "../layouts/ProductLayout.astro";
+import SupportTabs from "../components/SupportTabs.astro";
+import { getCurrentAppEntry } from "../utils/app";
+import { getTextFile } from "../utils/s3";
+
+const appEntry = await getCurrentAppEntry(Astro.request);
+const content = await getTextFile(appEntry.id, `${appEntry.data.name}.html`);
+const app = appEntry.data;
+---
+
+<ProductLayout
+  productName={app.name}
+  productIcon={app.icon}
+  gumroadId={app.gumroadId}
+  xHandle={app.xHandle}
+  faviconPath={app.faviconPath}
+  ogImage={app.ogImagePath}
+  pageTitle="Release Notes"
+  pageDescription={app.metaDescription}
+  currentURL={Astro.request.url}
+>
+  <div class="padded layout stack">
+    <SupportTabs currentURL={Astro.request.url} />
+    <h1 class="sr-only">{app.name}: Release Notes</h1>
+  </div>
+  {
+    content ? (
+      <div class="release-notes | constrained padded prose" set:html={content} />
+    ) : (
+      <div class="release-notes | constrained padded prose">
+        <Fallback fallbackText="No release notes yet." />
+      </div>
+    )
+  }
+</ProductLayout>

@@ -1,0 +1,68 @@
+---
+interface Props {
+  currentURL: string;
+}
+
+const { currentURL } = Astro.props;
+const pathname = new URL(currentURL).pathname;
+const links = [
+  { href: "/help", label: "Help" },
+  { href: "/release-notes", label: "Release Notes" },
+  { href: "/privacy", label: "Privacy" },
+];
+---
+
+<nav class="support-tabs" aria-label="Support">
+  {
+    links.map(({ href, label }) => (
+      <a
+        class="support-tabs__link"
+        href={href}
+        aria-current={pathname === href ? "page" : undefined}
+      >
+        {label}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .support-tabs {
+    display: flex;
+    gap: var(--size-1);
+    padding: var(--size-1);
+    border: var(--border);
+    border-radius: var(--radius-3);
+    background: var(--ui-bg-alpha);
+    backdrop-filter: blur(10px);
+    inline-size: fit-content;
+  }
+
+  .support-tabs__link,
+  .support-tabs__link:visited {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: var(--size-1) var(--size-2);
+    border-radius: var(--radius-round);
+  }
+
+  .support-tabs__link[aria-current="page"] {
+    background: var(--ui-bg-active);
+    color: var(--text-primary);
+    font-weight: var(--bold);
+  }
+
+  .support-tabs__link:hover {
+    text-decoration: none;
+    background: var(--ui-bg-hover);
+    color: var(--text-primary);
+  }
+
+  @media (width < 540px) {
+    .support-tabs {
+      inline-size: 100%;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+  }
+</style>

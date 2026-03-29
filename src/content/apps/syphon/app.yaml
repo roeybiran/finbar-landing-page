@@ -1,0 +1,18 @@
+name: Syphon
+tagline: Fuzzy App Switching
+releaseDate: 2024-09-01
+icon: ./media/icon.png
+coverImage: ./media/cover.png
+purchasePolicy: One time purchase, no in–app purchases. Valid for 2 Macs.
+gumroadId: inkolq
+metaDescription: Syphon is an application and window switcher designed for keyboard enthusiasts.
+siteUrl: https://syphonapp.com
+downloadName: Syphon
+xHandle: roeybiran
+faviconPath: /syphon/favicon.ico
+ogImagePath: /syphon/og.jpg
+overview: syphon/overview
+userGuide: syphon/user-guide
+troubleshooting: syphon/troubleshooting
+privacy: syphon/privacy
+contactEmail: contact@syphonapp.com

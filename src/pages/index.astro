@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import ProductLayout from "../layouts/ProductLayout.astro";
+import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
+
+const appEntry = await getCurrentAppEntry(Astro.request);
+const overviewEntry = await getAppDocumentEntry(appEntry.data.overview);
+const app = appEntry.data;
+const { Content } = await render(overviewEntry);
+---
+
+<ProductLayout
+  productName={app.name}
+  productIcon={app.icon}
+  gumroadId={app.gumroadId}
+  xHandle={app.xHandle}
+  faviconPath={app.faviconPath}
+  ogImage={app.ogImagePath}
+  pageDescription={app.metaDescription}
+  currentURL={Astro.request.url}
+>
+  <div class="page-app | padded">
+    <div class="stack">
+      <div class="center intrinsic text">
+        <header class="app__header">
+          <h1 class="app__tagline">
+            <span class="sr-only">{app.name}: </span>
+            {app.tagline}
+          </h1>
+        </header>
+      </div>
+
+      <figure class="app__cover-wrapper | center intrinsic">
+        <Image
+          src={app.coverImage}
+          alt={app.name}
+          class="app__cover"
+        />
+      </figure>
+
+      {
+        app.reviews && (
+          <section class="center intrinsic">
+            <header class="sr-only">
+              <h2>Reviews</h2>
+            </header>
+            <div class="app-reviews | reel">
+              {app.reviews.map((review) => (
+                <div class="app-review">
+                  <blockquote>
+                    <p class="review__text">{review.text}</p>
+                  </blockquote>
+                  <footer class="review__cite">
+                    —{" "}
+                    <a href={review.url}>
+                      {review.reviewer}, <cite>{review.platform}</cite>
+                    </a>
+                  </footer>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <div class="app-content | prose layout">
+        <Content />
+      </div>
+
+      <div class="app__technicals">
+        <small class="app__purchase-policy">{app.purchasePolicy}</small>
+      </div>
+    </div>
+  </div>
+</ProductLayout>
