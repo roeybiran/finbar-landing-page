@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import ProductLayout from "../../layouts/ProductLayout.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
 import SupportTabs from "../../components/SupportTabs.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../../utils/app";
 
@@ -12,7 +12,7 @@ const { Content: UserGuideContent } = await render(userGuideEntry);
 const { Content: TroubleshootingContent } = await render(troubleshootingEntry);
 ---
 
-<ProductLayout
+<SiteLayout
   productName={app.name}
   productIcon={app.icon}
   gumroadId={app.gumroadId}
@@ -46,4 +46,4 @@ const { Content: TroubleshootingContent } = await render(troubleshootingEntry);
       </p>
     </section>
   </div>
-</ProductLayout>
+</SiteLayout>

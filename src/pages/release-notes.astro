@@ -1,6 +1,6 @@
 ---
 import Fallback from "../components/Fallback.astro";
-import ProductLayout from "../layouts/ProductLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 import SupportTabs from "../components/SupportTabs.astro";
 import { getCurrentAppEntry } from "../utils/app";
 import { getTextFile } from "../utils/s3";
@@ -10,7 +10,7 @@ const content = await getTextFile(appEntry.id, `${appEntry.data.name}.html`);
 const app = appEntry.data;
 ---
 
-<ProductLayout
+<SiteLayout
   productName={app.name}
   productIcon={app.icon}
   gumroadId={app.gumroadId}
@@ -34,4 +34,4 @@ const app = appEntry.data;
       </div>
     )
   }
-</ProductLayout>
+</SiteLayout>

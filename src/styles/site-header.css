@@ -1,58 +1,75 @@
 .site-header {
   border-block-end: var(--border);
-  padding-block: var(--bleed);
+  background: var(--app-bg);
+  position: sticky;
+  inset-block-start: 0;
 }
 
 .site-header__inner {
-  padding-inline: var(--bleed);
   display: flex;
-  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: var(--bleed);
-  line-height: var(--font-lineheight-0);
+  gap: var(--size-3);
+  padding: var(--size-2) var(--bleed);
 }
 
-.site-header__subtitle {
-  color: var(--text-secondary);
-}
-
-.site-header__leading {
+.site-header__section {
   display: flex;
+  align-items: center;
   gap: var(--size-2);
-  margin-inline-end: auto;
 }
 
-.site-header__avatar {
-  align-self: center;
-  inline-size: var(--size-7);
-  block-size: auto;
-  object-fit: contain;
-  background: var(--gradient-22);
+.site-header__section--leading {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.site-header__section--trailing {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.site-header__link,
+.site-header__link:visited {
+  display: flex;
+  align-items: center;
+  gap: var(--size-1);
+  font-size: var(--font-size-0);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.site-header__link--home {
+  font-size: var(--font-size-1);
+}
+
+.site-header__icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 0.375rem;
+}
+
+.site-header__link[aria-current="page"] {
+  font-weight: var(--bold);
+}
+
+.buy-button {
+  font-size: var(--font-size-0);
+  white-space: nowrap;
+  padding: var(--size-1) var(--size-2);
+  border: var(--border);
   border-radius: var(--radius-round);
-}
-
-.site-header__name,
-.site-header__name:visited {
+  border-color: var(--apl-blue);
+  background: var(--apl-blue);
   text-decoration: none;
-  color: var(--text-primary);
-  font-weight: var(--bold);
-}
 
-.site-header__name,
-.site-header_subtitle {
-  display: block;
-}
+  &,
+  &:visited {
+    color: white;
+  }
 
-.site-nav__list {
-  list-style: none;
-}
-
-.site-nav__link,
-.site-nav__link:visited {
-  color: var(--text-primary);
-  text-decoration: none;
-}
-
-.site-nav__link[aria-current="page"] {
-  font-weight: var(--bold);
+  &:hover {
+    text-decoration: none;
+    background-color: var(--apl-blue-hover);
+  }
 }

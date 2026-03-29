@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import ProductLayout from "../layouts/ProductLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 import SupportTabs from "../components/SupportTabs.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
 
@@ -10,7 +10,7 @@ const app = appEntry.data;
 const { Content } = await render(privacyEntry);
 ---
 
-<ProductLayout
+<SiteLayout
   productName={app.name}
   productIcon={app.icon}
   gumroadId={app.gumroadId}
@@ -25,4 +25,4 @@ const { Content } = await render(privacyEntry);
     <SupportTabs currentURL={Astro.request.url} />
     <Content />
   </div>
-</ProductLayout>
+</SiteLayout>

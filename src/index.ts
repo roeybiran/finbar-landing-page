@@ -1,3 +1,5 @@
+import type { SchemaContext } from "astro:content";
+
 export const appSlugs = ["finbar", "syphon"] as const;
 
 export type AppSlug = (typeof appSlugs)[number];
@@ -6,14 +8,22 @@ export function appIdFromEntry(entry: string) {
   return entry.split("/")[0] as AppSlug;
 }
 
+export function toAppSlug(value: string) {
+  if (isAppSlug(value)) {
+    return value;
+  }
+
+  throw new Error(`Invalid app slug: ${value}`);
+}
+
 export function createAppSchema(
-  z: typeof import("astro:content").z,
-  image: () => unknown
+  z: typeof import("astro/zod").z,
+  image: SchemaContext["image"]
 ) {
   const appReviewSchema = z.object({
     text: z.string(),
     reviewer: z.string(),
-    url: z.string().url(),
+    url: z.url(),
     platform: z.string(),
     rating: z.number().optional(),
   });
@@ -27,7 +37,7 @@ export function createAppSchema(
     purchasePolicy: z.string(),
     gumroadId: z.string(),
     metaDescription: z.string(),
-    siteUrl: z.string().url(),
+    siteUrl: z.url(),
     downloadName: z.string(),
     xHandle: z.string(),
     faviconPath: z.string(),
@@ -36,7 +46,7 @@ export function createAppSchema(
     userGuide: z.string(),
     troubleshooting: z.string(),
     privacy: z.string(),
-    contactEmail: z.string().email(),
+    contactEmail: z.email(),
     reviews: z.array(appReviewSchema).optional(),
   });
 }

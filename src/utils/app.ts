@@ -12,7 +12,7 @@ function getRequestHost(request: Request) {
   const hostHeader = request.headers.get("host");
   const rawHost = forwardedHost ?? hostHeader ?? requestUrl.host;
 
-  return rawHost.split(",")[0].trim().toLowerCase();
+  return rawHost.split(",")[0]?.trim().toLowerCase() ?? requestUrl.host.toLowerCase();
 }
 
 function getRequestPort(request: Request) {
@@ -57,7 +57,11 @@ export async function getCurrentAppEntry(request: Request) {
   }
 
   if (isLocalHost(requestHostname)) {
-    const portApp = devAppsByPort[getRequestPort(request)];
+    const requestPort = getRequestPort(request);
+    const portApp =
+      requestPort in devAppsByPort
+        ? devAppsByPort[requestPort as keyof typeof devAppsByPort]
+        : undefined;
 
     if (portApp) {
       const portEntry = await getEntry("apps", portApp);

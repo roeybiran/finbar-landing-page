@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { render } from "astro:content";
-import ProductLayout from "../layouts/ProductLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
 
 const appEntry = await getCurrentAppEntry(Astro.request);
@@ -10,7 +10,7 @@ const app = appEntry.data;
 const { Content } = await render(overviewEntry);
 ---
 
-<ProductLayout
+<SiteLayout
   productName={app.name}
   productIcon={app.icon}
   gumroadId={app.gumroadId}
@@ -73,4 +73,4 @@ const { Content } = await render(overviewEntry);
       </div>
     </div>
   </div>
-</ProductLayout>
+</SiteLayout>

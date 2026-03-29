@@ -1,11 +1,12 @@
 import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import path from "node:path";
-import type { ProductSlug } from "../index";
+import { toAppSlug } from "../index";
 
 let s3Client: S3Client | undefined;
 let bucketName: string | undefined;
 
-async function getFile(slug: ProductSlug, filename: string) {
+async function getFile(slug: string, filename: string) {
+  const appSlug = toAppSlug(slug);
   const {
     S3_BUCKET_NAME,
     S3_ACCESS_KEY_ID,
@@ -38,7 +39,7 @@ async function getFile(slug: ProductSlug, filename: string) {
 
   const command = new GetObjectCommand({
     Bucket: bucketName,
-    Key: path.join("apps", slug, filename),
+    Key: path.join("apps", appSlug, filename),
   });
 
   const response = await s3Client.send(command);
@@ -54,14 +55,14 @@ async function getFile(slug: ProductSlug, filename: string) {
 }
 
 export async function getBinaryFile(
-  slug: ProductSlug,
+  slug: string,
   filename: string,
   downloadFilename = filename
 ) {
   const { body, size } = await getFile(slug, filename);
-  const buffer = await body.transformToByteArray();
+  const file = Uint8Array.from(await body.transformToByteArray());
 
-  return new Response(buffer, {
+  return new Response(file, {
     status: 200,
     headers: {
       "Content-Type": "application/octet-stream",
@@ -71,7 +72,7 @@ export async function getBinaryFile(
   });
 }
 
-export async function getTextFile(slug: ProductSlug, filename: string) {
+export async function getTextFile(slug: string, filename: string) {
   try {
     const { body } = await getFile(slug, filename);
 
@@ -81,7 +82,7 @@ export async function getTextFile(slug: ProductSlug, filename: string) {
   }
 }
 
-export async function getLatestDMG(slug: ProductSlug, downloadName: string) {
+export async function getLatestDMG(slug: string, downloadName: string) {
   const xmlContent = await getTextFile(slug, "appcast.xml");
 
   if (!xmlContent) {
