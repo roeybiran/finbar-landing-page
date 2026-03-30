@@ -1,5 +1,11 @@
 name: Syphon
 tagline: Beautiful and Fast App Switcher 
+intro: >-
+  **Syphon** is a switcher for apps and windows designed for keyboard
+  enthusiasts. Simply pop up Syphon, type a few characters (ideally just one),
+  activate whatever you need, and get back to work. Engineered with performance
+  and keyboard usage in mind, you're guaranteed to switch to the app you need
+  extremely quickly — even if you have hundreds open.
 releaseDate: 2024-09-01
 icon: ./media/icon.png
 coverImage: ./media/cover.png

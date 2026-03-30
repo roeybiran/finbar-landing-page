@@ -1,5 +1,3 @@
-**Finbar** reimagines the Mac's built–in menu bar search with awesome features such as fuzzy filtering, recents, and rule-based filtering system, without sacrificing an ounce of speed. With Finbar, you'll unlock the menu bar's true potential as a native, ubiquitous command palette.
-
 <div class="features full-width">
 
 ## Features

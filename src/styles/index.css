@@ -72,6 +72,15 @@
   color: var(--text-secondary);
 }
 
+.content--intro {
+  padding-block-end: 0;
+}
+
+.content--intro p {
+  font-size: var(--font-size-4);
+  line-height: var(--font-lineheight-3);
+}
+
 .content--overview img {
   border-radius: var(--radius-1);
 }
@@ -80,11 +89,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space);
-}
-
-.content--overview > p:first-child {
-  font-size: var(--font-size-4);
-  line-height: var(--font-lineheight-3);
 }
 
 .content--overview h3 {

@@ -1,5 +1,3 @@
-**Syphon** is a switcher for apps and windows designed for keyboard enthusiasts. Simply pop up Syphon, type a few characters (ideally just one), activate whatever you need, and get back to work. Engineered with performance and keyboard usage in mind, you're guaranteed to switch to the app you need extremely quickly — even if you have hundreds open.
-
 On the surface, Syphon maintains a similar look–and–feel to the Mac's built–in app switcher, but allows you to gradually unsheathe its powers. For example, you control whether the search field is always shown or only while typing; or whether to separate hidden apps and minimized windows, and you can use Syphon exclusively for window or app switching — or both.
 
 <div class="features full-width">
