@@ -45,7 +45,6 @@ const extraFeatures = await Promise.all(
   productName={app.name}
   productIcon={app.icon}
   xHandle={app.xHandle}
-  faviconPath={app.faviconPath}
   ogImage={app.ogImagePath}
   pageDescription={app.metaDescription}
   currentURL={Astro.request.url}
@@ -92,7 +91,7 @@ const extraFeatures = await Promise.all(
           <h2 class="reviews__title">Reviews</h2>
         </header>
         <div class="reviews__viewport">
-          <div class="reviews__list | reel" data-reel-marquee>
+          <div class="reviews__list | reel" data-marquee>
             {app.reviews.map((review) => (
               <article class="review">
                 <blockquote class="review__quote">
@@ -146,4 +145,4 @@ const extraFeatures = await Promise.all(
   }
 </SiteLayout>
 
-<script src="../scripts/reel-marquee.ts"></script>
+<script src="../scripts/marquee.ts"></script>

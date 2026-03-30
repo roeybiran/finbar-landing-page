@@ -15,11 +15,11 @@
   }
 }
 
-.reel--marquee {
+.marquee {
   inline-size: max-content;
   overflow: visible;
   scroll-snap-type: none;
-  animation: reel-marquee 24s linear infinite;
+  animation: marquee 24s linear infinite;
   will-change: transform;
 
   > * {
@@ -28,12 +28,12 @@
   }
 }
 
-.reel--marquee:hover,
-.reel--marquee:focus-within {
+.marquee:hover,
+.marquee:focus-within {
   animation-play-state: paused;
 }
 
-@keyframes reel-marquee {
+@keyframes marquee {
   from {
     transform: translateX(0);
   }
@@ -46,7 +46,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reel--marquee {
+  .marquee {
     animation: none;
   }
 }

@@ -14,7 +14,6 @@ metaDescription: Syphon is an application and window switcher designed for keybo
 siteUrl: https://syphonapp.com
 downloadName: Syphon
 xHandle: roeybiran
-faviconPath: /syphon/favicon.ico
 ogImagePath: /syphon/og.jpg
 overview: syphon/overview
 help: syphon/help

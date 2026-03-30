@@ -46,7 +46,6 @@ export function createAppSchema(
     siteUrl: z.url(),
     downloadName: z.string(),
     xHandle: z.string(),
-    faviconPath: z.string(),
     ogImagePath: z.string(),
     overview: z.string(),
     help: z.string(),

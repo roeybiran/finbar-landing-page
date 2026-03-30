@@ -13,7 +13,6 @@ metaDescription: Finbar is a Mac app for supercharged menu bar searching.
 siteUrl: https://finbarapp.com
 downloadName: Finbar
 xHandle: roeybiran
-faviconPath: /finbar/favicon.ico
 ogImagePath: /finbar/og.jpg
 overview: finbar/overview
 help: finbar/help

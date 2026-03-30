@@ -24,7 +24,9 @@ const { productName, productIcon } = Astro.props;
       </a>
     </div>
     <div class="site-header__section site-header__section--trailing">
-      <a class="site-header__link" href="/help">Support</a>
+      <a class="site-header__link site-header__link--secondary" href="/help">
+        Support
+      </a>
     </div>
   </div>
 </nav>
@@ -74,12 +76,17 @@ const { productName, productIcon } = Astro.props;
   }
 
   .site-header__link--home {
+    gap: var(--size-2);
     font-size: var(--font-size-fluid-1);
   }
 
+  .site-header__link--secondary,
+  .site-header__link--secondary:visited {
+    font-size: var(--font-size-0);
+  }
+
   .site-header__icon {
-    inline-size: var(--size-6);
-    block-size: var(--size-6);
-    border-radius: var(--app-icon-radius);
+    inline-size: var(--size-5);
+    block-size: var(--size-5);
   }
 </style>

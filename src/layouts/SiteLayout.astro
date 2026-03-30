@@ -11,7 +11,6 @@ interface Props {
   productName: string;
   productIcon: ImageMetadata;
   xHandle: string;
-  faviconPath: string;
   pageTitle?: string;
   pageDescription: string;
   currentURL: string;
@@ -22,7 +21,6 @@ const {
   productName,
   productIcon,
   xHandle,
-  faviconPath,
   pageTitle,
   pageDescription,
   currentURL,
@@ -39,7 +37,6 @@ const composedTitle = pageTitle ? `${productName}: ${pageTitle}` : productName;
     pageDescription={pageDescription}
     ogImage={ogImage}
     currentURL={currentURL}
-    faviconPath={faviconPath}
   />
   <body>
     <SiteHeader
