@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import CTAButton from "../components/CTAButton.astro";
+import { marked } from "marked";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
@@ -12,6 +14,7 @@ const { Content } = await render(overviewEntry);
 const latestDownload = await getLatestAppDownload(appEntry.id);
 const buyLink = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
 const downloadLink = "/download";
+const extraFeatures = app.extraFeatures ?? [];
 ---
 
 <SiteLayout
@@ -24,6 +27,13 @@ const downloadLink = "/download";
   currentURL={Astro.request.url}
 >
   <header class="hero">
+    <figure class="hero__cover-wrapper">
+      <Image
+        src={app.coverImage}
+        alt={`${app.name} screenshot`}
+        class="hero__cover"
+      />
+    </figure>
     <div class="hero__content">
       <h1 class="hero__tagline">
         {app.tagline}
@@ -37,15 +47,44 @@ const downloadLink = "/download";
       <div class="app__technicals">
         <small class="app__purchase-policy">
           One time purchase, for 2 Macs.
-          {latestDownload.minimumSystemVersion && ` macOS ${latestDownload.minimumSystemVersion}+.`}
+          {
+            latestDownload.minimumSystemVersion &&
+              ` macOS ${latestDownload.minimumSystemVersion}+.`
+          }
         </small>
       </div>
     </div>
   </header>
 
-  <div class="app__content | prose prose--layout">
+  <section class="content content--overview | prose prose--layout">
     <Content />
-  </div>
+  </section>
+
+  {
+    extraFeatures.length > 0 && (
+      <section class="extra-features">
+        <header class="extra-features__header">
+          <h3>Even More</h3>
+        </header>
+        <div class="extra-features__content">
+          {extraFeatures.map((feature) => (
+            <article class="extra-feature">
+              <header>
+                <Image
+                  class="extra-feature__icon"
+                  src={feature.image}
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>{feature.title}</span>
+              </header>
+              <p set:html={String(marked.parseInline(feature.content))} />
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   {
     app.reviews && (
@@ -75,32 +114,58 @@ const downloadLink = "/download";
 
 <style>
   .hero {
-    display: flex;
-    block-size: 100lvb;
-    align-items: center;
+    display: grid;
+    block-size: calc(100lvb - var(--site-header-height));
     justify-content: center;
-    padding-inline: var(--page-padding-inline);
+
+    > * {
+      grid-area: 1/1;
+    }
   }
 
   .hero__content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space);
-  }
+    /* block-size: 50%; */
+    translate: 0 -25%;
+    align-self: flex-end;
 
-  .hero__tagline {
-    text-align: center;
-    max-inline-size: var(--size-header-1);
-    line-height: var(--font-lineheight-0);
-    font-size: var(--font-size-fluid-3);
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
     justify-content: center;
-    gap: var(--size-2);
+    align-items: flex-end;
+    align-content: flex-end;
+    gap: var(--space);
+
+    .hero__tagline {
+      text-align: center;
+      max-inline-size: var(--size-header-1);
+      line-height: var(--font-lineheight-0);
+      font-size: var(--font-size-fluid-3);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--size-2);
+    }
+  }
+
+  .hero__cover-wrapper {
+    min-block-size: 0;
+    min-inline-size: 0;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--app-bg) 30%, transparent 40%);
+    }
+  }
+
+  .hero__cover {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
   }
 
   .app__technicals {
@@ -141,26 +206,26 @@ const downloadLink = "/download";
     font-size: var(--font-size-0);
   }
 
-  .app__content :global(img) {
+  .content--overview :global(img) {
     border-radius: var(--radius-1);
   }
 
-  .app__content :global(.gallery) {
+  .content--overview :global(.gallery) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space);
   }
 
-  .app__content > :global(p):first-child {
+  .content--overview > :global(p):first-child {
     font-size: var(--font-size-4);
     line-height: var(--font-lineheight-3);
   }
 
-  .app__content :global(h3) {
+  .content--overview :global(h3) {
     font-size: var(--font-size-3);
   }
 
-  .app__content :global(.footnotes) {
+  .content--overview :global(.footnotes) {
     border-block-start: var(--border);
     margin-block-start: var(--size-10);
     padding-block-start: var(--size-2);
@@ -168,11 +233,11 @@ const downloadLink = "/download";
     color: var(--text-secondary);
   }
 
-  .app__content :global(#features) {
+  .content--overview :global(#features) {
     display: none;
   }
 
-  .app__content :global(.features) {
+  .content--overview :global(.features) {
     margin-inline: auto;
     max-inline-size: var(--app-features-max-inline-size);
     display: flex;
@@ -181,14 +246,51 @@ const downloadLink = "/download";
     gap: var(--space);
   }
 
-  .app__content :global(.feature) {
+  .content--overview :global(.feature) {
     flex: 0 1 var(--size-content-2);
     border-radius: var(--card-radius);
     padding: var(--space-xl);
     background: var(--app-bg-subtle);
   }
 
-  .app__content :global(.feature p) {
+  .extra-features__header {
+    text-align: center;
+  }
+
+  .extra-features__content {
+    padding: var(--space);
+    margin-inline: auto;
+    max-inline-size: var(--app-features-max-inline-size);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space);
+  }
+
+  .extra-feature {
+    flex: 0 1 var(--size-content-2);
+    border-radius: var(--card-radius);
+    padding: var(--space);
+    background: var(--app-bg-subtle);
+    display: grid;
+    align-content: start;
+  }
+
+  .extra-feature header {
+    font-size: var(--font-size-1);
+    display: flex;
+    align-items: center;
+    gap: var(--size-2);
+  }
+
+  .extra-feature__icon {
+    inline-size: var(--size-5);
+    block-size: var(--size-5);
+    flex: none;
+    display: block;
+  }
+
+  .extra-feature p {
     color: var(--text-secondary);
   }
 </style>

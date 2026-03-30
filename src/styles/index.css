@@ -1,4 +1,12 @@
 @import url(./_reset.css);
+@import url(./utilities/sr-only.css);
+@import url(./utilities/center.css);
+@import url(./utilities/cluster.css);
+@import url(./utilities/reel.css);
+@import url(./utilities/stack.css);
+@import url(./utilities/constrained.css);
+@import url(./utilities/prose.css);
+@import url(./utilities/content.css);
 
 /* 1 => App background
 2 => Subtle background
@@ -151,6 +159,8 @@
   --ui-bg-alpha: var(--gray-a3);
   --ui-bg-hover-alpha: var(--gray-a4);
 
+  --site-header-height: var(--size-8);
+
   color-scheme: dark;
   scroll-behavior: smooth;
   font-family: Inter, var(--font-system-ui);
@@ -183,71 +193,6 @@ kbd {
   background: var(--ui-bg);
 }
 
-.sr-only:not(:focus):not(:active) {
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  height: var(--border-size-1);
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: var(--border-size-1);
-}
-
-.center {
-  margin-inline: auto;
-}
-
-.center.intrinsic {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.cluster {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--cluster-space, var(--space));
-  justify-content: var(--cluster-justify, flex-start);
-  align-items: var(--cluster-align, center);
-  list-style: none;
-}
-
-.reel {
-  display: grid;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  grid-auto-flow: column;
-  grid-auto-columns: min(100%, var(--reel-item-size, auto));
-  gap: var(--reel-gap, var(--space));
-  justify-content: flex-start;
-
-  > * {
-    min-inline-size: 0;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-  }
-}
-
-.stack {
-  > * {
-    margin-block: 0;
-  }
-
-  > * + * {
-    margin-block-start: var(--space);
-  }
-}
-
-.padded {
-  padding: var(--space);
-}
-
-.constrained {
-  max-width: var(--layout-max-inline-size);
-  margin-inline: auto;
-}
-
 :root,
 html,
 body {
@@ -259,139 +204,35 @@ body {
   grid-template-rows: auto 1fr auto;
 }
 
-:where(h1, h2, h3, h4, h5, h6) {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   line-height: var(--font-lineheight-1);
 }
 
-:where(h1) {
+h1 {
   font-size: var(--font-size-6);
   max-inline-size: var(--size-header-1);
   line-height: var(--font-lineheight-1);
 }
 
-:where(h2) {
+h2 {
   font-size: var(--font-size-4);
   max-inline-size: var(--size-header-2);
 }
 
-:where(h3) {
+h3 {
   font-size: var(--font-size-4);
 }
 
-:where(h3, h4, h5, h6) {
+h3,
+h4,
+h5,
+h6 {
   max-inline-size: var(--size-header-3);
-}
-
-.prose {
-  > * + * {
-    margin-block-start: var(--space);
-  }
-
-  > * + :where(h1, h2, h3, h4, h5, h6) {
-    margin-block-start: calc(2 * var(--space));
-  }
-
-  :where(h1, h2, h3, h4, h5, h6) + * {
-    margin-block-start: var(--size-2);
-  }
-
-  :where(table, pre) {
-    margin-block-start: var(--space);
-  }
-
-  ul,
-  ol {
-    padding-inline-start: var(--size-5);
-    list-style-position: outside;
-  }
-
-  ul {
-    list-style-type: disc;
-  }
-
-  ol {
-    list-style-type: decimal;
-  }
-
-  li {
-    text-wrap: pretty;
-  }
-
-  :where(h1) {
-    font-size: var(--font-size-4);
-  }
-
-  :where(h2) {
-    font-size: var(--font-size-5);
-  }
-
-  :where(h3) {
-    font-size: var(--font-size-3);
-  }
-
-  table {
-    border-collapse: collapse;
-  }
-
-  th {
-    background-color: var(--ui-bg);
-  }
-
-  th,
-  td {
-    border: var(--border);
-    padding: var(--size-2);
-    vertical-align: baseline;
-  }
-
-  code {
-    font-family: var(--font-monospace-code);
-    word-wrap: normal;
-  }
-}
-
-.prose--layout {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, min(var(--size-content-3), 100%)) 1fr;
-
-  > * {
-    grid-column: 2;
-  }
-
-  > :where(
-    img,
-    figure,
-    iframe,
-    .full,
-    .wp-video,
-    .paragraph-img-wrapper,
-    .full-width
-  ) {
-    inline-size: 100%;
-    grid-column: 1/-1;
-  }
-
-  .paragraph-img-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .paragraph-img-wrapper img {
-    inline-size: 100%;
-    object-fit: contain;
-    max-block-size: 50vh;
-  }
-
-  .wp-video {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .wp-video video {
-    max-block-size: 50vh;
-  }
 }
 
 .astro-code {

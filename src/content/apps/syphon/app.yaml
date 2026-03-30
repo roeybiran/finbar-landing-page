@@ -1,5 +1,5 @@
 name: Syphon
-tagline: Beautiful, Fast App Switcher 
+tagline: Beautiful and Fast App Switcher 
 releaseDate: 2024-09-01
 icon: ./media/icon.png
 coverImage: ./media/cover.png
@@ -15,3 +15,17 @@ help: syphon/help
 troubleshooting: syphon/troubleshooting
 privacy: syphon/privacy
 contactEmail: contact@syphonapp.com
+extraFeatures:
+  - title: One Keystroke Activation
+    content: >-
+      While in Syphon's search mode, simply hold the last key you pressed to
+      instantly select the top search result. Surely among the fastest ways to
+      switch to an app or window on the Mac!
+    image: ./media/feature-one-keystroke-activation.svg
+  - title: Adaptive
+    content: >-
+      Syphon learns from your habits and gets smarter with use. If you're a
+      designer working in [Figma](https://figma.com) regularly and type "fi"
+      into Syphon's search field, it'll understand that you **probably** want
+      to open the design tool and not, for example, Finder.
+    image: ./media/feature-adaptive.svg

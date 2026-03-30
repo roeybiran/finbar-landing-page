@@ -15,6 +15,28 @@ help: finbar/help
 troubleshooting: finbar/troubleshooting
 privacy: finbar/privacy
 contactEmail: contact@finbarapp.com
+extraFeatures:
+  - title: Fast
+    content: >-
+      Finbar is designed to do one thing, and do it well. **Built exclusively
+      with native Apple technologies**, it'll retrieve your desired menu item
+      in no time. And when not in use, it awaits patiently in its own little
+      spot in the menu bar, taking virtually no resources.
+    image: ./media/feature-fast.svg
+  - title: Key Equivalents
+    content: See the currently assigned hot key for each menu item.
+    image: ./media/feature-key-equivalents.svg
+  - title: Mark Characters
+    content: Quickly glance at the state of a menu item.
+    image: ./media/feature-mark-characters.svg
+  - title: Global Hot Key
+    content: Summon Finbar from anywhere.
+    image: ./media/feature-global-hot-key.svg
+  - title: Quick Selection
+    content: >-
+      Activate the top nine items using the ⌘1 through ⌘9 hot keys for an even
+      faster workflow.
+    image: ./media/feature-quick-selection.svg
 reviews:
   - text: A must-have app for power users
     reviewer: Michael P.

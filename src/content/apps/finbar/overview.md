@@ -6,13 +6,6 @@
 
 <div class="feature">
 
-### Fast
-
-Finbar is designed to do one thing, and do it well. **Built exclusively with native Apple technologies**, it'll retrieve your desired menu item in no time. And when not in use, it awaits patiently in its own little spot in the menu bar, taking virtually no resources.
-
-</div>
-<div class="feature">
-
 ### Smart
 
 Finbar remembers every menu item you've selected, gradually accumulating a list of your favorite menu items. This list stays relevant across launches, and even when menu items have a dynamic, varying title.
@@ -66,33 +59,4 @@ Couldn't find the menu item you were looking for? Searching the system's help me
 ![Fallback Search](./media/fallback.png)
 
 </div>
-<div class="feature">
-
-### Key Equivalents
-
-See the currently assigned hot key for each menu item.
-
-</div>
-<div class="feature">
-
-### Mark Characters
-
-Quickly glance at the state of a menu item.
-
-</div>
-<div class="feature">
-
-### Global Hot Key
-
-Summon Finbar from anywhere.
-
-</div>
-<div class="feature">
-
-### Quick Selection
-
-Activate the top nine items using the ⌘1 through ⌘9 hot keys for an even faster workflow.
-
-</div>
-
 </div>

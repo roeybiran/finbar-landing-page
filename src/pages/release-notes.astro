@@ -98,9 +98,12 @@ const releaseNotes = content
   <HelpLayout currentURL={currentURL}>
     <h1 class="sr-only">{app.name}: Release Notes</h1>
     {releaseNotes ? (
-      <div class="release-notes | constrained padded prose" set:html={releaseNotes} />
+      <div
+        class="release-notes | content content--release-notes constrained prose"
+        set:html={releaseNotes}
+      />
     ) : (
-      <div class="release-notes | constrained padded prose">
+      <div class="release-notes | content content--release-notes constrained prose">
         <Fallback fallbackText="No release notes yet." />
       </div>
     )}

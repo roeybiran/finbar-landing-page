@@ -51,19 +51,4 @@ Quit, hide or unhide apps; close, minimize or un–minimize windows — all thro
 <video width="3456" height="2160" src="/syphon/actions.mp4" poster="/syphon/actions-poster.jpg" loop autoplay muted playsinline>
 
 </div>
-<div class="feature">
-
-### One Keystroke Activation
-
-While in Syphon's search mode, simply hold the last key you pressed to instantly select the top search result. Surely among the fastest ways to switch to an app or window on the Mac!
-
-</div>
-<div class="feature">
-
-### Adaptive
-
-Syphon learns from your habits and gets smarter with use. If you're a designer working in [Figma](https://figma.com) regularly and type "fi" into Syphon's search field, it'll understand that you **probably** want to open the design tool and not, for example, Finder.
-
-</div>
-
 </div>

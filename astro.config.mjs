@@ -7,6 +7,9 @@ const cacheDir = process.env.APP_SLUG ? `.astro-${process.env.APP_SLUG}` : ".ast
 
 export default defineConfig({
   cacheDir,
+  devToolbar: {
+    enabled: false,
+  },
   output: "server",
   vite: {
     css: {

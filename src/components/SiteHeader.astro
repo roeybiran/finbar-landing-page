@@ -8,7 +8,6 @@ interface Props {
 }
 
 const { productName, productIcon } = Astro.props;
-
 ---
 
 <nav id="site-header" class="site-header">
@@ -32,6 +31,7 @@ const { productName, productIcon } = Astro.props;
 
 <style>
   .site-header {
+    block-size: var(--site-header-height);
     border-block-end: var(--border);
     background: var(--app-bg);
     position: sticky;

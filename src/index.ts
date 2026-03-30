@@ -20,6 +20,12 @@ export function createAppSchema(
   z: typeof import("astro/zod").z,
   image: SchemaContext["image"]
 ) {
+  const appExtraFeatureSchema = z.object({
+    title: z.string(),
+    content: z.string(),
+    image: image(),
+  });
+
   const appReviewSchema = z.object({
     text: z.string(),
     reviewer: z.string(),
@@ -46,6 +52,7 @@ export function createAppSchema(
     troubleshooting: z.string(),
     privacy: z.string(),
     contactEmail: z.email(),
+    extraFeatures: z.array(appExtraFeatureSchema).default([]),
     reviews: z.array(appReviewSchema).optional(),
   });
 }
