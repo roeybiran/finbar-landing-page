@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import "../../styles/pages/help.css";
 import HelpLayout from "../../layouts/HelpLayout.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../../utils/app";
@@ -33,20 +34,20 @@ const tocHeadings = [
   currentURL={Astro.request.url}
 >
   <HelpLayout currentURL={Astro.request.url}>
-    <div class="content content--help | prose prose--layout stack">
-      <h1>{app.name} Help</h1>
+    <div class="content content--help help-page | prose prose--layout stack">
+      <h1 class="help-page__title">{app.name} Help</h1>
 
-      <aside>
+      <aside class="help-page__toc">
         <details class="help-toc">
-          <summary>
-            <span>On this page</span>
+          <summary class="help-toc__summary">
+            <span class="help-toc__summary-label">On this page</span>
             <span class="help-toc__chevron" aria-hidden="true"></span>
           </summary>
           <ul class="help-toc__list" role="list">
             {
               tocHeadings.map(({ depth, slug, text }) => (
                 <li class={`help-toc__item help-toc__item--depth-${depth}`}>
-                  <a href={`#${slug}`}>{text}</a>
+                  <a class="help-toc__link" href={`#${slug}`}>{text}</a>
                 </li>
               ))
             }
@@ -54,111 +55,31 @@ const tocHeadings = [
         </details>
       </aside>
 
-      <section id="user-guide" class="stack">
-        <h2>User Guide</h2>
+      <section id="user-guide" class="help-page__section stack">
+        <h2 class="help-page__section-title">User Guide</h2>
         <HelpContent />
       </section>
 
-      <section id="troubleshooting" class="help-section stack">
-        <h2>Troubleshooting</h2>
+      <section
+        id="troubleshooting"
+        class="help-page__section help-page__section--divided stack"
+      >
+        <h2 class="help-page__section-title">Troubleshooting</h2>
         <TroubleshootingContent />
       </section>
 
-      <section id="contact-us" class="help-section stack">
-        <h2>Contact Us</h2>
-        <p>
+      <section
+        id="contact-us"
+        class="help-page__section help-page__section--divided stack"
+      >
+        <h2 class="help-page__section-title">Contact Us</h2>
+        <p class="help-page__contact">
           For any feature requests or bug reports, drop us a message at{" "}
-          <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>. We'd
-          love to hear from you!
+          <a class="help-page__contact-link" href={`mailto:${app.contactEmail}`}
+            >{app.contactEmail}</a
+          >. We'd love to hear from you!
         </p>
       </section>
     </div>
   </HelpLayout>
 </SiteLayout>
-
-<style>
-  .help-toc {
-    color: var(--text-secondary);
-  }
-
-  .help-toc::details-content {
-    block-size: 0;
-    opacity: 0;
-    overflow-y: clip;
-    transition:
-      block-size var(--duration-moderate-1) var(--ease),
-      opacity var(--duration-moderate-1) var(--ease),
-      content-visibility var(--duration-moderate-1) allow-discrete;
-  }
-
-  .help-toc[open]::details-content {
-    block-size: auto;
-    opacity: 1;
-  }
-
-  .help-toc summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .help-toc summary {
-    cursor: pointer;
-    list-style: none;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--size-2);
-    font-weight: var(--bold);
-    color: var(--text-primary);
-  }
-
-  .help-toc summary:hover {
-    color: var(--link);
-  }
-
-  .help-toc__chevron {
-    inline-size: var(--space);
-    block-size: var(--space);
-    flex: none;
-    background-color: currentColor;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    -webkit-mask-position: center;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: contain;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    mask-position: center;
-    mask-repeat: no-repeat;
-    mask-size: contain;
-    transition: rotate var(--duration-moderate-1) var(--ease);
-  }
-
-  .help-toc[open] .help-toc__chevron {
-    rotate: -180deg;
-  }
-
-  .help-toc__list {
-    list-style: disc;
-    padding-inline-start: var(--size-5);
-    padding-block-start: var(--space);
-    display: grid;
-    gap: var(--size-1);
-  }
-
-  .help-toc__item a,
-  .help-toc__item a:visited {
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-
-  .help-toc__item a:hover {
-    text-decoration: underline;
-  }
-
-  .help-toc__item--depth-3 {
-    margin-inline-start: var(--size-4);
-  }
-
-  .help-section {
-    border-block-start: var(--border-size-1) dashed var(--border-color-hover);
-    margin-block: var(--size-8);
-    padding-block-start: var(--size-8);
-  }
-</style>

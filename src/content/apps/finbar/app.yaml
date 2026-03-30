@@ -16,12 +16,8 @@ troubleshooting: finbar/troubleshooting
 privacy: finbar/privacy
 contactEmail: contact@finbarapp.com
 extraFeatures:
-  - title: Fast
-    content: >-
-      Finbar is designed to do one thing, and do it well. **Built exclusively
-      with native Apple technologies**, it'll retrieve your desired menu item
-      in no time. And when not in use, it awaits patiently in its own little
-      spot in the menu bar, taking virtually no resources.
+  - title: 100% Native Mac App
+    content: Finbar is built primarily with AppKit, Apple's battle-tested UI framework — so it's very fast, efficient, and light on system resources.
     image: ./media/feature-fast.svg
   - title: Key Equivalents
     content: See the currently assigned hot key for each menu item.

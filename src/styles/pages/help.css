@@ -1,0 +1,84 @@
+.help-toc {
+  color: var(--text-secondary);
+}
+
+.help-toc::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow-y: clip;
+  transition:
+    block-size var(--duration-moderate-1) var(--ease),
+    opacity var(--duration-moderate-1) var(--ease),
+    content-visibility var(--duration-moderate-1) allow-discrete;
+}
+
+.help-toc[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.help-toc__summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-toc__summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2);
+  font-weight: var(--bold);
+  color: var(--text-primary);
+}
+
+.help-toc__summary:hover {
+  color: var(--link);
+}
+
+.help-toc__chevron {
+  inline-size: var(--space);
+  block-size: var(--space);
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  transition: rotate var(--duration-moderate-1) var(--ease);
+}
+
+.help-toc[open] .help-toc__chevron {
+  rotate: -180deg;
+}
+
+.help-toc__list {
+  list-style: disc;
+  padding-inline-start: var(--size-5);
+  padding-block-start: var(--space);
+  display: grid;
+  gap: var(--size-1);
+}
+
+.help-toc__link,
+.help-toc__link:visited {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.help-toc__link:hover {
+  text-decoration: underline;
+}
+
+.help-toc__item--depth-3 {
+  margin-inline-start: var(--size-4);
+}
+
+.help-page__section--divided {
+  border-block-start: var(--border-size-1) dashed var(--border-color-hover);
+  margin-block: var(--size-8);
+  padding-block-start: var(--size-8);
+}

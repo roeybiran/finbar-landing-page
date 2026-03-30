@@ -1,9 +1,13 @@
 ---
 import { Image } from "astro:assets";
 import CTAButton from "../components/CTAButton.astro";
-import { marked } from "marked";
 import { render } from "astro:content";
+import rehypeStringify from "rehype-stringify";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import remarkSmartypants from "remark-smartypants";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { unified } from "unified";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
 import { getLatestAppDownload } from "../utils/s3";
 
@@ -14,7 +18,19 @@ const { Content } = await render(overviewEntry);
 const latestDownload = await getLatestAppDownload(appEntry.id);
 const buyLink = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
 const downloadLink = "/download";
-const extraFeatures = app.extraFeatures ?? [];
+const extraFeatures = await Promise.all(
+  (app.extraFeatures ?? []).map(async (feature) => ({
+    ...feature,
+    contentHTML: String(
+      await unified()
+        .use(remarkParse)
+        .use(remarkSmartypants)
+        .use(remarkRehype)
+        .use(rehypeStringify)
+        .process(feature.content)
+    ),
+  }))
+);
 ---
 
 <SiteLayout
@@ -44,8 +60,8 @@ const extraFeatures = app.extraFeatures ?? [];
           >Buy</CTAButton
         >
       </div>
-      <div class="app__technicals">
-        <small class="app__purchase-policy">
+      <div class="hero__technicals">
+        <small class="hero__purchase-policy">
           One time purchase, for 2 Macs.
           {
             latestDownload.minimumSystemVersion &&
@@ -64,21 +80,24 @@ const extraFeatures = app.extraFeatures ?? [];
     extraFeatures.length > 0 && (
       <section class="extra-features">
         <header class="extra-features__header">
-          <h3>Even More</h3>
+          <h3 class="extra-features__title">Even More</h3>
         </header>
         <div class="extra-features__content">
           {extraFeatures.map((feature) => (
             <article class="extra-feature">
-              <header>
+              <header class="extra-feature__header">
                 <Image
                   class="extra-feature__icon"
                   src={feature.image}
                   alt=""
                   aria-hidden="true"
                 />
-                <span>{feature.title}</span>
+                <span class="extra-feature__title">{feature.title}</span>
               </header>
-              <p set:html={String(marked.parseInline(feature.content))} />
+              <div
+                class="extra-feature__content"
+                set:html={feature.contentHTML}
+              />
             </article>
           ))}
         </div>
@@ -88,209 +107,28 @@ const extraFeatures = app.extraFeatures ?? [];
 
   {
     app.reviews && (
-      <section class="center intrinsic">
-        <header class="sr-only">
-          <h2>Reviews</h2>
+      <section class="reviews | center intrinsic">
+        <header class="reviews__header sr-only">
+          <h2 class="reviews__title">Reviews</h2>
         </header>
-        <div class="app-reviews | reel">
-          {app.reviews.map((review) => (
-            <div class="app-review">
-              <blockquote>
-                <p class="review__text">{review.text}</p>
-              </blockquote>
-              <footer class="review__cite">
-                —{" "}
-                <a href={review.url}>
-                  {review.reviewer}, <cite>{review.platform}</cite>
-                </a>
-              </footer>
-            </div>
-          ))}
+        <div class="reviews__viewport">
+          <div class="reviews__list | reel">
+            {app.reviews.map((review) => (
+              <article class="review">
+                <blockquote class="review__quote">
+                  <p class="review__text">{review.text}</p>
+                </blockquote>
+                <footer class="review__cite">
+                  —{" "}
+                  <a href={review.url}>
+                    {review.reviewer}, <cite>{review.platform}</cite>
+                  </a>
+                </footer>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     )
   }
 </SiteLayout>
-
-<style>
-  .hero {
-    display: grid;
-    block-size: calc(100lvb - var(--site-header-height));
-    justify-content: center;
-
-    > * {
-      grid-area: 1/1;
-    }
-  }
-
-  .hero__content {
-    /* block-size: 50%; */
-    translate: 0 -25%;
-    align-self: flex-end;
-
-    display: grid;
-    justify-content: center;
-    align-items: flex-end;
-    align-content: flex-end;
-    gap: var(--space);
-
-    .hero__tagline {
-      text-align: center;
-      max-inline-size: var(--size-header-1);
-      line-height: var(--font-lineheight-0);
-      font-size: var(--font-size-fluid-3);
-    }
-
-    .hero__actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--size-2);
-    }
-  }
-
-  .hero__cover-wrapper {
-    min-block-size: 0;
-    min-inline-size: 0;
-    position: relative;
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--app-bg) 30%, transparent 40%);
-    }
-  }
-
-  .hero__cover {
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
-
-  .app__technicals {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    font-size: var(--font-size-0);
-    color: var(--text-secondary);
-  }
-
-  .app-reviews {
-    --reel-item-size: var(--size-content-1);
-  }
-
-  .app-review {
-    padding: var(--space);
-    display: flex;
-    flex-direction: column;
-    background: var(--ui-bg);
-    border-radius: var(--card-radius);
-    position: relative;
-    box-shadow: var(--shadow-2);
-  }
-
-  .review__text::before,
-  .review__text::after {
-    content: "“";
-    font-family: serif;
-  }
-
-  .review__text::after {
-    content: "”";
-  }
-
-  .review__cite {
-    margin-block-start: auto;
-    font-size: var(--font-size-0);
-  }
-
-  .content--overview :global(img) {
-    border-radius: var(--radius-1);
-  }
-
-  .content--overview :global(.gallery) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space);
-  }
-
-  .content--overview > :global(p):first-child {
-    font-size: var(--font-size-4);
-    line-height: var(--font-lineheight-3);
-  }
-
-  .content--overview :global(h3) {
-    font-size: var(--font-size-3);
-  }
-
-  .content--overview :global(.footnotes) {
-    border-block-start: var(--border);
-    margin-block-start: var(--size-10);
-    padding-block-start: var(--size-2);
-    font-size: var(--font-size-0);
-    color: var(--text-secondary);
-  }
-
-  .content--overview :global(#features) {
-    display: none;
-  }
-
-  .content--overview :global(.features) {
-    margin-inline: auto;
-    max-inline-size: var(--app-features-max-inline-size);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space);
-  }
-
-  .content--overview :global(.feature) {
-    flex: 0 1 var(--size-content-2);
-    border-radius: var(--card-radius);
-    padding: var(--space-xl);
-    background: var(--app-bg-subtle);
-  }
-
-  .extra-features__header {
-    text-align: center;
-  }
-
-  .extra-features__content {
-    padding: var(--space);
-    margin-inline: auto;
-    max-inline-size: var(--app-features-max-inline-size);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space);
-  }
-
-  .extra-feature {
-    flex: 0 1 var(--size-content-2);
-    border-radius: var(--card-radius);
-    padding: var(--space);
-    background: var(--app-bg-subtle);
-    display: grid;
-    align-content: start;
-  }
-
-  .extra-feature header {
-    font-size: var(--font-size-1);
-    display: flex;
-    align-items: center;
-    gap: var(--size-2);
-  }
-
-  .extra-feature__icon {
-    inline-size: var(--size-5);
-    block-size: var(--size-5);
-    flex: none;
-    display: block;
-  }
-
-  .extra-feature p {
-    color: var(--text-secondary);
-  }
-</style>

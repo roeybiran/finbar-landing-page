@@ -19,7 +19,12 @@
     "astro": "^6.1.1",
     "lightningcss": "^1.32.0",
     "marked": "^17.0.5",
-    "open-props": "^1.7.23"
+    "open-props": "^1.7.23",
+    "rehype-stringify": "^10.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "remark-smartypants": "^3.0.2",
+    "unified": "^11.0.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
