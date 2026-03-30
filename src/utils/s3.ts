@@ -2,18 +2,21 @@ import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import path from "node:path";
 import { toAppSlug } from "../index";
 
+type AppDownload = {
+  filename: string;
+  version: string;
+};
+
 let s3Client: S3Client | undefined;
 let bucketName: string | undefined;
 
 async function getFile(slug: string, filename: string) {
   const appSlug = toAppSlug(slug);
-  const {
-    S3_BUCKET_NAME,
-    S3_ACCESS_KEY_ID,
-    S3_SECRET_ACCESS_KEY,
-    S3_ENDPOINT,
-    S3_REGION,
-  } = process.env;
+  const S3_BUCKET_NAME = import.meta.env.S3_BUCKET_NAME;
+  const S3_ACCESS_KEY_ID = import.meta.env.S3_ACCESS_KEY_ID;
+  const S3_SECRET_ACCESS_KEY = import.meta.env.S3_SECRET_ACCESS_KEY;
+  const S3_ENDPOINT = import.meta.env.S3_ENDPOINT;
+  const S3_REGION = import.meta.env.S3_REGION;
 
   if (
     !S3_BUCKET_NAME ||
@@ -82,26 +85,61 @@ export async function getTextFile(slug: string, filename: string) {
   }
 }
 
-export async function getLatestDMG(slug: string, downloadName: string) {
+export async function getAppDownloads(slug: string) {
   const xmlContent = await getTextFile(slug, "appcast.xml");
 
   if (!xmlContent) {
     throw new Error(`No appcast.xml found for ${slug}`);
   }
 
-  const matches = xmlContent.matchAll(/<enclosure url="([^"]+)"/g);
-  const firstMatch = matches.next();
+  const downloads = [...xmlContent.matchAll(/<item>([\s\S]*?)<\/item>/g)].flatMap(
+    ([, item = ""]) => {
+      const versionMatch = item.match(
+        /<sparkle:shortVersionString>([^<]+)<\/sparkle:shortVersionString>/
+      );
+      const enclosureMatch = item.match(/<enclosure url="([^"]+\.dmg)"/i);
 
-  if (!firstMatch.value?.[1]) {
-    throw new Error(`No enclosure URL found in appcast for ${slug}`);
+      if (!versionMatch?.[1] || !enclosureMatch?.[1]) {
+        return [];
+      }
+
+      const filename = decodeURIComponent(enclosureMatch[1]).split("/").pop();
+
+      return filename
+        ? [{ filename, version: versionMatch[1].trim() satisfies AppDownload["version"] }]
+        : [];
+    }
+  );
+
+  if (!downloads.length) {
+    throw new Error(`No DMG downloads found in appcast for ${slug}`);
   }
 
-  const enclosureUrl = decodeURIComponent(firstMatch.value[1]);
-  const filename = enclosureUrl.split("/").pop();
+  return downloads;
+}
 
-  if (!filename) {
-    throw new Error(`Invalid enclosure URL format for ${slug}`);
+export async function getLatestDMG(slug: string, downloadName: string) {
+  const downloads = await getAppDownloads(slug);
+  const [latestDownload] = downloads;
+
+  if (!latestDownload) {
+    throw new Error(`No latest DMG found for ${slug}`);
   }
 
-  return await getBinaryFile(slug, filename, `${downloadName}.dmg`);
+  return await getBinaryFile(slug, latestDownload.filename, `${downloadName}.dmg`);
+}
+
+export async function getDMGForVersion(
+  slug: string,
+  downloadName: string,
+  version: string
+) {
+  const downloads = await getAppDownloads(slug);
+  const download = downloads.find((entry) => entry.version === version);
+
+  if (!download) {
+    throw new Error(`No DMG found for version ${version}`);
+  }
+
+  return await getBinaryFile(slug, download.filename, `${downloadName} ${version}.dmg`);
 }

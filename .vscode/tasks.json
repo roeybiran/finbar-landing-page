@@ -25,13 +25,17 @@
     },
     {
       "label": "Run All",
-      "dependsOn": ["Run Finbar", "Run Syphon"],
+      "dependsOn": [
+        "Run Finbar",
+        "Run Syphon"
+      ],
       "dependsOrder": "parallel",
       "presentation": {
         "reveal": "always",
         "panel": "dedicated",
         "group": "dev-servers"
-      }
+      },
+      "problemMatcher": []
     }
   ]
 }

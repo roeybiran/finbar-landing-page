@@ -2,13 +2,13 @@ import type { APIRoute } from "astro";
 import { getCurrentAppEntry } from "../utils/app";
 import { getBinaryFile } from "../utils/s3";
 
-export const GET: APIRoute = async ({ params, request }) => {
+export const GET: APIRoute = async ({ params }) => {
   try {
     if (!params.delta) {
       throw new Error("Delta filename is required");
     }
 
-    const appEntry = await getCurrentAppEntry(request);
+    const appEntry = await getCurrentAppEntry();
 
     return await getBinaryFile(appEntry.id, `${params.delta}.delta`);
   } catch {

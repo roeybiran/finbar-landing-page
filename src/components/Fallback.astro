@@ -9,3 +9,12 @@ const { fallbackText } = Astro.props;
 <div class="fallback-content">
   <p>{fallbackText}</p>
 </div>
+
+<style>
+  .fallback-content {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+</style>

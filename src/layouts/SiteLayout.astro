@@ -1,16 +1,15 @@
 ---
 import "open-props/style";
-import "../styles/global.css";
+import "open-props/durations";
+import "../styles/index.css";
 import type { ImageMetadata } from "astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHead from "../components/SiteHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { extractSlug } from "../utils/extractSlug";
 
 interface Props {
   productName: string;
   productIcon: ImageMetadata;
-  gumroadId: string;
   xHandle: string;
   faviconPath: string;
   pageTitle?: string;
@@ -22,7 +21,6 @@ interface Props {
 const {
   productName,
   productIcon,
-  gumroadId,
   xHandle,
   faviconPath,
   pageTitle,
@@ -32,9 +30,6 @@ const {
 }: Props = Astro.props;
 
 const composedTitle = pageTitle ? `${productName}: ${pageTitle}` : productName;
-const slug = extractSlug(currentURL);
-const bodyClass = `body--${slug}`;
-const mainClass = `main--${slug}`;
 ---
 
 <!doctype html>
@@ -46,16 +41,14 @@ const mainClass = `main--${slug}`;
     currentURL={currentURL}
     faviconPath={faviconPath}
   />
-  <body class={bodyClass}>
+  <body>
     <SiteHeader
       productName={productName}
       productIcon={productIcon}
-      currentURL={currentURL}
-      gumroadId={gumroadId}
     />
-    <main class={mainClass}>
+    <main class="main">
       <slot />
     </main>
-    <SiteFooter copyrightName={productName} xHandle={xHandle} />
+    <SiteFooter copyrightName={`${productName} App`} xHandle={xHandle} />
   </body>
 </html>

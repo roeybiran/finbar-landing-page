@@ -1,76 +1,188 @@
 ---
-import { Image } from "astro:assets";
+import CTAButton from "../components/CTAButton.astro";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
 
-const appEntry = await getCurrentAppEntry(Astro.request);
+const appEntry = await getCurrentAppEntry();
 const overviewEntry = await getAppDocumentEntry(appEntry.data.overview);
 const app = appEntry.data;
 const { Content } = await render(overviewEntry);
+const buyLink = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
+const downloadLink = "/download";
 ---
 
 <SiteLayout
   productName={app.name}
   productIcon={app.icon}
-  gumroadId={app.gumroadId}
   xHandle={app.xHandle}
   faviconPath={app.faviconPath}
   ogImage={app.ogImagePath}
   pageDescription={app.metaDescription}
   currentURL={Astro.request.url}
 >
-  <div class="page-app | padded">
-    <div class="stack">
-      <div class="center intrinsic text">
-        <header class="app__header">
-          <h1 class="app__tagline">
-            <span class="sr-only">{app.name}: </span>
-            {app.tagline}
-          </h1>
-        </header>
-      </div>
-
-      <figure class="app__cover-wrapper | center intrinsic">
-        <Image
-          src={app.coverImage}
-          alt={app.name}
-          class="app__cover"
-        />
-      </figure>
-
-      {
-        app.reviews && (
-          <section class="center intrinsic">
-            <header class="sr-only">
-              <h2>Reviews</h2>
-            </header>
-            <div class="app-reviews | reel">
-              {app.reviews.map((review) => (
-                <div class="app-review">
-                  <blockquote>
-                    <p class="review__text">{review.text}</p>
-                  </blockquote>
-                  <footer class="review__cite">
-                    —{" "}
-                    <a href={review.url}>
-                      {review.reviewer}, <cite>{review.platform}</cite>
-                    </a>
-                  </footer>
-                </div>
-              ))}
-            </div>
-          </section>
-        )
-      }
-
-      <div class="app-content | prose layout">
-        <Content />
-      </div>
-
-      <div class="app__technicals">
-        <small class="app__purchase-policy">{app.purchasePolicy}</small>
+  <header class="hero">
+    <div class="hero__content">
+      <h1 class="hero__tagline">
+        {app.tagline}
+      </h1>
+      <div class="hero__actions">
+        <CTAButton href={downloadLink}>Download</CTAButton>
+        <CTAButton href={buyLink} variant="secondary" data-js-buy="">Buy</CTAButton>
       </div>
     </div>
+  </header>
+
+  {
+    app.reviews && (
+      <section class="center intrinsic">
+        <header class="sr-only">
+          <h2>Reviews</h2>
+        </header>
+        <div class="app-reviews | reel">
+          {app.reviews.map((review) => (
+            <div class="app-review">
+              <blockquote>
+                <p class="review__text">{review.text}</p>
+              </blockquote>
+              <footer class="review__cite">
+                —{" "}
+                <a href={review.url}>
+                  {review.reviewer}, <cite>{review.platform}</cite>
+                </a>
+              </footer>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <div class="app__content | prose prose--layout">
+    <Content />
+  </div>
+
+  <div class="app__technicals">
+    <small class="app__purchase-policy">{app.purchasePolicy}</small>
   </div>
 </SiteLayout>
+
+<style>
+  .hero {
+    display: flex;
+    block-size: 100lvb;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--page-padding-inline);
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space);
+  }
+
+  .hero__tagline {
+    text-align: center;
+    max-inline-size: var(--size-header-1);
+    line-height: var(--font-lineheight-0);
+    font-size: var(--font-size-fluid-3);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--size-2);
+  }
+
+  .app__technicals {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: var(--font-size-0);
+    color: var(--text-secondary);
+  }
+
+  .app-reviews {
+    --reel-item-size: var(--size-content-1);
+  }
+
+  .app-review {
+    padding: var(--space);
+    display: flex;
+    flex-direction: column;
+    background: var(--ui-bg);
+    border-radius: var(--card-radius);
+    position: relative;
+    box-shadow: var(--shadow-2);
+  }
+
+  .review__text::before,
+  .review__text::after {
+    content: "“";
+    font-family: serif;
+  }
+
+  .review__text::after {
+    content: "”";
+  }
+
+  .review__cite {
+    margin-block-start: auto;
+    font-size: var(--font-size-0);
+  }
+
+  .app__content :global(img) {
+    border-radius: var(--radius-1);
+  }
+
+  .app__content :global(.gallery) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space);
+  }
+
+  .app__content > :global(p):first-child {
+    font-size: var(--font-size-4);
+    line-height: var(--font-lineheight-3);
+  }
+
+  .app__content :global(h3) {
+    font-size: var(--font-size-3);
+  }
+
+  .app__content :global(.footnotes) {
+    border-block-start: var(--border);
+    margin-block-start: var(--size-10);
+    padding-block-start: var(--size-2);
+    font-size: var(--font-size-0);
+    color: var(--text-secondary);
+  }
+
+  .app__content :global(#features) {
+    display: none;
+  }
+
+  .app__content :global(.features) {
+    margin-inline: auto;
+    max-inline-size: var(--app-features-max-inline-size);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space);
+  }
+
+  .app__content :global(.feature) {
+    flex: 0 1 var(--size-content-2);
+    border-radius: var(--card-radius);
+    padding: var(--space-xl);
+    background: var(--app-bg-subtle);
+  }
+
+  .app__content :global(.feature p) {
+    color: var(--text-secondary);
+  }
+</style>

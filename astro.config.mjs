@@ -1,8 +1,12 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import vercel from "@astrojs/vercel";
+import process from "node:process";
+
+const cacheDir = process.env.APP_SLUG ? `.astro-${process.env.APP_SLUG}` : ".astro";
 
 export default defineConfig({
+  cacheDir,
   output: "server",
   vite: {
     css: {

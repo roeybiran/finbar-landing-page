@@ -1,5 +1,8 @@
 node_modules
 .astro
+.astro-*
 dist
 .vercel
+.env.local
+.env.*.local
 .DS_Store

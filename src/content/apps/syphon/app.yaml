@@ -1,5 +1,5 @@
 name: Syphon
-tagline: Beautiful, Fast, and Fuzzy App Switcher
+tagline: Beautiful, Fast App Switcher 
 releaseDate: 2024-09-01
 icon: ./media/icon.png
 coverImage: ./media/cover.png
@@ -12,7 +12,6 @@ xHandle: roeybiran
 faviconPath: /syphon/favicon.ico
 ogImagePath: /syphon/og.jpg
 overview: syphon/overview
-userGuide: syphon/user-guide
-troubleshooting: syphon/troubleshooting
+help: syphon/help
 privacy: syphon/privacy
 contactEmail: contact@syphonapp.com

@@ -2,9 +2,9 @@ import type { APIRoute } from "astro";
 import { getCurrentAppEntry } from "../utils/app";
 import { getTextFile } from "../utils/s3";
 
-export const GET: APIRoute = async ({ request }) => {
+export const GET: APIRoute = async () => {
   try {
-    const appEntry = await getCurrentAppEntry(request);
+    const appEntry = await getCurrentAppEntry();
     const text = await getTextFile(appEntry.id, "appcast.xml");
 
     return new Response(text, {

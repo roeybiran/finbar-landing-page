@@ -1,21 +1,22 @@
 ---
 import { render } from "astro:content";
+import HelpLayout from "../../layouts/HelpLayout.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import SupportTabs from "../../components/SupportTabs.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../../utils/app";
 
-const appEntry = await getCurrentAppEntry(Astro.request);
+const appEntry = await getCurrentAppEntry();
 const app = appEntry.data;
-const userGuideEntry = await getAppDocumentEntry(appEntry.data.userGuide);
-const troubleshootingEntry = await getAppDocumentEntry(appEntry.data.troubleshooting);
-const { Content: UserGuideContent } = await render(userGuideEntry);
-const { Content: TroubleshootingContent } = await render(troubleshootingEntry);
+const helpEntry = await getAppDocumentEntry(appEntry.data.help);
+const { Content, headings } = await render(helpEntry);
+const tocHeadings = [
+  ...headings.filter(({ depth }) => depth <= 3),
+  { depth: 2, slug: "contact-us", text: "Contact Us" },
+];
 ---
 
 <SiteLayout
   productName={app.name}
   productIcon={app.icon}
-  gumroadId={app.gumroadId}
   xHandle={app.xHandle}
   faviconPath={app.faviconPath}
   ogImage={app.ogImagePath}
@@ -23,27 +24,116 @@ const { Content: TroubleshootingContent } = await render(troubleshootingEntry);
   pageDescription={app.metaDescription}
   currentURL={Astro.request.url}
 >
-  <div class="content-help | padded prose layout stack">
-    <SupportTabs currentURL={Astro.request.url} />
-    <h1>{app.name} Help</h1>
+  <HelpLayout currentURL={Astro.request.url}>
+    <div class="content-help | padded prose prose--layout stack">
+      <h1>{app.name} Help</h1>
 
-    <section class="stack">
-      <h2>User Guide</h2>
-      <UserGuideContent />
-    </section>
+      <details class="help-toc">
+        <summary>
+          <span>On this page</span>
+          <span class="help-toc__chevron" aria-hidden="true"></span>
+        </summary>
+        <ul class="help-toc__list" role="list">
+          {
+            tocHeadings.map(({ depth, slug, text }) => (
+              <li class={`help-toc__item help-toc__item--depth-${depth}`}>
+                <a href={`#${slug}`}>{text}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
 
-    <section class="stack">
-      <h2>Troubleshooting</h2>
-      <TroubleshootingContent />
-    </section>
+      <Content />
 
-    <section class="stack">
-      <h2>Contact Us</h2>
-      <p>
-        For any feature requests or bug reports, drop us a message at{" "}
-        <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>. We'd love to hear
-        from you!
-      </p>
-    </section>
-  </div>
+      <section id="contact-us" class="stack">
+        <h2>Contact Us</h2>
+        <p>
+          For any feature requests or bug reports, drop us a message at{" "}
+          <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>. We'd love
+          to hear from you!
+        </p>
+      </section>
+    </div>
+  </HelpLayout>
 </SiteLayout>
+
+<style>
+  .help-toc {
+    color: var(--text-secondary);
+  }
+
+  .help-toc::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow-y: clip;
+    transition:
+      block-size var(--duration-moderate-1) var(--ease),
+      opacity var(--duration-moderate-1) var(--ease),
+      content-visibility var(--duration-moderate-1) allow-discrete;
+  }
+
+  .help-toc[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  .help-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .help-toc summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--size-2);
+    font-weight: var(--bold);
+    color: var(--text-primary);
+  }
+
+  .help-toc summary:hover {
+    color: var(--link);
+  }
+
+  .help-toc__chevron {
+    inline-size: var(--space);
+    block-size: var(--space);
+    flex: none;
+    background-color: currentColor;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    transition: rotate var(--duration-moderate-1) var(--ease);
+  }
+
+  .help-toc[open] .help-toc__chevron {
+    rotate: -180deg;
+  }
+
+  .help-toc__list {
+    list-style: disc;
+    padding-inline-start: var(--size-5);
+    padding-block-start: var(--space);
+    display: grid;
+    gap: var(--size-1);
+  }
+
+  .help-toc__item a,
+  .help-toc__item a:visited {
+    text-decoration: none;
+  }
+
+  .help-toc__item a:hover {
+    text-decoration: none;
+  }
+
+  .help-toc__item--depth-3 {
+    margin-inline-start: var(--size-4);
+  }
+</style>

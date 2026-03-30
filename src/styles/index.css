@@ -1,3 +1,5 @@
+@import url(./_reset.css);
+
 /* 1 => App background
 2 => Subtle background
 3 => UI element background
@@ -13,8 +15,8 @@
 */
 
 :root {
-  --apl-blue: #0071e3;
-  --apl-blue-hover: #147ce5;
+  --apl-blue: var(--blue-9);
+  --apl-blue-hover: var(--blue-10);
 
   --gray-1: light-dark(#fcfcfc, #111111);
   --gray-2: light-dark(#f9f9f9, #191919);
@@ -107,10 +109,17 @@
   --red-11: light-dark(#ce2c31, #ff9592);
   --red-12: light-dark(#641723, #ffd1d9);
 
-  --bleed: var(--size-3);
-  --bleed-xl: var(--size-6);
+  --space: var(--size-3);
+  --page-padding-inline: var(--size-2);
+  --space-xl: var(--size-6);
+  --ease: var(--ease-3);
   --bold: var(--font-weight-7);
   --border-width: var(--border-size-1);
+  --app-cover-max-inline-size: calc(
+    var(--size-lg) + var(--size-px-9) - var(--size-px-1) + var(--border-size-1)
+  );
+  --app-features-max-inline-size: calc(var(--size-lg) - var(--size-4) - var(--size-px-5));
+  --app-icon-radius: calc(var(--radius-2) + var(--border-size-1));
   --border: var(--border-color) solid var(--border-width);
   --border-dashed: var(--border-color) dashed var(--border-width);
   --border-subtle: var(--border-color-subtle) solid var(--border-width);
@@ -126,6 +135,7 @@
   --border-color-hover: var(--gray-8);
   --link-visited: var(--plum-11);
   --link: var(--blue-12);
+  --layout-max-inline-size: var(--size-lg);
   --outline-color: var(--blue-7);
   --rating: var(--yellow-11);
   --text-primary: var(--gray-12);
@@ -179,54 +189,207 @@ kbd {
   background: var(--ui-bg);
 }
 
-.bordered {
-  border-width: var(--border-size-1);
-  border-style: solid;
+@view-transition {
+  navigation: auto;
 }
 
-.text-secondary {
-  color: var(--text-secondary);
-}
-
-.text-reg {
-  font-size: var(--font-size-1);
-}
-
-.text-sm {
-  font-size: var(--font-size-0);
-}
-
-.text-xs {
-  font-size: var(--font-size-00);
-}
-
-.badge {
+.sr-only:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: var(--border-size-1);
+  overflow: hidden;
+  position: absolute;
   white-space: nowrap;
-  border: var(--border);
-  padding-inline: var(--size-2);
-  border-radius: var(--radius-2);
+  width: var(--border-size-1);
 }
 
-.theme-gray {
-  color: var(--gray-11);
-  background: var(--gray-3);
-  border-color: var(--gray-7);
+.center {
+  margin-inline: auto;
 }
 
-.theme-red {
-  color: var(--red-11);
-  background: var(--red-3);
-  border-color: var(--red-7);
+.center.intrinsic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.theme-yellow {
-  color: var(--yellow-11);
-  background: var(--yellow-3);
-  border-color: var(--yellow-7);
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-space, var(--space));
+  justify-content: var(--cluster-justify, flex-start);
+  align-items: var(--cluster-align, center);
+  list-style: none;
 }
 
-.theme-plum {
-  color: var(--plum-11);
-  background: var(--plum-3);
-  border-color: var(--plum-7);
+.reel {
+  display: grid;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  grid-auto-flow: column;
+  grid-auto-columns: min(100%, var(--reel-item-size, auto));
+  gap: var(--reel-gap, var(--space));
+  justify-content: flex-start;
+}
+
+.reel > * {
+  min-inline-size: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+:where(.stack) > * {
+  margin-block: 0;
+}
+
+.stack > * + * {
+  margin-block-start: var(--space);
+}
+
+.padded {
+  padding: var(--space);
+}
+
+.constrained {
+  max-width: var(--layout-max-inline-size);
+  margin-inline: auto;
+}
+
+:root,
+html,
+body {
+  block-size: 100%;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  line-height: var(--font-lineheight-1);
+}
+
+:where(h1) {
+  font-size: var(--font-size-6);
+  max-inline-size: var(--size-header-1);
+  line-height: var(--font-lineheight-1);
+}
+
+:where(h2) {
+  font-size: var(--font-size-4);
+  max-inline-size: var(--size-header-2);
+}
+
+:where(h3) {
+  font-size: var(--font-size-4);
+}
+
+:where(h3, h4, h5, h6) {
+  max-inline-size: var(--size-header-3);
+}
+
+.prose {
+  > * + * {
+    margin-block-start: var(--space);
+  }
+
+  > * + :where(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: calc(2 * var(--space));
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) + * {
+    margin-block-start: var(--size-2);
+  }
+
+  :where(table, pre) {
+    margin-block-start: var(--space);
+  }
+
+  ul,
+  ol {
+    padding-inline-start: var(--size-5);
+    list-style-position: outside;
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
+
+  li {
+    text-wrap: pretty;
+  }
+
+  :where(h1) {
+    font-size: var(--font-size-4);
+  }
+
+  :where(h2) {
+    font-size: var(--font-size-5);
+  }
+
+  :where(h3) {
+    font-size: var(--font-size-3);
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th {
+    background-color: var(--ui-bg);
+  }
+
+  th,
+  td {
+    border: var(--border);
+    padding: var(--size-2);
+    vertical-align: baseline;
+  }
+
+  code {
+    font-family: var(--font-monospace-code);
+    word-wrap: normal;
+  }
+}
+
+.prose--layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, min(var(--size-content-3), 100%)) 1fr;
+
+  > * {
+    grid-column: 2;
+  }
+
+  > :where(img, figure, iframe, .full, .wp-video, .paragraph-img-wrapper, .full-width) {
+    inline-size: 100%;
+    grid-column: 1/-1;
+  }
+
+  .paragraph-img-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .paragraph-img-wrapper img {
+    inline-size: 100%;
+    object-fit: contain;
+    max-block-size: 50vh;
+  }
+
+  .wp-video {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wp-video video {
+    max-block-size: 50vh;
+  }
 }

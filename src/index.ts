@@ -43,8 +43,7 @@ export function createAppSchema(
     faviconPath: z.string(),
     ogImagePath: z.string(),
     overview: z.string(),
-    userGuide: z.string(),
-    troubleshooting: z.string(),
+    help: z.string(),
     privacy: z.string(),
     contactEmail: z.email(),
     reviews: z.array(appReviewSchema).optional(),
@@ -53,8 +52,4 @@ export function createAppSchema(
 
 export function isAppSlug(value: string): value is AppSlug {
   return appSlugs.includes(value as AppSlug);
-}
-
-export function sortAppEntriesBySlug<T extends { id: string }>(entries: T[]) {
-  return [...entries].sort((left, right) => left.id.localeCompare(right.id));
 }

@@ -12,8 +12,7 @@ xHandle: roeybiran
 faviconPath: /finbar/favicon.ico
 ogImagePath: /finbar/og.jpg
 overview: finbar/overview
-userGuide: finbar/user-guide
-troubleshooting: finbar/troubleshooting
+help: finbar/help
 privacy: finbar/privacy
 contactEmail: contact@finbarapp.com
 reviews:
