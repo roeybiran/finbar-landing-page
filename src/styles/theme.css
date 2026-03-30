@@ -226,7 +226,7 @@ h6 {
 }
 
 .main {
-  padding-block-end: var(--space);
+  padding-block: var(--space);
 }
 
 .astro-code {
