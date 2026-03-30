@@ -1,4 +1,5 @@
 // @ts-check
+import mdx from "@astrojs/mdx";
 import { defineConfig } from "astro/config";
 import vercel from "@astrojs/vercel";
 import process from "node:process";
@@ -14,5 +15,6 @@ export default defineConfig({
       transformer: "lightningcss",
     },
   },
+  integrations: [mdx()],
   adapter: vercel(),
 });

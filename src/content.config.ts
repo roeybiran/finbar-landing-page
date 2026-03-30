@@ -15,8 +15,8 @@ const apps = defineCollection({
 const appDocuments = defineCollection({
   loader: glob({
     base: "src/content/apps",
-    pattern: "*/*.md",
-    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+    pattern: "*/*.{md,mdx}",
+    generateId: ({ entry }) => entry.replace(/\.mdx?$/, ""),
   }),
 });
 

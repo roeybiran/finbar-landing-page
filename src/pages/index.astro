@@ -1,14 +1,11 @@
 ---
 import { Image } from "astro:assets";
+import BigFeature from "../components/BigFeature.astro";
 import CTAButton from "../components/CTAButton.astro";
 import { render } from "astro:content";
-import rehypeStringify from "rehype-stringify";
-import remarkParse from "remark-parse";
-import remarkRehype from "remark-rehype";
-import remarkSmartypants from "remark-smartypants";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { unified } from "unified";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
+import { renderMarkdown } from "../utils/render-markdown";
 import { getLatestAppDownload } from "../utils/s3";
 
 const appEntry = await getCurrentAppEntry();
@@ -18,25 +15,11 @@ const { Content } = await render(overviewEntry);
 const latestDownload = await getLatestAppDownload(appEntry.id);
 const buyLink = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
 const downloadLink = "/download";
-const introHTML = String(
-  await unified()
-    .use(remarkParse)
-    .use(remarkSmartypants)
-    .use(remarkRehype)
-    .use(rehypeStringify)
-    .process(app.intro),
-);
+const introHTML = await renderMarkdown(app.intro);
 const extraFeatures = await Promise.all(
   (app.extraFeatures ?? []).map(async (feature) => ({
     ...feature,
-    contentHTML: String(
-      await unified()
-        .use(remarkParse)
-        .use(remarkSmartypants)
-        .use(remarkRehype)
-        .use(rehypeStringify)
-        .process(feature.content),
-    ),
+    contentHTML: await renderMarkdown(feature.content),
   })),
 );
 ---
@@ -86,9 +69,9 @@ const extraFeatures = await Promise.all(
 
   {
     app.reviews && (
-      <section class="reviews | center intrinsic">
+      <section class="reviews | center intrinsic stack">
         <header class="reviews__header">
-          <h2 class="reviews__title">Reviews</h2>
+          <h2 class="reviews__title | sr-only">Reviews</h2>
         </header>
         <div class="reviews__viewport">
           <div class="reviews__list | reel" data-marquee>
@@ -111,8 +94,8 @@ const extraFeatures = await Promise.all(
     )
   }
 
-  <section class="content content--overview | prose prose--layout">
-    <Content />
+  <section class="content content--overview">
+    <Content components={{ BigFeature, Image }} />
   </section>
 
   {

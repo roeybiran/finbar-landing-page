@@ -7,7 +7,7 @@
 
 .release-notes__section {
   display: flex;
-  gap: var(--size-2);
+  gap: var(--size-1);
   flex-wrap: wrap;
 }
 
@@ -36,17 +36,11 @@
 
 .release-notes__download {
   display: inline-block;
-  margin-block-start: var(--size-2);
   font-size: var(--font-size-0);
 }
 
 .release-notes__entry > * + * {
   margin-block-start: var(--size-1);
-}
-
-.release-notes__entry ul,
-.release-notes__entry ol {
-  margin-block: 0;
 }
 
 .release-notes__entry li > ul,

@@ -1,0 +1,62 @@
+import fallback from "./media/fallback.png";
+import fuzzySearch from "./media/fuzzy-search.png";
+import navigation from "./media/navigation.jpg";
+import recents1 from "./media/recents-1.png";
+import recents2 from "./media/recents-2.png";
+import ruleEditor from "./media/rule-editor.png";
+import scripts from "./media/scripts.png";
+
+<BigFeature title="Recents">
+  <p>
+    Finbar remembers every menu item you've selected, gradually accumulating a
+    list of your favorite menu items. This list stays relevant across launches,
+    and even when menu items have a dynamic, varying title.
+  </p>
+  <div slot="media" class="big-feature__gallery">
+    <Image src={recents1} alt="Recents 1" />
+    <Image src={recents2} alt="Recents 2" />
+  </div>
+</BigFeature>
+
+<BigFeature title="Fuzzy Search">
+  <p>
+    Find the menu item you were looking for faster and with minimal typing, all
+    while eschewing tiresome memorization of its title.
+  </p>
+  <Image slot="media" src={fuzzySearch} alt="Fuzzy Search" />
+</BigFeature>
+
+<BigFeature title="Rule Editor">
+  <p>
+    Create incredibly intricate rules using the Mac's tried and true rule
+    editing interface, and never see an irrelevant menu item again.
+  </p>
+  <Image slot="media" src={ruleEditor} alt="Rule Editor" />
+</BigFeature>
+
+<BigFeature title="Menu Bar Browsing">
+  <p>
+    Breeze through the most complex menu bar hierarchies with just a few
+    keystrokes: Finbar turns every menu bar into a browsable outline, just like
+    the Finder does for your file system. Plus, selecting menu items containing
+    other items will narrow down the results just to the nested items.
+  </p>
+  <Image slot="media" src={navigation} alt="Navigation" />
+</BigFeature>
+
+<BigFeature title="Scripts">
+  <p>
+    Finbar will automatically pick up any shell scripts or AppleScript files
+    placed inside a designated folder and integrate them with the rest of the
+    menu bar, essentially a way for you to add "menu items" of your own.
+  </p>
+  <Image slot="media" src={scripts} alt="Scripts" />
+</BigFeature>
+
+<BigFeature title="Fallback Search">
+  <p>
+    Couldn't find the menu item you were looking for? Searching the system's
+    help menu remains a click away.
+  </p>
+  <Image slot="media" src={fallback} alt="Fallback Search" />
+</BigFeature>

@@ -1,0 +1,74 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="big-feature full-width">
+  <div class="big-feature__inner">
+    <div class="big-feature__copy">
+      <h3 class="big-feature__title">{title}</h3>
+      <div class="big-feature__content">
+        <slot />
+      </div>
+    </div>
+    <div class="big-feature__media">
+      <slot name="media" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .big-feature {
+    margin-inline: auto;
+    block-size: 75lvb;
+  }
+
+  .big-feature__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space);
+    padding: var(--space);
+    border-radius: var(--card-radius);
+  }
+
+  .big-feature__copy {
+    max-inline-size: var(--size-content-3);
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--size-1);
+  }
+
+  .big-feature__title {
+    font-size: var(--font-size-fluid-2);
+    font-weight: var(--font-weight-7);
+  }
+
+  /* .big-feature__content {
+    color: var(--text-secondary);
+  } */
+
+  .big-feature__media {
+    display: grid;
+    gap: var(--space);
+  }
+
+  .big-feature__media :global(img),
+  .big-feature__media :global(video) {
+    inline-size: 100%;
+    display: block;
+    border-radius: var(--radius-1);
+  }
+
+  .big-feature__media :global(.big-feature__gallery) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space);
+  }
+</style>

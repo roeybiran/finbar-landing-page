@@ -191,6 +191,7 @@ body {
 
 body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
 }
 
@@ -226,6 +227,7 @@ h6 {
 }
 
 .main {
+  min-inline-size: 0;
   padding-block: var(--space);
 }
 
