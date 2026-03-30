@@ -27,9 +27,9 @@ const extraFeatures = await Promise.all(
         .use(remarkSmartypants)
         .use(remarkRehype)
         .use(rehypeStringify)
-        .process(feature.content)
+        .process(feature.content),
     ),
-  }))
+  })),
 );
 ---
 
@@ -77,6 +77,33 @@ const extraFeatures = await Promise.all(
   </section>
 
   {
+    app.reviews && (
+      <section class="reviews | center intrinsic">
+        <header class="reviews__header">
+          <h2 class="reviews__title">Reviews</h2>
+        </header>
+        <div class="reviews__viewport">
+          <div class="reviews__list | reel" data-reel-marquee>
+            {app.reviews.map((review) => (
+              <article class="review">
+                <blockquote class="review__quote">
+                  <p class="review__text">{review.text}</p>
+                </blockquote>
+                <footer class="review__cite">
+                  —{" "}
+                  <a href={review.url}>
+                    {review.reviewer}, <cite>{review.platform}</cite>
+                  </a>
+                </footer>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
     extraFeatures.length > 0 && (
       <section class="extra-features">
         <header class="extra-features__header">
@@ -104,31 +131,6 @@ const extraFeatures = await Promise.all(
       </section>
     )
   }
-
-  {
-    app.reviews && (
-      <section class="reviews | center intrinsic">
-        <header class="reviews__header sr-only">
-          <h2 class="reviews__title">Reviews</h2>
-        </header>
-        <div class="reviews__viewport">
-          <div class="reviews__list | reel">
-            {app.reviews.map((review) => (
-              <article class="review">
-                <blockquote class="review__quote">
-                  <p class="review__text">{review.text}</p>
-                </blockquote>
-                <footer class="review__cite">
-                  —{" "}
-                  <a href={review.url}>
-                    {review.reviewer}, <cite>{review.platform}</cite>
-                  </a>
-                </footer>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
 </SiteLayout>
+
+<script src="../scripts/reel-marquee.ts"></script>

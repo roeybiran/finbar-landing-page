@@ -14,3 +14,39 @@
     scroll-snap-stop: always;
   }
 }
+
+.reel--marquee {
+  inline-size: max-content;
+  overflow: visible;
+  scroll-snap-type: none;
+  animation: reel-marquee 24s linear infinite;
+  will-change: transform;
+
+  > * {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+}
+
+.reel--marquee:hover,
+.reel--marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes reel-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(
+      calc(-50% - (var(--reel-gap, var(--space)) / 2))
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel--marquee {
+    animation: none;
+  }
+}
