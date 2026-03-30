@@ -3,11 +3,13 @@ import CTAButton from "../components/CTAButton.astro";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
+import { getLatestAppDownload } from "../utils/s3";
 
 const appEntry = await getCurrentAppEntry();
 const overviewEntry = await getAppDocumentEntry(appEntry.data.overview);
 const app = appEntry.data;
 const { Content } = await render(overviewEntry);
+const latestDownload = await getLatestAppDownload(appEntry.id);
 const buyLink = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
 const downloadLink = "/download";
 ---
@@ -28,10 +30,22 @@ const downloadLink = "/download";
       </h1>
       <div class="hero__actions">
         <CTAButton href={downloadLink}>Download</CTAButton>
-        <CTAButton href={buyLink} variant="secondary" data-js-buy="">Buy</CTAButton>
+        <CTAButton href={buyLink} variant="secondary" data-js-buy=""
+          >Buy</CTAButton
+        >
+      </div>
+      <div class="app__technicals">
+        <small class="app__purchase-policy">
+          One time purchase, for 2 Macs.
+          {latestDownload.minimumSystemVersion && ` macOS ${latestDownload.minimumSystemVersion}+.`}
+        </small>
       </div>
     </div>
   </header>
+
+  <div class="app__content | prose prose--layout">
+    <Content />
+  </div>
 
   {
     app.reviews && (
@@ -57,14 +71,6 @@ const downloadLink = "/download";
       </section>
     )
   }
-
-  <div class="app__content | prose prose--layout">
-    <Content />
-  </div>
-
-  <div class="app__technicals">
-    <small class="app__purchase-policy">{app.purchasePolicy}</small>
-  </div>
 </SiteLayout>
 
 <style>

@@ -118,7 +118,9 @@
   --app-cover-max-inline-size: calc(
     var(--size-lg) + var(--size-px-9) - var(--size-px-1) + var(--border-size-1)
   );
-  --app-features-max-inline-size: calc(var(--size-lg) - var(--size-4) - var(--size-px-5));
+  --app-features-max-inline-size: calc(
+    var(--size-lg) - var(--size-4) - var(--size-px-5)
+  );
   --app-icon-radius: calc(var(--radius-2) + var(--border-size-1));
   --border: var(--border-color) solid var(--border-width);
   --border-dashed: var(--border-color) dashed var(--border-width);
@@ -149,20 +151,12 @@
   --ui-bg-alpha: var(--gray-a3);
   --ui-bg-hover-alpha: var(--gray-a4);
 
-  color-scheme: light dark;
+  color-scheme: dark;
   scroll-behavior: smooth;
   font-family: Inter, var(--font-system-ui);
   color: var(--text-primary);
   background-color: var(--app-bg);
   line-height: var(--font-lineheight-3);
-}
-
-:root[data-theme-mode="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme-mode="dark"] {
-  color-scheme: dark;
 }
 
 a {
@@ -187,10 +181,6 @@ kbd {
   padding: var(--size-1);
   border-radius: var(--radius-2);
   background: var(--ui-bg);
-}
-
-@view-transition {
-  navigation: auto;
 }
 
 .sr-only:not(:focus):not(:active) {
@@ -231,20 +221,22 @@ kbd {
   grid-auto-columns: min(100%, var(--reel-item-size, auto));
   gap: var(--reel-gap, var(--space));
   justify-content: flex-start;
+
+  > * {
+    min-inline-size: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
 }
 
-.reel > * {
-  min-inline-size: 0;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-}
+.stack {
+  > * {
+    margin-block: 0;
+  }
 
-:where(.stack) > * {
-  margin-block: 0;
-}
-
-.stack > * + * {
-  margin-block-start: var(--space);
+  > * + * {
+    margin-block-start: var(--space);
+  }
 }
 
 .padded {
@@ -366,7 +358,15 @@ body {
     grid-column: 2;
   }
 
-  > :where(img, figure, iframe, .full, .wp-video, .paragraph-img-wrapper, .full-width) {
+  > :where(
+    img,
+    figure,
+    iframe,
+    .full,
+    .wp-video,
+    .paragraph-img-wrapper,
+    .full-width
+  ) {
     inline-size: 100%;
     grid-column: 1/-1;
   }
@@ -392,4 +392,8 @@ body {
   .wp-video video {
     max-block-size: 50vh;
   }
+}
+
+.astro-code {
+  padding: var(--space);
 }

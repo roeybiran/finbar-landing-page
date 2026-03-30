@@ -3,7 +3,6 @@ tagline: Supercharged Menu Bar Search
 releaseDate: 2022-11-12
 icon: ./media/icon.png
 coverImage: ./media/cover.png
-purchasePolicy: One time purchase, no in–app purchases. Valid for 2 Macs.
 gumroadId: mgpnr
 metaDescription: Finbar is a Mac app for supercharged menu bar searching.
 siteUrl: https://finbarapp.com
@@ -13,6 +12,7 @@ faviconPath: /finbar/favicon.ico
 ogImagePath: /finbar/og.jpg
 overview: finbar/overview
 help: finbar/help
+troubleshooting: finbar/troubleshooting
 privacy: finbar/privacy
 contactEmail: contact@finbarapp.com
 reviews:

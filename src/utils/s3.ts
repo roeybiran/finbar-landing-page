@@ -4,6 +4,7 @@ import { toAppSlug } from "../index";
 
 type AppDownload = {
   filename: string;
+  minimumSystemVersion?: string;
   version: string;
 };
 
@@ -97,6 +98,9 @@ export async function getAppDownloads(slug: string) {
       const versionMatch = item.match(
         /<sparkle:shortVersionString>([^<]+)<\/sparkle:shortVersionString>/
       );
+      const minimumSystemVersionMatch = item.match(
+        /<sparkle:minimumSystemVersion>([^<]+)<\/sparkle:minimumSystemVersion>/
+      );
       const enclosureMatch = item.match(/<enclosure url="([^"]+\.dmg)"/i);
 
       if (!versionMatch?.[1] || !enclosureMatch?.[1]) {
@@ -106,7 +110,11 @@ export async function getAppDownloads(slug: string) {
       const filename = decodeURIComponent(enclosureMatch[1]).split("/").pop();
 
       return filename
-        ? [{ filename, version: versionMatch[1].trim() satisfies AppDownload["version"] }]
+        ? [{
+            filename,
+            minimumSystemVersion: minimumSystemVersionMatch?.[1]?.trim(),
+            version: versionMatch[1].trim() satisfies AppDownload["version"],
+          }]
         : [];
     }
   );
@@ -118,13 +126,18 @@ export async function getAppDownloads(slug: string) {
   return downloads;
 }
 
-export async function getLatestDMG(slug: string, downloadName: string) {
-  const downloads = await getAppDownloads(slug);
-  const [latestDownload] = downloads;
+export async function getLatestAppDownload(slug: string) {
+  const [latestDownload] = await getAppDownloads(slug);
 
   if (!latestDownload) {
     throw new Error(`No latest DMG found for ${slug}`);
   }
+
+  return latestDownload;
+}
+
+export async function getLatestDMG(slug: string, downloadName: string) {
+  const latestDownload = await getLatestAppDownload(slug);
 
   return await getBinaryFile(slug, latestDownload.filename, `${downloadName}.dmg`);
 }
