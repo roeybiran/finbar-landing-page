@@ -208,5 +208,11 @@
 }
 
 .page--overview {
+  max-inline-size: none;
   padding: 0;
+}
+
+.intro {
+  max-inline-size: var(--size-content-3);
+  margin-inline: auto;
 }

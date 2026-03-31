@@ -4,6 +4,15 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space);
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    & + * {
+      margin-block-start: var(--size-1);
+    }
+  }
 }
 
 .help-toc-container {
@@ -12,6 +21,7 @@
 
 .help-page__contents {
   flex-basis: var(--size-content-3);
+  min-inline-size: 0;
 }
 
 .help-toc {
@@ -61,11 +71,11 @@
   block-size: var(--space);
   flex: none;
   background-color: currentColor;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("../../assets/chevron-down.svg");
   -webkit-mask-position: center;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-size: contain;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  mask-image: url("../../assets/chevron-down.svg");
   mask-position: center;
   mask-repeat: no-repeat;
   mask-size: contain;

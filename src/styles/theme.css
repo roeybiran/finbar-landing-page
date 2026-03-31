@@ -316,16 +316,23 @@ h3 {
   font-size: var(--font-size-3);
 }
 
-table {
-  border-collapse: collapse;
+.markdown-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
-th {
+.markdown-table-scroll > table {
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.markdown-table-scroll th {
   background-color: var(--ui-bg);
 }
 
-th,
-td {
+.markdown-table-scroll th,
+.markdown-table-scroll td {
   border: var(--border);
   padding: var(--size-2);
   vertical-align: baseline;
@@ -337,4 +344,3 @@ td {
   font-family: var(--font-monospace-code);
   word-wrap: normal;
 }
-
