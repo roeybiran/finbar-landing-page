@@ -40,7 +40,7 @@ const composedTitle = pageTitle ? `${productName}: ${pageTitle}` : productName;
   />
   <body>
     <SiteHeader productName={productName} productIcon={productIcon} />
-    <main class="main | stack">
+    <main>
       <slot />
     </main>
     <SiteFooter copyrightName={`${productName} App`} xHandle={xHandle} />

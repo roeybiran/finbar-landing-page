@@ -101,19 +101,15 @@ const releaseNotes = content
   pageDescription={app.metaDescription}
   currentURL={currentURL}
 >
-  <HelpLayout currentURL={currentURL}>
-    <h1 class="sr-only">{app.name}: Release Notes</h1>
-    {
-      releaseNotes ? (
-        <div
-          class="release-notes | content content--release-notes constrained prose"
-          set:html={releaseNotes}
-        />
-      ) : (
-        <div class="release-notes | content content--release-notes constrained prose">
+  <HelpLayout currentURL={currentURL} heading={`${app.name} Release Notes`}>
+    <div class="page page--release-notes">
+      {
+        releaseNotes ? (
+          <div set:html={releaseNotes} />
+        ) : (
           <Fallback fallbackText="No release notes yet." />
-        </div>
-      )
-    }
+        )
+      }
+    </div>
   </HelpLayout>
 </SiteLayout>

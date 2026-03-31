@@ -19,8 +19,8 @@ const { Content } = await render(privacyEntry);
   pageDescription={app.metaDescription}
   currentURL={Astro.request.url}
 >
-  <HelpLayout currentURL={Astro.request.url}>
-    <div class="content content--help | prose prose--layout stack">
+  <HelpLayout currentURL={Astro.request.url} heading={`${app.name} Privacy`}>
+    <div class="page page--privacy">
       <Content />
     </div>
   </HelpLayout>

@@ -1,4 +1,25 @@
+.page--help {
+  max-inline-size: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space);
+}
+
+.help-toc-container {
+  flex-basis: calc(var(--size-content-2) - calc(2 * var(--space)));
+}
+
+.help-page__contents {
+  flex-basis: var(--size-content-3);
+}
+
 .help-toc {
+  padding: var(--space);
+  border-radius: var(--radius-2);
+  background: var(--ui-bg);
+  position: sticky;
+  inset-block-start: calc(var(--space) + var(--site-header-height));
   color: var(--text-secondary);
 }
 
@@ -22,12 +43,12 @@
 }
 
 .help-toc__summary {
-  cursor: pointer;
+  cursor: default;
   list-style: none;
-  display: inline-flex;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: var(--size-2);
-  font-weight: var(--bold);
   color: var(--text-primary);
 }
 
@@ -56,10 +77,11 @@
 }
 
 .help-toc__list {
-  list-style: disc;
-  padding-inline-start: var(--size-5);
+  /* font-size: var(--font-size-0); */
+  margin-block-start: var(--space);
   padding-block-start: var(--space);
-  display: grid;
+  border-block-start: var(--border);
+  list-style: disc;
   gap: var(--size-1);
 }
 

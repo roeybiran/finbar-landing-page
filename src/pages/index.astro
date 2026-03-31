@@ -32,100 +32,99 @@ const extraFeatures = await Promise.all(
   pageDescription={app.metaDescription}
   currentURL={Astro.request.url}
 >
-  <header class="hero">
-    <figure class="hero__cover-wrapper">
-      <Image
-        src={app.coverImage}
-        alt={`${app.name} screenshot`}
-        class="hero__cover"
-      />
-    </figure>
-    <div class="hero__content">
-      <h1 class="hero__tagline">
-        {app.tagline}
-      </h1>
-      <div class="hero__actions">
-        <CTAButton href={downloadLink}>Download</CTAButton>
-        <CTAButton href={buyLink} variant="secondary" data-js-buy=""
-          >Buy</CTAButton
-        >
+  <div class="page page--overview">
+    <header class="hero">
+      <figure class="hero__cover-wrapper">
+        <Image
+          src={app.coverImage}
+          alt={`${app.name} screenshot`}
+          class="hero__cover"
+        />
+      </figure>
+      <div class="hero__content">
+        <h1 class="hero__tagline">
+          {app.tagline}
+        </h1>
+        <div class="hero__actions">
+          <CTAButton href={downloadLink}>Download</CTAButton>
+          <CTAButton href={buyLink} variant="secondary" data-js-buy=""
+            >Buy</CTAButton
+          >
+        </div>
+        <div class="hero__technicals">
+          <small class="hero__purchase-policy">
+            One time purchase, for 2 Macs.
+            {
+              latestDownload.minimumSystemVersion &&
+                ` macOS ${latestDownload.minimumSystemVersion}+.`
+            }
+          </small>
+        </div>
       </div>
-      <div class="hero__technicals">
-        <small class="hero__purchase-policy">
-          One time purchase, for 2 Macs.
-          {
-            latestDownload.minimumSystemVersion &&
-              ` macOS ${latestDownload.minimumSystemVersion}+.`
-          }
-        </small>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <section
-    class="content content--intro prose prose--layout"
-    set:html={introHTML}
-  />
+    <section class="intro" set:html={introHTML} />
 
-  {
-    app.reviews && (
-      <section class="reviews | center intrinsic stack">
-        <header class="reviews__header">
-          <h2 class="reviews__title | sr-only">Reviews</h2>
-        </header>
-        <div class="reviews__viewport">
-          <div class="reviews__list | reel" data-marquee>
-            {app.reviews.map((review) => (
-              <article class="review">
-                <blockquote class="review__quote">
-                  <p class="review__text">{review.text}</p>
-                </blockquote>
-                <footer class="review__cite">
-                  —{" "}
-                  <a href={review.url}>
-                    {review.reviewer}, <cite>{review.platform}</cite>
-                  </a>
-                </footer>
+    {
+      app.reviews && (
+        <section class="reviews | center intrinsic stack">
+          <header class="reviews__header">
+            <h2 class="reviews__title | sr-only">Reviews</h2>
+          </header>
+          <div class="reviews__viewport">
+            <div class="reviews__list | reel" data-marquee>
+              {app.reviews.map((review) => (
+                <article class="review">
+                  <blockquote class="review__quote">
+                    <p class="review__text">{review.text}</p>
+                  </blockquote>
+                  <footer class="review__cite">
+                    —{" "}
+                    <a href={review.url}>
+                      {review.reviewer}, <cite>{review.platform}</cite>
+                    </a>
+                  </footer>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="overview">
+      <Content components={{ BigFeature, Image }} />
+    </section>
+
+    {
+      extraFeatures.length > 0 && (
+        <section class="extra-features">
+          <header class="extra-features__header">
+            <h3 class="extra-features__title">Even More</h3>
+          </header>
+          <div class="extra-features__content">
+            {extraFeatures.map((feature) => (
+              <article class="extra-feature">
+                <header class="extra-feature__header">
+                  <Image
+                    class="extra-feature__icon"
+                    src={feature.image}
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <span class="extra-feature__title">{feature.title}</span>
+                </header>
+                <div
+                  class="extra-feature__content"
+                  set:html={feature.contentHTML}
+                />
               </article>
             ))}
           </div>
-        </div>
-      </section>
-    )
-  }
-
-  <section class="content content--overview">
-    <Content components={{ BigFeature, Image }} />
-  </section>
-
-  {
-    extraFeatures.length > 0 && (
-      <section class="extra-features">
-        <header class="extra-features__header">
-          <h3 class="extra-features__title">Even More</h3>
-        </header>
-        <div class="extra-features__content">
-          {extraFeatures.map((feature) => (
-            <article class="extra-feature">
-              <header class="extra-feature__header">
-                <Image
-                  class="extra-feature__icon"
-                  src={feature.image}
-                  alt=""
-                  aria-hidden="true"
-                />
-                <span class="extra-feature__title">{feature.title}</span>
-              </header>
-              <div
-                class="extra-feature__content"
-                set:html={feature.contentHTML}
-              />
-            </article>
-          ))}
-        </div>
-      </section>
-    )
-  }
+        </section>
+      )
+    }
+  </div>
 </SiteLayout>
 
 <script src="../scripts/marquee.ts"></script>

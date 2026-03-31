@@ -1,9 +1,10 @@
 ---
 interface Props {
   currentURL: string;
+  heading: string;
 }
 
-const { currentURL } = Astro.props;
+const { currentURL, heading } = Astro.props;
 const pathname = new URL(currentURL).pathname;
 const links = [
   { href: "/help", label: "Help" },
@@ -12,29 +13,35 @@ const links = [
 ];
 ---
 
-<nav class="support-tabs" aria-label="Support">
-  {
-    links.map(({ href, label }) => (
-      <a
-        class="support-tabs__link"
-        href={href}
-        aria-current={pathname === href ? "page" : undefined}
-      >
-        {label}
-      </a>
-    ))
-  }
-</nav>
+<header>
+  <nav class="support-tabs" aria-label="Support">
+    {
+      links.map(({ href, label }) => (
+        <a
+          class="support-tabs__link"
+          href={href}
+          aria-current={pathname === href ? "page" : undefined}
+        >
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+  <h1 class="help-page__title sr-only">{heading}</h1>
+</header>
 
 <slot />
 
 <style>
+  header {
+    padding: var(--size-1) var(--page-padding-inline);
+    border-block-end: var(--border);
+  }
+
   .support-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space);
-    padding: var(--size-1) var(--page-padding-inline);
-    border-block-end: var(--border-subtle);
     text-align: center;
   }
 

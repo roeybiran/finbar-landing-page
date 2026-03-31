@@ -1,19 +1,32 @@
+.page--release-notes {
+  max-inline-size: none;
+}
+
 .release-notes__section + .release-notes__section {
   border-block-start: var(--border);
   border-block-start-style: dashed;
   padding-block-start: var(--size-6);
   margin-block-start: var(--size-6);
+  container-type: inline-size;
 }
 
 .release-notes__section {
   display: flex;
-  gap: var(--size-1);
+  gap: var(--space);
   flex-wrap: wrap;
 }
 
 .release-notes__header {
   flex: var(--size-content-1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  @container (inline-size > 80ch) {
+    align-items: flex-end;
+  }
 }
+
 
 .release-notes__entries {
   flex: var(--size-content-3);

@@ -6,8 +6,6 @@
 @import url(./utilities/reel.css);
 @import url(./utilities/stack.css);
 @import url(./utilities/constrained.css);
-@import url(./utilities/prose.css);
-@import url(./utilities/content.css);
 
 .hero {
   display: grid;
@@ -72,20 +70,21 @@
   color: var(--text-secondary);
 }
 
-.content--intro {
+.intro {
+  padding: var(--space);
   padding-block-end: 0;
 }
 
-.content--intro p {
+.intro p {
   font-size: var(--font-size-4);
   line-height: var(--font-lineheight-3);
 }
 
-.content--overview h3 {
+.overview h3 {
   font-size: var(--font-size-3);
 }
 
-.content--overview .footnotes {
+.overview .footnotes {
   border-block-start: var(--border);
   margin-block-start: var(--size-10);
   padding-block-start: var(--size-2);
@@ -147,6 +146,7 @@
 
 .reviews__viewport {
   position: relative;
+  max-inline-size: var(--size-content-3);
   padding-inline: var(--size-2);
 }
 
@@ -194,4 +194,19 @@
 .review__cite {
   margin-block-start: auto;
   font-size: var(--font-size-0);
+}
+
+:where(.page) {
+  padding: var(--space);
+
+  max-inline-size: var(--size-content-3);
+  margin-inline: auto;
+
+  > * + * {
+    margin-block-start: var(--space);
+  }
+}
+
+.page--overview {
+  padding: 0;
 }
