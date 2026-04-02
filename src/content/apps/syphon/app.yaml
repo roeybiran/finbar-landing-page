@@ -13,7 +13,7 @@ gumroadId: inkolq
 metaDescription: Syphon is an application and window switcher designed for keyboard enthusiasts.
 siteUrl: https://syphonapp.com
 downloadName: Syphon
-xHandle: roeybiran
+xHandle: getsyphon
 ogImagePath: /syphon/og.jpg
 overview: syphon/syphon
 help: syphon/help
@@ -30,7 +30,7 @@ extraFeatures:
   - title: Adaptive
     content: >-
       Syphon learns from your habits and gets smarter with use. If you're a
-      designer working in [Figma](https://figma.com) regularly and type "fi"
+      designer working in Figma regularly and type "fi"
       into Syphon's search field, it'll understand that you **probably** want
       to open the design tool and not, for example, Finder.
     image: ./media/feature-adaptive.svg
