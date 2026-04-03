@@ -1,4 +1,4 @@
-### Item Actions
+### Actions
 
 | Keyboard Shortcut | Selected Item | Action                               |
 | ----------------- | ------------- | ------------------------------------ |

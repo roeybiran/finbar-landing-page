@@ -5,7 +5,7 @@ import { appIdFromEntry, createAppSchema } from "./index";
 
 const apps = defineCollection({
   loader: glob({
-    base: "src/content/apps",
+    base: "src/content",
     pattern: "*/app.yaml",
     generateId: ({ entry }) => appIdFromEntry(entry),
   }),
@@ -14,7 +14,7 @@ const apps = defineCollection({
 
 const appDocuments = defineCollection({
   loader: glob({
-    base: "src/content/apps",
+    base: "src/content",
     pattern: "*/*.{md,mdx}",
     generateId: ({ entry }) => entry.replace(/\.mdx?$/, ""),
   }),

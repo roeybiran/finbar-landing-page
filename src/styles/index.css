@@ -71,8 +71,7 @@
 }
 
 .intro {
-  padding: var(--space);
-  padding-block-end: 0;
+  padding-inline: var(--space);
 }
 
 .intro p {

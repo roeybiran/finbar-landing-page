@@ -94,6 +94,7 @@ const extraFeatures = await Promise.all(
     }
 
     <section class="overview">
+      <header><h2 class="sr-only">Features</h2></header>
       <Content components={{ BigFeature, Image }} />
     </section>
 
@@ -101,7 +102,7 @@ const extraFeatures = await Promise.all(
       extraFeatures.length > 0 && (
         <section class="extra-features">
           <header class="extra-features__header">
-            <h3 class="extra-features__title">Even More</h3>
+            <h2 class="extra-features__title">Even More</h2>
           </header>
           <div class="extra-features__content">
             {extraFeatures.map((feature) => (
