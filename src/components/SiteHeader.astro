@@ -4,10 +4,11 @@ import type { ImageMetadata } from "astro";
 
 interface Props {
   productName: string;
-  productIcon: ImageMetadata;
+  appIcon: ImageMetadata;
+  appIconDark: ImageMetadata;
 }
 
-const { productName, productIcon } = Astro.props;
+const { productName, appIcon, appIconDark } = Astro.props;
 ---
 
 <nav id="site-header" class="site-header">
@@ -15,10 +16,16 @@ const { productName, productIcon } = Astro.props;
     <div class="site-header__section site-header__section--leading">
       <a class="site-header__link site-header__link--home" href="/">
         <Image
-          src={productIcon}
+          src={appIcon}
           alt=""
           aria-hidden="true"
-          class="site-header__icon"
+          class="site-header__icon site-header__icon--light"
+        />
+        <Image
+          src={appIconDark}
+          alt=""
+          aria-hidden="true"
+          class="site-header__icon site-header__icon--dark"
         />
         {productName}
       </a>
@@ -88,5 +95,19 @@ const { productName, productIcon } = Astro.props;
   .site-header__icon {
     inline-size: var(--size-5);
     block-size: var(--size-5);
+  }
+
+  .site-header__icon--dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .site-header__icon--light {
+      display: none;
+    }
+
+    .site-header__icon--dark {
+      display: block;
+    }
   }
 </style>

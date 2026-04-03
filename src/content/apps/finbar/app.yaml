@@ -6,7 +6,8 @@ intro: >-
   without sacrificing an ounce of speed. With Finbar, you'll unlock the menu
   bar's true potential as a native, ubiquitous command palette.
 releaseDate: 2022-11-12
-icon: ./media/icon.png
+appIcon: ./media/app-icon.png
+appIconDark: ./media/app-icon-dark.png
 coverImage: ./media/cover.png
 gumroadId: mgpnr
 metaDescription: Finbar is a Mac app for supercharged menu bar searching.

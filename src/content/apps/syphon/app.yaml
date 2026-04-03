@@ -7,7 +7,8 @@ intro: >-
   and keyboard usage in mind, you're guaranteed to switch to the app you need
   extremely quickly — even if you have hundreds open.
 releaseDate: 2024-09-01
-icon: ./media/icon.png
+appIcon: ./media/app-icon.png
+appIconDark: ./media/app-icon-dark.png
 coverImage: ./media/cover.png
 gumroadId: inkolq
 metaDescription: Syphon is an application and window switcher designed for keyboard enthusiasts.

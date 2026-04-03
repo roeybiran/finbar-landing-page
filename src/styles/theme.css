@@ -141,8 +141,9 @@
   --red-12: light-dark(#641723, #ffd1d9);
 
   --font-ui: "Geist Sans", var(--font-system-ui);
-  --font-code: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
-    Consolas, monospace;
+  --font-code:
+    "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
   --font-monospace-code: var(--font-code);
   --apl-blue: var(--blue-9);
   --apl-blue-hover: var(--blue-10);
@@ -191,7 +192,7 @@
 
   --site-header-height: var(--size-8);
 
-  color-scheme: dark;
+  color-scheme: light dark;
   scroll-behavior: smooth;
   font-family: var(--font-ui);
   color: var(--text-primary);
@@ -246,7 +247,6 @@ body {
 main {
   min-inline-size: 0;
 }
-
 
 h1,
 h2,

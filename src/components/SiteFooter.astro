@@ -15,7 +15,13 @@ const year = new Date().getFullYear();
   <div class="site-footer__inner">
     <ul class="site-footer__links | cluster">
       <li class="site-footer__link">
-        <a class="site-footer__icon-link" href={`https://x.com/${xHandle}`} aria-label="X">
+        <a
+          class="site-footer__icon-link"
+          href={`https://x.com/${xHandle}`}
+          aria-label="X"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span class="sr-only">X</span>
           <XLogoIcon aria-hidden="true" focusable="false" />
         </a>
@@ -25,6 +31,8 @@ const year = new Date().getFullYear();
           class="site-footer__icon-link"
           href="mailto:roeybiran@icloud.com"
           aria-label="Email"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           <span class="sr-only">Email</span>
           <EnvelopeIcon aria-hidden="true" focusable="false" />
@@ -51,6 +59,7 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__links {
+    padding-inline: 0;
     --cluster-space: var(--size-2);
     list-style: none;
   }
