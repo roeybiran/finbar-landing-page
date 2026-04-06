@@ -54,15 +54,18 @@ const { productName, appIcon, appIconDark } = Astro.props;
     display: flex;
     align-items: center;
     block-size: 100%;
+    inline-size: 100%;
   }
 
   .site-header__inner {
     display: flex;
     block-size: 100%;
+    inline-size: 100%;
     justify-content: space-between;
     align-items: center;
     gap: var(--space);
-    padding: 0 var(--space);
+    padding-block: 0;
+    padding-inline: var(--space);
     box-sizing: border-box;
   }
 

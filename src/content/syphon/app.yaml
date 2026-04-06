@@ -35,3 +35,13 @@ extraFeatures:
       into Syphon's search field, it'll understand that you **probably** want
       to open the design tool and not, for example, Finder.
     image: ./media/feature-adaptive.svg
+  - title: Vertical Design
+    content: >-
+      Results stay vertically anchored, so the layout remains familiar as you
+      move through your search.
+    image: ./media/feature-vertical-design.svg
+  - title: Dynamic Icons
+    content: >-
+      App icons grow with the available space, making results easier to
+      recognize at a glance.
+    image: ./media/feature-dynamic-icons.svg
