@@ -8,7 +8,7 @@ intro: >-
 releaseDate: 2022-11-12
 appIcon: ./media/app-icon.png
 appIconDark: ./media/app-icon-dark.png
-coverImage: ./media/cover.png
+coverImage: ./media/hero.svg
 gumroadId: mgpnr
 metaDescription: Finbar is a Mac app for supercharged menu bar searching.
 siteUrl: https://finbarapp.com

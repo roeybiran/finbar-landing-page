@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import heroBackground from "../assets/bg.jpg";
 import BigFeature from "../components/BigFeature.astro";
 import CTAButton from "../components/CTAButton.astro";
 import { render } from "astro:content";
@@ -36,6 +37,12 @@ const extraFeatures = await Promise.all(
   <div class="page page--overview">
     <header class="hero">
       <figure class="hero__cover-wrapper">
+        <Image
+          src={heroBackground}
+          alt=""
+          aria-hidden="true"
+          class="hero__background"
+        />
         <Image
           src={app.coverImage}
           alt={`${app.name} screenshot`}

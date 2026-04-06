@@ -30,13 +30,12 @@
   overflow: hidden;
 }
 
-.big-feature__media  img,
-.big-feature__media  video {
+.big-feature__media img,
+.big-feature__media video {
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: left;
 }
 
 .big-feature__gallery {

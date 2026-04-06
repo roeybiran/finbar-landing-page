@@ -11,32 +11,34 @@ interface Props {
 const { productName, appIcon, appIconDark } = Astro.props;
 ---
 
-<nav id="site-header" class="site-header">
-  <div class="site-header__inner">
-    <div class="site-header__section site-header__section--leading">
-      <a class="site-header__link site-header__link--home" href="/">
-        <Image
-          src={appIcon}
-          alt=""
-          aria-hidden="true"
-          class="site-header__icon site-header__icon--light"
-        />
-        <Image
-          src={appIconDark}
-          alt=""
-          aria-hidden="true"
-          class="site-header__icon site-header__icon--dark"
-        />
-        {productName}
-      </a>
+<header class="site-header">
+  <nav id="site-header" class="site-header__nav" aria-label="Primary">
+    <div class="site-header__inner">
+      <div class="site-header__section site-header__section--leading">
+        <a class="site-header__link site-header__link--home" href="/">
+          <Image
+            src={appIcon}
+            alt=""
+            aria-hidden="true"
+            class="site-header__icon site-header__icon--light"
+          />
+          <Image
+            src={appIconDark}
+            alt=""
+            aria-hidden="true"
+            class="site-header__icon site-header__icon--dark"
+          />
+          {productName}
+        </a>
+      </div>
+      <div class="site-header__section site-header__section--trailing">
+        <a class="site-header__link site-header__link--secondary" href="/help">
+          Support
+        </a>
+      </div>
     </div>
-    <div class="site-header__section site-header__section--trailing">
-      <a class="site-header__link site-header__link--secondary" href="/help">
-        Support
-      </a>
-    </div>
-  </div>
-</nav>
+  </nav>
+</header>
 
 <style>
   .site-header {
@@ -48,13 +50,20 @@ const { productName, appIcon, appIconDark } = Astro.props;
     inset-block-start: 0;
   }
 
+  .site-header__nav {
+    display: flex;
+    align-items: center;
+    block-size: 100%;
+  }
+
   .site-header__inner {
     display: flex;
+    block-size: 100%;
     justify-content: space-between;
     align-items: center;
     gap: var(--space);
-    padding-block: var(--size-2);
-    padding-inline: var(--space);
+    padding: 0 var(--space);
+    box-sizing: border-box;
   }
 
   .site-header__section {
