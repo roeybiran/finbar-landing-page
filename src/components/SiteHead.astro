@@ -1,5 +1,6 @@
 ---
 import type { ImageMetadata } from "astro";
+import Skeleton from "./Skeleton.astro";
 
 interface Props {
   pageTitle: string;
@@ -28,6 +29,7 @@ const ogImageUrl = `${protocol}//${hostname}${port ? `:${port}` : ""}${ogImage}`
 ---
 
 <head>
+  <Skeleton />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link

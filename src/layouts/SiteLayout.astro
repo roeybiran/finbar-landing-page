@@ -9,6 +9,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 
 interface Props {
   productName: string;
+  productTagline: string;
   appIcon: ImageMetadata;
   appIconDark: ImageMetadata;
   xHandle: string;
@@ -20,6 +21,7 @@ interface Props {
 
 const {
   productName,
+  productTagline,
   appIcon,
   appIconDark,
   xHandle,
@@ -29,7 +31,8 @@ const {
   ogImage,
 }: Props = Astro.props;
 
-const composedTitle = pageTitle ? `${productName}: ${pageTitle}` : productName;
+const titlePrefix = pageTitle ? `${pageTitle} | ${productName}` : productName;
+const composedTitle = `${titlePrefix} — ${productTagline}`;
 ---
 
 <!doctype html>

@@ -8,6 +8,7 @@ interface Props {
   alt?: string;
   class?: string;
   imageClass?: string;
+  priority?: boolean;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   alt = "",
   class: className,
   imageClass,
+  priority = false,
 } = Astro.props;
 
 const ariaLabel = alt || undefined;
@@ -32,6 +34,7 @@ const isDecorative = !alt;
     src={image}
     alt=""
     aria-hidden="true"
+    priority={priority}
     class:list={[
       "dynamic-image-container__image",
       darkImage && "dynamic-image-container__image--light",
@@ -44,6 +47,7 @@ const isDecorative = !alt;
         src={darkImage}
         alt=""
         aria-hidden="true"
+        priority={priority}
         class:list={[
           "dynamic-image-container__image",
           "dynamic-image-container__image--dark",

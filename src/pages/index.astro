@@ -29,6 +29,7 @@ const extraFeatures = await Promise.all(
 
 <SiteLayout
   productName={app.name}
+  productTagline={app.tagline}
   appIcon={app.appIcon}
   appIconDark={app.appIconDark}
   xHandle={app.xHandle}
@@ -44,11 +45,13 @@ const extraFeatures = await Promise.all(
           darkImage={heroBackgroundDark}
           class="hero__background"
           imageClass="hero__background-image"
+          priority
         />
         <Image
           src={app.coverImage}
           alt={`${app.name} screenshot`}
           class="hero__cover"
+          priority
         />
       </figure>
       <div class="hero__content">
@@ -79,7 +82,7 @@ const extraFeatures = await Promise.all(
       app.reviews && (
         <section class="reviews | center intrinsic stack">
           <header class="reviews__header">
-            <h2 class="reviews__title | sr-only">Reviews</h2>
+            <h2 class="reviews__title">What People are Saying</h2>
           </header>
           <div class="reviews__viewport">
             <div class="reviews__list | reel" data-marquee>
