@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image: ImageMetadata;
+  darkImage?: ImageMetadata;
+  alt?: string;
+  class?: string;
+  imageClass?: string;
+}
+
+const {
+  image,
+  darkImage,
+  alt = "",
+  class: className,
+  imageClass,
+} = Astro.props;
+
+const ariaLabel = alt || undefined;
+const isDecorative = !alt;
+---
+
+<span
+  class:list={["dynamic-image-container", className]}
+  aria-hidden={isDecorative ? "true" : undefined}
+  aria-label={ariaLabel}
+  role={isDecorative ? undefined : "img"}
+>
+  <Image
+    src={image}
+    alt=""
+    aria-hidden="true"
+    class:list={[
+      "dynamic-image-container__image",
+      darkImage && "dynamic-image-container__image--light",
+      imageClass,
+    ]}
+  />
+  {
+    darkImage && (
+      <Image
+        src={darkImage}
+        alt=""
+        aria-hidden="true"
+        class:list={[
+          "dynamic-image-container__image",
+          "dynamic-image-container__image--dark",
+          imageClass,
+        ]}
+      />
+    )
+  }
+</span>
+
+<style>
+  .dynamic-image-container {
+    display: grid;
+    min-inline-size: 0;
+    min-block-size: 0;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    overflow: clip;
+  }
+
+  .dynamic-image-container__image {
+    grid-area: 1 / 1;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+  }
+
+  .dynamic-image-container__image--dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .dynamic-image-container__image--light {
+      display: none;
+    }
+
+    .dynamic-image-container__image--dark {
+      display: block;
+    }
+  }
+</style>

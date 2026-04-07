@@ -1,8 +1,10 @@
 ---
-import { Image } from "astro:assets";
 import heroBackground from "../assets/bg.jpg";
+import heroBackgroundDark from "../assets/bg-dark.jpg";
 import BigFeature from "../components/BigFeature.astro";
 import CTAButton from "../components/CTAButton.astro";
+import DynamicImageContainer from "../components/DynamicImageContainer.astro";
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
@@ -37,11 +39,11 @@ const extraFeatures = await Promise.all(
   <div class="page page--overview">
     <header class="hero">
       <figure class="hero__cover-wrapper">
-        <Image
-          src={heroBackground}
-          alt=""
-          aria-hidden="true"
+        <DynamicImageContainer
+          image={heroBackground}
+          darkImage={heroBackgroundDark}
           class="hero__background"
+          imageClass="hero__background-image"
         />
         <Image
           src={app.coverImage}

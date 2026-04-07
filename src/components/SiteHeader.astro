@@ -1,6 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import DynamicImageContainer from "./DynamicImageContainer.astro";
 
 interface Props {
   productName: string;
@@ -16,17 +16,11 @@ const { productName, appIcon, appIconDark } = Astro.props;
     <div class="site-header__inner">
       <div class="site-header__section site-header__section--leading">
         <a class="site-header__link site-header__link--home" href="/">
-          <Image
-            src={appIcon}
-            alt=""
-            aria-hidden="true"
-            class="site-header__icon site-header__icon--light"
-          />
-          <Image
-            src={appIconDark}
-            alt=""
-            aria-hidden="true"
-            class="site-header__icon site-header__icon--dark"
+          <DynamicImageContainer
+            image={appIcon}
+            darkImage={appIconDark}
+            class="site-header__icon"
+            imageClass="site-header__icon-image"
           />
           {productName}
         </a>
@@ -104,22 +98,14 @@ const { productName, appIcon, appIconDark } = Astro.props;
     font-size: var(--font-size-0);
   }
 
-  .site-header__icon {
+  :global(.site-header__icon) {
+    display: grid;
     inline-size: var(--size-5);
     block-size: var(--size-5);
+    flex: none;
   }
 
-  .site-header__icon--dark {
-    display: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .site-header__icon--light {
-      display: none;
-    }
-
-    .site-header__icon--dark {
-      display: block;
-    }
+  :global(.site-header__icon-image) {
+    object-fit: contain;
   }
 </style>
