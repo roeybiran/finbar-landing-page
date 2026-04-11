@@ -9,7 +9,7 @@
 
 .hero {
   display: grid;
-  block-size: calc(100lvb - var(--site-header-height));
+  block-size: calc(100svb - var(--site-header-height));
   gap: var(--space);
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
@@ -41,7 +41,7 @@
   block-size: 100%;
 }
 
-.hero__background-image {
+.hero-bg {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
@@ -50,10 +50,14 @@
 .hero__cover {
   place-self: center;
   grid-area: 1/1;
+}
+
+.hero-image {
   inline-size: auto;
   block-size: auto;
   max-inline-size: calc(100% - (var(--space) * 2));
   max-block-size: calc(100% - (var(--space) * 2));
+  object-fit: contain;
 }
 
 .hero__content {

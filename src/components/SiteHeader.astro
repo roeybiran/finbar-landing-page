@@ -20,7 +20,7 @@ const { productName, appIcon, appIconDark } = Astro.props;
             image={appIcon}
             darkImage={appIconDark}
             class="site-header__icon"
-            imageClass="site-header__icon-image"
+            imageProps={{ class: "site-header__icon-image" }}
           />
           {productName}
         </a>
@@ -106,6 +106,8 @@ const { productName, appIcon, appIconDark } = Astro.props;
   }
 
   :global(.site-header__icon-image) {
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: contain;
   }
 </style>

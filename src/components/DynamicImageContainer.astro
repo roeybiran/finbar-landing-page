@@ -1,40 +1,59 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import type { ComponentProps } from "astro/types";
+
+type ImageProps = Partial<
+  Omit<ComponentProps<typeof Image>, "src" | "alt" | "inferSize" | "width" | "height">
+>;
 
 interface Props {
   image: ImageMetadata;
-  darkImage?: ImageMetadata;
+  darkImage?: ImageMetadata | undefined;
   alt?: string;
   class?: string;
-  imageClass?: string;
-  priority?: boolean;
+  imageProps?: ImageProps;
 }
 
 const {
   image,
   darkImage,
   alt = "",
-  class: className,
-  imageClass,
-  priority = false,
+  class: containerClass,
+  imageProps = {},
 } = Astro.props;
+
+const {
+  class: imageClass,
+  ...lightImageProps
+} = imageProps;
+const lightImageComponentProps = {
+  src: image,
+  alt: "",
+  "aria-hidden": "true",
+  ...lightImageProps,
+} as ComponentProps<typeof Image>;
+const darkImageComponentProps = darkImage
+  ? ({
+    src: darkImage,
+    alt: "",
+    "aria-hidden": "true",
+    ...lightImageProps,
+  } as ComponentProps<typeof Image>)
+  : undefined;
 
 const ariaLabel = alt || undefined;
 const isDecorative = !alt;
 ---
 
 <span
-  class:list={["dynamic-image-container", className]}
+  class:list={["dynamic-image-container", containerClass]}
   aria-hidden={isDecorative ? "true" : undefined}
   aria-label={ariaLabel}
   role={isDecorative ? undefined : "img"}
 >
   <Image
-    src={image}
-    alt=""
-    aria-hidden="true"
-    priority={priority}
+    {...lightImageComponentProps}
     class:list={[
       "dynamic-image-container__image",
       darkImage && "dynamic-image-container__image--light",
@@ -42,16 +61,14 @@ const isDecorative = !alt;
     ]}
   />
   {
-    darkImage && (
+    darkImageComponentProps && (
       <Image
-        src={darkImage}
-        alt=""
-        aria-hidden="true"
-        priority={priority}
+        {...darkImageComponentProps}
         class:list={[
           "dynamic-image-container__image",
           "dynamic-image-container__image--dark",
           imageClass,
+          typeof imageClass === "string" && `${imageClass}--dark`,
         ]}
       />
     )
@@ -71,12 +88,8 @@ const isDecorative = !alt;
   .dynamic-image-container__image {
     grid-area: 1 / 1;
     display: block;
-    inline-size: 100%;
-    block-size: 100%;
     min-inline-size: 0;
     min-block-size: 0;
-    max-inline-size: 100%;
-    max-block-size: 100%;
   }
 
   .dynamic-image-container__image--dark {
