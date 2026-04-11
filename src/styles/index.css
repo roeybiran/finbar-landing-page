@@ -17,47 +17,38 @@
   padding-block-end: var(--space);
 }
 
-.hero__cover-wrapper {
+.hero-image-wrapper {
   display: grid;
   position: relative;
 
   > * {
+    grid-area: 1/1;
+    inline-size: 100%;
+    block-size: 100%;
     min-block-size: 0;
     min-inline-size: 0;
   }
 }
 
-.hero__cover-wrapper::after {
+.hero-image-wrapper::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, var(--app-bg) 5%, transparent 25%);
 }
 
-.hero__background {
-  grid-area: 1/1;
-  display: grid;
+.hero__bg {
   inline-size: 100%;
   block-size: 100%;
 }
 
-.hero-bg {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-
-.hero__cover {
+.hero__image {
   place-self: center;
-  grid-area: 1/1;
-}
+  align-self: flex-end;
 
-.hero-image {
-  inline-size: auto;
-  block-size: auto;
-  max-inline-size: calc(100% - (var(--space) * 2));
-  max-block-size: calc(100% - (var(--space) * 2));
-  object-fit: contain;
+  --size: calc(100% - (2 * var(--space)));
+  inline-size: var(--size);
+  block-size: var(--size);
 }
 
 .hero__content {

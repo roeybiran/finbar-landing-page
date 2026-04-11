@@ -19,7 +19,7 @@ const heroDarkModules = import.meta.glob<{ default: ImageMetadata }>(
   "../content/*/media/hero-dark.{avif,jpeg,jpg,png,svg,webp}",
 );
 const heroDarkModulePath = Object.keys(heroDarkModules).find((path) =>
-  path.startsWith(`../content/${appEntry.id}/media/hero-dark.`)
+  path.startsWith(`../content/${appEntry.id}/media/hero-dark.`),
 );
 const heroDarkModule = heroDarkModulePath
   ? heroDarkModules[heroDarkModulePath]
@@ -52,19 +52,18 @@ const extraFeatures = await Promise.all(
 >
   <div class="page page--overview">
     <header class="hero">
-      <figure class="hero__cover-wrapper">
+      <figure class="hero-image-wrapper">
         <DynamicImageContainer
           image={heroBackground}
           darkImage={heroBackgroundDark}
-          class="hero__background"
-          imageProps={{ class: "hero-bg", loading: "eager" }}
+          class="hero__bg"
+          imageProps={{ loading: "eager" }}
         />
         <DynamicImageContainer
           image={app.coverImage}
           darkImage={heroDarkImage}
-          alt={`${app.name} screenshot`}
-          class="hero__cover"
-          imageProps={{ class: "hero-image", loading: "eager" }}
+          class="hero__image"
+          imageProps={{ loading: "eager" }}
         />
       </figure>
       <div class="hero__content">

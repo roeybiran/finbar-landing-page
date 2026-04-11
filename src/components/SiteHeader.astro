@@ -20,7 +20,6 @@ const { productName, appIcon, appIconDark } = Astro.props;
             image={appIcon}
             darkImage={appIconDark}
             class="site-header__icon"
-            imageProps={{ class: "site-header__icon-image" }}
           />
           {productName}
         </a>
@@ -98,16 +97,19 @@ const { productName, appIcon, appIconDark } = Astro.props;
     font-size: var(--font-size-0);
   }
 
+  .site-header__link--secondary:hover {
+    text-decoration: underline;
+  }
+
+  .site-header__link--secondary:active {
+    text-decoration: underline;
+  }
+
   :global(.site-header__icon) {
-    display: grid;
+    display: block;
     inline-size: var(--size-5);
     block-size: var(--size-5);
     flex: none;
-  }
-
-  :global(.site-header__icon-image) {
-    inline-size: 100%;
-    block-size: 100%;
     object-fit: contain;
   }
 </style>
