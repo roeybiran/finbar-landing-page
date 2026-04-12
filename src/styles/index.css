@@ -37,15 +37,13 @@
   background: linear-gradient(to top, var(--app-bg) 5%, transparent 25%);
 }
 
-:global(.hero__bg),
-:global(.hero__bg--dark) {
+.hero__bg {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
 }
 
-:global(.hero__image),
-:global(.hero__image--dark) {
+.hero__image {
   place-self: center;
   align-self: flex-end;
 
