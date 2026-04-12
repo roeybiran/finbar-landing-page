@@ -1,5 +1,4 @@
 ---
-import type { ImageMetadata } from "astro";
 import heroBackground from "../assets/bg.jpg";
 import heroBackgroundDark from "../assets/bg-dark.jpg";
 import BigFeature from "../components/BigFeature.astro";
@@ -15,18 +14,6 @@ import { getLatestAppDownload } from "../utils/s3";
 const appEntry = await getCurrentAppEntry();
 const overviewEntry = await getAppDocumentEntry(appEntry.data.overview);
 const app = appEntry.data;
-const heroDarkModules = import.meta.glob<{ default: ImageMetadata }>(
-  "../content/*/media/hero-dark.{avif,jpeg,jpg,png,svg,webp}",
-);
-const heroDarkModulePath = Object.keys(heroDarkModules).find((path) =>
-  path.startsWith(`../content/${appEntry.id}/media/hero-dark.`),
-);
-const heroDarkModule = heroDarkModulePath
-  ? heroDarkModules[heroDarkModulePath]
-  : undefined;
-const heroDarkImage = heroDarkModule
-  ? (await heroDarkModule()).default
-  : undefined;
 const { Content } = await render(overviewEntry);
 const latestDownload = await getLatestAppDownload(appEntry.id);
 const buyLink = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
@@ -60,8 +47,8 @@ const extraFeatures = await Promise.all(
           imageProps={{ loading: "eager" }}
         />
         <DynamicImageContainer
-          image={app.coverImage}
-          darkImage={heroDarkImage}
+          image={app.heroImage}
+          darkImage={app.heroImageDark}
           class="hero__image"
           imageProps={{ loading: "eager" }}
         />

@@ -9,7 +9,7 @@ intro: >-
 releaseDate: 2024-09-01
 appIcon: ./media/app-icon.png
 appIconDark: ./media/app-icon-dark.png
-coverImage: ./media/cover.png
+heroImage: ./media/cover.png
 gumroadId: inkolq
 metaDescription: Syphon is an application and window switcher designed for keyboard enthusiasts.
 siteUrl: https://syphonapp.com
