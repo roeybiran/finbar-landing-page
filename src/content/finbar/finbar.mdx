@@ -1,4 +1,6 @@
+import DynamicImageContainer from "../../components/DynamicImageContainer.astro";
 import fallback from "./media/fallback.png";
+import fuzzySearchDark from "./media/fuzzy-search-dark.png";
 import fuzzySearch from "./media/fuzzy-search.png";
 import navigation from "./media/navigation.jpg";
 import recents1 from "./media/recents-1.png";
@@ -23,7 +25,13 @@ import scripts from "./media/scripts.png";
     Find the menu item you were looking for faster and with minimal typing, all
     while eschewing tiresome memorization of its title.
   </p>
-  <Image slot="media" src={fuzzySearch} alt="Fuzzy Search" />
+  <DynamicImageContainer
+    slot="media"
+    image={fuzzySearch}
+    darkImage={fuzzySearchDark}
+    alt="Fuzzy Search"
+    class="big-feature__image"
+  />
 </BigFeature>
 
 <BigFeature title="Rule Editor">

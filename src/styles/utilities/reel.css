@@ -14,39 +14,3 @@
     scroll-snap-stop: always;
   }
 }
-
-.marquee {
-  inline-size: max-content;
-  overflow: visible;
-  scroll-snap-type: none;
-  animation: marquee 24s linear infinite;
-  will-change: transform;
-
-  > * {
-    scroll-snap-align: none;
-    scroll-snap-stop: normal;
-  }
-}
-
-.marquee:hover,
-.marquee:focus-within {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(
-      calc(-50% - (var(--reel-gap, var(--space)) / 2))
-    );
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    animation: none;
-  }
-}

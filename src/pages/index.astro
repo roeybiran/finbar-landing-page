@@ -79,12 +79,12 @@ const extraFeatures = await Promise.all(
 
     {
       app.reviews && (
-        <section class="reviews | center intrinsic stack">
-          <header class="reviews__header">
-            <h2 class="reviews__title">What People are Saying</h2>
+        <section class="section section--reviews">
+          <header class="section__header | center">
+            <h2 class="section__title">What People are Saying</h2>
           </header>
           <div class="reviews__viewport">
-            <div class="reviews__list | reel" data-marquee>
+            <div class="reviews__list | reel">
               {app.reviews.map((review) => (
                 <article class="review">
                   <blockquote class="review__quote">
@@ -104,10 +104,12 @@ const extraFeatures = await Promise.all(
       )
     }
 
-    <section class="overview">
-      <header><h2 class="sr-only">Features</h2></header>
+    <div>
+      <header class="section__header">
+        <h2 class="section__title | center">Features</h2>
+      </header>
       <Content components={{ BigFeature, Image }} />
-    </section>
+    </div>
 
     {
       extraFeatures.length > 0 && (
@@ -139,5 +141,3 @@ const extraFeatures = await Promise.all(
     }
   </div>
 </SiteLayout>
-
-<script src="../scripts/marquee.ts"></script>

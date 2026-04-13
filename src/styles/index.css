@@ -153,6 +153,21 @@
   margin: 0;
 }
 
+.section--reviews {
+  display: grid;
+  place-content: center;
+  gap: var(--space);
+
+  > * {
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+}
+
+.section__title {
+  text-align: center;
+}
+
 .reviews {
   max-inline-size: var(--size-content-3);
   overflow-x: clip;
@@ -162,22 +177,6 @@
   position: relative;
   max-inline-size: var(--size-content-3);
   padding-inline: var(--size-2);
-}
-
-.reviews__viewport::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to right,
-    var(--app-bg) 0%,
-    var(--app-bg) 12%,
-    transparent 24%,
-    transparent 76%,
-    var(--app-bg) 88%,
-    var(--app-bg) 100%
-  );
 }
 
 .reviews__list {
