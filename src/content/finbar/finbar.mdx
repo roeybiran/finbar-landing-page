@@ -5,7 +5,8 @@ import fuzzySearch from "./media/fuzzy-search.png";
 import navigation from "./media/navigation.jpg";
 import recents1 from "./media/recents-1.png";
 import recents2 from "./media/recents-2.png";
-import ruleEditor from "./media/rule-editor.png";
+import rulesDark from "./media/rules-dark.png";
+import rules from "./media/rules.png";
 import scripts from "./media/scripts.png";
 
 <BigFeature title="Recents">
@@ -39,7 +40,13 @@ import scripts from "./media/scripts.png";
     Create incredibly intricate rules using the Mac's tried and true rule
     editing interface, and never see an irrelevant menu item again.
   </p>
-  <Image slot="media" src={ruleEditor} alt="Rule Editor" />
+  <DynamicImageContainer
+    slot="media"
+    image={rules}
+    darkImage={rulesDark}
+    alt="Rule Editor"
+    class="big-feature__image"
+  />
 </BigFeature>
 
 <BigFeature title="Menu Bar Browsing">
