@@ -10,22 +10,32 @@ The rationale to this is as follows: some apps disable some of their menu items 
 
 Some menu items are disabled regardless of focus and will remain so after Finbar deactivates. Selecting them will trigger a system notification alerting you of this.
 
-### Searching vs. Browsing
+### List Mode and Outline Mode
 
-Finbar operates in two implicit "modes" - searching and browsing. The app enters searching mode whenever you type something in search field. Appropriately, you return to browsing mode by clearing the search field.
+Finbar can show menu items in two ways: list mode and outline mode. You can
+switch between them at any time, and Finbar keeps your current search intact.
 
-The differences between these two modes are:
+The differences are:
 
-| Searching                                                     | Browsing                      |
-| ------------------------------------------------------------- | ----------------------------- |
-| Items are a flat list                                         | Items are a browsable outline |
-| Deeply nested menu items' titles are preceded by the parent's | All titles shown as they are  |
+| List Mode                                                     | Outline Mode                           |
+| ------------------------------------------------------------- | -------------------------------------- |
+| Shows matches in a single list                               | Keeps matches in the menu hierarchy    |
+| Sorts items by fuzzy score                                   | Expands only the menus that match      |
+| Can show contextual titles and subtitles for nested items    | Keeps item titles exactly as they are  |
+| Best for quickly narrowing to the strongest match            | Best for exploring without losing context |
 
-When activating a "container" menu item, you enter a new, scoped context that can be further browsed or searched. The differences noted above still apply.
+### Narrowing the Search Scope
+
+If the current selection is a container item, you can narrow the search to that
+submenu and keep going from there. The scope bar above the search field shows
+where you are. To leave the current scope, press Backspace while the query is
+empty or click the scope bar's clear button.
 
 ### The Root Screen
 
-Another "mode" worth mentioning is Finbar's "root mode". This is Finbar's initial state, and you return to it by clearing the search field completely. This mode is a combination of the two mentioned above. Here, deeply nested items in the "Recents" section have their title preceded by their parent's, and they are not browsable. However, items in the "menu items" section will be a browsable outline and have their title shown as is.
+The root screen is Finbar's default state. You return to it by clearing the
+search field and leaving any active scope. Here, Recents appear as a simple
+list, while the menu bar itself remains available in outline mode.
 
 ### Using the Rule Editor
 

@@ -1,5 +1,4 @@
 import DynamicImageContainer from "../../components/DynamicImageContainer.astro";
-import fallback from "./media/fallback.png";
 import fuzzySearchDark from "./media/fuzzy-search-dark.png";
 import fuzzySearch from "./media/fuzzy-search.png";
 import navigation from "./media/navigation.jpg";
@@ -7,6 +6,7 @@ import recents1 from "./media/recents-1.png";
 import recents2 from "./media/recents-2.png";
 import rulesDark from "./media/rules-dark.png";
 import rules from "./media/rules.png";
+import scriptsDark from "./media/scripts-dark.png";
 import scripts from "./media/scripts.png";
 
 <BigFeature title="Recents">
@@ -65,13 +65,11 @@ import scripts from "./media/scripts.png";
     placed inside a designated folder and integrate them with the rest of the
     menu bar, essentially a way for you to add "menu items" of your own.
   </p>
-  <Image slot="media" src={scripts} alt="Scripts" />
-</BigFeature>
-
-<BigFeature title="Fallback Search">
-  <p>
-    Couldn't find the menu item you were looking for? Searching the system's
-    help menu remains a click away.
-  </p>
-  <Image slot="media" src={fallback} alt="Fallback Search" />
+  <DynamicImageContainer
+    slot="media"
+    image={scripts}
+    darkImage={scriptsDark}
+    alt="Scripts"
+    class="big-feature__image"
+  />
 </BigFeature>

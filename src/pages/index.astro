@@ -87,15 +87,15 @@ const extraFeatures = await Promise.all(
             <div class="reviews__list | reel">
               {app.reviews.map((review) => (
                 <article class="review">
-                  <blockquote class="review__quote">
-                    <p class="review__text">{review.text}</p>
-                  </blockquote>
-                  <footer class="review__cite">
-                    —{" "}
-                    <a href={review.url}>
-                      {review.reviewer}, <cite>{review.platform}</cite>
-                    </a>
-                  </footer>
+                  <a class="review__link" href={review.url}>
+                    <blockquote class="review__quote">
+                      <p class="review__text">{review.text}</p>
+                    </blockquote>
+                    <footer class="review__cite">
+                      <span class="review__reviewer">{review.reviewer}</span>
+                      <cite class="review__platform">{review.platform}</cite>
+                    </footer>
+                  </a>
                 </article>
               ))}
             </div>
@@ -115,7 +115,7 @@ const extraFeatures = await Promise.all(
       extraFeatures.length > 0 && (
         <section class="extra-features">
           <header class="extra-features__header">
-            <h2 class="extra-features__title">Even More</h2>
+            <h2 class="extra-features__title sr-only">Even More</h2>
           </header>
           <div class="extra-features__content">
             {extraFeatures.map((feature) => (
