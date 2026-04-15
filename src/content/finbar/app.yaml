@@ -46,20 +46,24 @@ extraFeatures:
     image: ./media/feature-fallback-search.svg
 reviews:
   - text: A must-have app for power users
-    reviewer: Michael P.
+    reviewer: Michael
     url: https://www.producthunt.com/products/finbar/reviews?review=726899
     platform: ProductHunt
+    avatar: ./media/review-producthunt.png
     rating: 5
   - text: Finbar is a treasure… The app is best in class
-    reviewer: Rick M.
+    reviewer: Rick
     url: https://www.producthunt.com/products/finbar/reviews?review=646983
     platform: ProductHunt
+    avatar: ./media/review-producthunt.png
     rating: 5
   - text: lovely features like fuzzy filtering and tracking of recently selected menu items
-    reviewer: Philipp T.
+    reviewer: Philipp
     url: https://creativerly.com/meetings-made-for-remote-teams/#finbar-→
     platform: Creativerly
+    avatar: ./media/review-creativerly.png
   - text: Offers several practical features compared Apple's help menu
-    reviewer: Nicolas F.
+    reviewer: Nicolas
     url: https://www.macg.co/logiciels/2023/07/finbar-un-nouvel-utilitaire-qui-cherche-des-commandes-dans-les-menus-de-macos-138369
     platform: MacGeneration
+    avatar: ./media/review-macgeneration.svg

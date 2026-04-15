@@ -31,6 +31,7 @@ export function createAppSchema(
     reviewer: z.string(),
     url: z.url(),
     platform: z.string(),
+    avatar: image().optional(),
     rating: z.number().optional(),
   });
 

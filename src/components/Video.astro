@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: string;
+  poster?: ImageMetadata | string;
+  class?: string;
+  width?: number;
+  height?: number;
+}
+
+const {
+  src,
+  poster,
+  class: className,
+  width,
+  height,
+} = Astro.props;
+
+const posterSrc = typeof poster === "string" ? poster : poster?.src;
+---
+
+<video
+  src={src}
+  poster={posterSrc}
+  class={className}
+  width={width}
+  height={height}
+  autoplay
+  loop
+  muted
+  playsinline
+>
+</video>
+
+<style>
+  video {
+    border-radius: var(--card-radius);
+  }
+</style>

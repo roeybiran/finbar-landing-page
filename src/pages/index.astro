@@ -87,11 +87,25 @@ const extraFeatures = await Promise.all(
             <div class="reviews__list | reel">
               {app.reviews.map((review) => (
                 <article class="review">
-                  <a class="review__link" href={review.url}>
+                  <a
+                    class="review__link"
+                    href={review.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <blockquote class="review__quote">
                       <p class="review__text">{review.text}</p>
                     </blockquote>
                     <footer class="review__cite">
+                      {
+                        review.avatar && (
+                          <Image
+                            class="review__avatar"
+                            src={review.avatar}
+                            alt=""
+                          />
+                        )
+                      }
                       <span class="review__reviewer">{review.reviewer}</span>
                       <cite class="review__platform">{review.platform}</cite>
                     </footer>
@@ -125,7 +139,6 @@ const extraFeatures = await Promise.all(
                     class="extra-feature__icon"
                     src={feature.image}
                     alt=""
-                    aria-hidden="true"
                   />
                   <span class="extra-feature__title">{feature.title}</span>
                 </header>

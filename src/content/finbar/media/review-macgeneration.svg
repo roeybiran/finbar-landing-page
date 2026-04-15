@@ -1,0 +1,22 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" rx="0" fill="#ff652c" />
+  <g transform="rotate(-5 200 200)">
+    <rect
+      x="40"
+      y="85"
+      width="340"
+      height="230"
+      rx="110"
+      fill="#fbb129"
+    />
+    <circle cx="115" cy="200" r="65" fill="#ff652c" />
+    <rect
+      x="205"
+      y="125"
+      width="140"
+      height="130"
+      rx="58"
+      fill="#ff652c"
+    />
+  </g>
+</svg>
