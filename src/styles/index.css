@@ -280,3 +280,9 @@
   max-inline-size: var(--size-content-3);
   margin-inline: auto;
 }
+
+.big-feature__mode-card header {
+  display: flex;
+  gap: var(--size-2);
+  align-items: center;
+}
