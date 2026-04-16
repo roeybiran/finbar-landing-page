@@ -187,7 +187,7 @@
 .review {
   position: relative;
   line-height: var(--font-lineheight-1);
-  font-size: var(--font-size-fluid-1);
+  font-size: var(--font-size-fluid-2);
 
   padding: var(--space);
   background: var(--ui-bg);
@@ -258,6 +258,22 @@
 
 .review__platform::before {
   color: var(--border-secondary);
+}
+
+.feature-cards {
+  max-inline-size: calc(2 * var(--size-content-3));
+  margin-inline: auto;
+  padding-inline: var(--space);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  justify-content: center;
+  align-content: center;
+
+  > * {
+    flex: var(--size-content-2);
+  }
 }
 
 :where(.page) {
