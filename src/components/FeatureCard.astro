@@ -32,10 +32,11 @@ const { image } = Astro.props;
     background: var(--ui-bg);
     border-radius: var(--card-radius);
     grid-template-rows: 2fr 1fr;
-  }
 
-  .feature-card__media {
-    background: var(--ui-bg);
+    > * {
+      min-block-size: 0;
+      min-inline-size: 0;
+    }
   }
 
   .feature-card__body {
@@ -43,17 +44,15 @@ const { image } = Astro.props;
   }
 
   .feature-card__image {
-    display: block;
+    block-size: 100%;
     inline-size: 100%;
+    object-fit: cover;
+    object-position: top;
   }
 
   .feature-card__copy {
     color: var(--text-secondary);
     text-wrap: pretty;
-  }
-
-  .feature-card__copy :global(p) {
-    margin: 0;
   }
 
   .feature-card__copy :global(strong) {
