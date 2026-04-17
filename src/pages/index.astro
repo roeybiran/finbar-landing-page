@@ -4,6 +4,7 @@ import heroBackgroundDark from "../assets/bg-dark.jpg";
 import BigFeature from "../components/BigFeature.astro";
 import CTAButton from "../components/CTAButton.astro";
 import DynamicImageContainer from "../components/DynamicImageContainer.astro";
+import Review from "../components/Review.astro";
 import { Image } from "astro:assets";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
@@ -85,33 +86,7 @@ const extraFeatures = await Promise.all(
           </header>
           <div class="reviews__viewport">
             <div class="reviews__list | reel">
-              {app.reviews.map((review) => (
-                <article class="review">
-                  <a
-                    class="review__link"
-                    href={review.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <blockquote class="review__quote">
-                      <p class="review__text">{review.text}</p>
-                    </blockquote>
-                    <footer class="review__cite">
-                      {
-                        review.avatar && (
-                          <Image
-                            class="review__avatar"
-                            src={review.avatar}
-                            alt=""
-                          />
-                        )
-                      }
-                      <span class="review__reviewer">{review.reviewer}</span>
-                      <cite class="review__platform">{review.platform}</cite>
-                    </footer>
-                  </a>
-                </article>
-              ))}
+              {app.reviews.map((review) => <Review {...review} />)}
             </div>
           </div>
         </section>
@@ -152,5 +127,21 @@ const extraFeatures = await Promise.all(
         </section>
       )
     }
+
+    <section class="footer-cta">
+      <DynamicImageContainer
+        image={app.appIcon}
+        darkImage={app.appIconDark}
+        class="footer-cta__icon"
+        alt=""
+      />
+      <p class="footer-cta__slogan">{app.footerSlogan}</p>
+      <div class="footer-cta__actions">
+        <CTAButton href={downloadLink}>Download</CTAButton>
+        <CTAButton href={buyLink} variant="secondary" data-js-buy=""
+          >Buy</CTAButton
+        >
+      </div>
+    </section>
   </div>
 </SiteLayout>

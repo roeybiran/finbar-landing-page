@@ -38,6 +38,7 @@ export function createAppSchema(
   return z.object({
     name: z.string(),
     tagline: z.string(),
+    footerSlogan: z.string(),
     intro: z.string(),
     releaseDate: z.date(),
     appIcon: image(),

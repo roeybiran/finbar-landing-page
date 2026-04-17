@@ -1,5 +1,6 @@
 name: Finbar
 tagline: Supercharged Menu Bar Search
+footerSlogan: Unleash your menu bar.
 intro: >-
   **Finbar** reimagines the Mac's built–in menu bar search with awesome
   features such as fuzzy filtering, recents, and rule-based filtering system,
@@ -45,24 +46,24 @@ extraFeatures:
       menu with one click.
     image: ./media/feature-fallback-search.svg
 reviews:
-  - text: A must-have app for power users
+  - text: A must-have app for power users.
     reviewer: Michael
     url: https://www.producthunt.com/products/finbar/reviews?review=726899
     platform: ProductHunt
     avatar: ./media/review-producthunt.png
     rating: 5
-  - text: Finbar is a treasure… The app is best in class
+  - text: Finbar is a treasure… The app is best in class.
     reviewer: Rick
     url: https://www.producthunt.com/products/finbar/reviews?review=646983
     platform: ProductHunt
     avatar: ./media/review-producthunt.png
     rating: 5
-  - text: lovely features like fuzzy filtering and tracking of recently selected menu items
+  - text: ... lovely features like fuzzy filtering and tracking of recently selected menu items.
     reviewer: Philipp
     url: https://creativerly.com/meetings-made-for-remote-teams/#finbar-→
     platform: Creativerly
     avatar: ./media/review-creativerly.png
-  - text: Offers several practical features compared Apple's help menu
+  - text: ... offers several practical features compared Apple's help menu.
     reviewer: Nicolas
     url: https://www.macg.co/logiciels/2023/07/finbar-un-nouvel-utilitaire-qui-cherche-des-commandes-dans-les-menus-de-macos-138369
     platform: MacGeneration
