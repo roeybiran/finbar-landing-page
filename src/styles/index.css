@@ -243,6 +243,7 @@
 .footer-cta__slogan {
   font-size: var(--font-size-fluid-3);
   font-weight: var(--bold);
+  line-height: var(--font-lineheight-0);
   text-align: center;
   text-wrap: balance;
 }
