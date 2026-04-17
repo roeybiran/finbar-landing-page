@@ -10,22 +10,27 @@ interface Props {
 const { slogan, theme = "gray", title } = Astro.props;
 ---
 
-<section class="big-feature">
-  <div class="big-feature__copy">
-    <h3
-      class:list={[
-        "big-feature__label",
-        `theme-${theme}`,
-      ]}
-    >
-      {title}
-    </h3>
-    <div class="big-feature__content">
-      {slogan && <p class="big-feature__slogan">{slogan}</p>}
-      <slot />
-    </div>
+<section class="big-feature stagger">
+  <h3
+    class:list={[
+      "big-feature__label",
+      `theme-${theme}`,
+    ]}
+  >
+    {title}
+  </h3>
+  <div class="big-feature__content">
+    {slogan && <p class="big-feature__slogan">{slogan}</p>}
+    <slot />
   </div>
   <div class="big-feature__media">
     <slot name="media" />
   </div>
+  {
+    Astro.slots.has("trailing-content") && (
+      <div class="big-feature__trailing-content">
+        <slot name="trailing-content" />
+      </div>
+    )
+  }
 </section>

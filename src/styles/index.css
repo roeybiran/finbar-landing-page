@@ -9,7 +9,7 @@
 
 .hero {
   display: grid;
-  block-size: calc(100svb - var(--site-header-height));
+  block-size: 100svb;
   gap: var(--space);
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
@@ -20,6 +20,10 @@
 .hero-image-wrapper {
   display: grid;
   position: relative;
+  align-self: end;
+  block-size: 100%;
+  inline-size: min(100%, var(--size-content-3));
+  justify-self: center;
 
   > * {
     grid-area: 1/1;
@@ -47,9 +51,8 @@
   place-self: center;
   align-self: flex-end;
 
-  --size: calc(100% - (2 * var(--space)));
-  inline-size: var(--size);
-  block-size: var(--size);
+  inline-size: calc(100% - (2 * var(--space)) + var(--site-header-height));
+  block-size: calc(100% - (2 * var(--space)) - var(--site-header-height));
   object-fit: contain;
 }
 
@@ -62,11 +65,20 @@
   gap: var(--space);
 }
 
-.hero__tagline {
+.hero__tagline,
+.footer-cta__slogan {
   text-align: center;
-  max-inline-size: var(--size-header-1);
   line-height: var(--font-lineheight-0);
   font-size: var(--font-size-fluid-3);
+  font-weight: var(--bold);
+}
+
+.hero__tagline {
+  max-inline-size: var(--size-header-1);
+}
+
+.hero__tagline-word {
+  display: inline-block;
 }
 
 .hero__actions {
@@ -168,8 +180,17 @@
 }
 
 .reviews__viewport {
-  max-inline-size: min(100%, 76rem);
+  position: relative;
+  max-inline-size: min(100%, var(--size-content-3));
   margin-inline: auto;
+}
+
+.reviews__viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, white, transparent 12%, transparent 88%, white);
 }
 
 .reviews__list {
@@ -212,24 +233,19 @@
 }
 
 .feature-cards {
-  max-inline-size: calc(2 * var(--size-content-3));
-  margin-inline: auto;
   padding-inline: var(--space);
 
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, min(100%, var(--size-content-2)));
   justify-content: center;
-  align-content: center;
-
-  > * {
-    flex: var(--size-content-2);
-  }
+  gap: var(--space);
 }
 
 .footer-cta {
+  min-block-size: 50svb;
   padding: var(--space);
   display: grid;
+  align-content: center;
   justify-items: center;
   gap: var(--space);
 }
@@ -241,11 +257,15 @@
 }
 
 .footer-cta__slogan {
-  font-size: var(--font-size-fluid-3);
-  font-weight: var(--bold);
-  line-height: var(--font-lineheight-0);
-  text-align: center;
   text-wrap: balance;
+}
+
+.footer-cta__slogan-word {
+  display: inline-block;
+}
+
+.stagger > * {
+  opacity: 0;
 }
 
 .footer-cta__actions {
@@ -269,6 +289,15 @@
 .page--overview {
   max-inline-size: none;
   padding: 0;
+  margin-block-start: calc(-1 * var(--site-header-height));
+}
+
+.page--overview > .page__content {
+  padding: var(--space);
+
+  > * + * {
+    margin-block-start: var(--space);
+  }
 }
 
 .intro {

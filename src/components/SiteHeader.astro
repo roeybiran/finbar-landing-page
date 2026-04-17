@@ -37,10 +37,12 @@ const { productName, appIcon, appIconDark } = Astro.props;
   .site-header {
     z-index: var(--layer-important);
     block-size: var(--site-header-height);
+    inline-size: 100%;
     border-block-end: var(--border);
     background: var(--app-bg);
-    position: sticky;
+    position: fixed;
     inset-block-start: 0;
+    inset-inline: 0;
   }
 
   .site-header__nav {

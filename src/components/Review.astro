@@ -31,6 +31,8 @@ const { text, reviewer, url, platform, avatar } = Astro.props;
 <style>
   .review {
     position: relative;
+    inline-size: 100%;
+    max-inline-size: var(--size-content-2);
     line-height: var(--font-lineheight-1);
     font-size: var(--font-size-4);
     padding: var(--space);

@@ -40,7 +40,7 @@ const extraFeatures = await Promise.all(
 >
   <div class="page page--overview">
     <header class="hero">
-      <figure class="hero-image-wrapper">
+      <figure class="hero-image-wrapper stagger" data-stagger-item>
         <DynamicImageContainer
           image={heroBackground}
           darkImage={heroBackgroundDark}
@@ -54,8 +54,8 @@ const extraFeatures = await Promise.all(
           imageProps={{ loading: "eager" }}
         />
       </figure>
-      <div class="hero__content">
-        <h1 class="hero__tagline">
+      <div class="hero__content stagger" data-stagger-item>
+        <h1 class="hero__tagline stagger">
           {app.tagline}
         </h1>
         <div class="hero__actions">
@@ -76,72 +76,235 @@ const extraFeatures = await Promise.all(
       </div>
     </header>
 
-    <section class="intro" set:html={introHTML} />
+    <div class="page__content">
+      <section class="intro" set:html={introHTML} />
 
-    {
-      app.reviews && (
-        <section class="section section--reviews">
-          <header class="section__header | center">
-            <h2 class="section__title sr-only">What People are Saying</h2>
-          </header>
-          <div class="reviews__viewport">
-            <div class="reviews__list | reel">
-              {app.reviews.map((review) => <Review {...review} />)}
+      {
+        app.reviews && (
+          <section class="section section--reviews">
+            <header class="section__header | center">
+              <h2 class="section__title sr-only">What People are Saying</h2>
+            </header>
+            <div class="reviews__viewport">
+              <div class="reviews__list | reel">
+                {app.reviews.map((review) => <Review {...review} />)}
+              </div>
             </div>
-          </div>
-        </section>
-      )
-    }
+          </section>
+        )
+      }
 
-    <div>
-      <header class="section__header">
-        <h2 class="section__title sr-only">Features</h2>
-      </header>
-      <Content components={{ BigFeature, Image }} />
-    </div>
-
-    {
-      extraFeatures.length > 0 && (
-        <section class="extra-features">
-          <header class="extra-features__header">
-            <h2 class="extra-features__title sr-only">Even More</h2>
-          </header>
-          <div class="extra-features__content">
-            {extraFeatures.map((feature) => (
-              <article class="extra-feature">
-                <header class="extra-feature__header">
-                  <Image
-                    class="extra-feature__icon"
-                    src={feature.image}
-                    alt=""
-                  />
-                  <span class="extra-feature__title">{feature.title}</span>
-                </header>
-                <div
-                  class="extra-feature__content"
-                  set:html={feature.contentHTML}
-                />
-              </article>
-            ))}
-          </div>
-        </section>
-      )
-    }
-
-    <section class="footer-cta">
-      <DynamicImageContainer
-        image={app.appIcon}
-        darkImage={app.appIconDark}
-        class="footer-cta__icon"
-        alt=""
-      />
-      <p class="footer-cta__slogan">{app.footerSlogan}</p>
-      <div class="footer-cta__actions">
-        <CTAButton href={downloadLink}>Download</CTAButton>
-        <CTAButton href={buyLink} variant="secondary" data-js-buy=""
-          >Buy</CTAButton
-        >
+      <div>
+        <header class="section__header">
+          <h2 class="section__title sr-only">Features</h2>
+        </header>
+        <Content components={{ BigFeature, Image }} />
       </div>
-    </section>
+
+      {
+        extraFeatures.length > 0 && (
+          <section class="extra-features">
+            <header class="extra-features__header">
+              <h2 class="extra-features__title sr-only">Even More</h2>
+            </header>
+            <div class="extra-features__content">
+              {extraFeatures.map((feature) => (
+                <article class="extra-feature">
+                  <header class="extra-feature__header">
+                    <Image
+                      class="extra-feature__icon"
+                      src={feature.image}
+                      alt=""
+                    />
+                    <span class="extra-feature__title">{feature.title}</span>
+                  </header>
+                  <div
+                    class="extra-feature__content"
+                    set:html={feature.contentHTML}
+                  />
+                </article>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <section class="footer-cta stagger">
+        <div>
+          <DynamicImageContainer
+            image={app.appIcon}
+            darkImage={app.appIconDark}
+            class="footer-cta__icon"
+            alt=""
+          />
+        </div>
+        <p class="footer-cta__slogan stagger">{app.footerSlogan}</p>
+        <div class="footer-cta__actions">
+          <CTAButton href={downloadLink}>Try Now</CTAButton>
+        </div>
+      </section>
+    </div>
   </div>
 </SiteLayout>
+
+<script>
+  import { gsap } from "gsap";
+  import { SplitText } from "gsap/SplitText";
+
+  gsap.registerPlugin(SplitText);
+
+  const siteHeader = document.querySelector(".site-header");
+  const hero = document.querySelector(".hero");
+  const heroImageWrapper = hero?.querySelector(".hero-image-wrapper");
+  const heroContent = hero?.querySelector(".hero__content");
+  const heroTagline = hero?.querySelector(".hero__tagline");
+  const staggerRoots = Array.from(document.querySelectorAll(".stagger")).filter(
+    (root) => !root.closest(".hero"),
+  );
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+
+        observer.unobserve(entry.target);
+        const staggerItems = Array.from(entry.target.children);
+
+        gsap.fromTo(
+          staggerItems,
+          {
+            opacity: 0,
+            y: 24,
+          },
+          {
+            delay: 0.15,
+            duration: 0.8,
+            ease: "power2.out",
+            opacity: 1,
+            y: 0,
+            stagger: 0.12,
+            clearProps: "transform",
+          },
+        );
+      }
+    },
+    { threshold: 0.2 },
+  );
+
+  if (siteHeader instanceof HTMLElement) {
+    gsap.set(siteHeader, {
+      opacity: 0,
+      y: -24,
+    });
+  }
+
+  for (const staggerRoot of staggerRoots) {
+    if (staggerRoot instanceof HTMLElement) {
+      const slogan = staggerRoot.querySelector(".footer-cta__slogan");
+
+      if (slogan instanceof HTMLElement && !slogan.dataset.splitTextInitialized) {
+        SplitText.create(slogan, {
+          type: "words",
+          wordsClass: "footer-cta__slogan-word++",
+        });
+        slogan.dataset.splitTextInitialized = "true";
+      }
+    }
+
+    observer.observe(staggerRoot);
+  }
+
+  if (heroTagline instanceof HTMLElement && !heroTagline.dataset.splitTextInitialized) {
+    SplitText.create(heroTagline, {
+      type: "words",
+      wordsClass: "hero__tagline-word++",
+    });
+    heroTagline.dataset.splitTextInitialized = "true";
+  }
+
+  if (
+    hero instanceof HTMLElement &&
+    heroImageWrapper instanceof HTMLElement &&
+    heroContent instanceof HTMLElement
+  ) {
+    const [backgroundLayer, imageLayer] = Array.from(heroImageWrapper.children);
+    const copyTargets = Array.from(heroContent.children);
+    const titleWords = Array.from(heroTagline?.children ?? []);
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+
+          heroObserver.unobserve(entry.target);
+
+          const heroTimeline = gsap.timeline({ delay: 0.15 });
+          heroTimeline.fromTo(
+            [backgroundLayer].filter(Boolean),
+            { opacity: 0, y: 24 },
+            {
+              duration: 0.8,
+              ease: "power2.out",
+              opacity: 1,
+              y: 0,
+              clearProps: "transform",
+            },
+          );
+          heroTimeline.fromTo(
+            [imageLayer].filter(Boolean),
+            { opacity: 0, y: 24 },
+            {
+              duration: 0.8,
+              ease: "power2.out",
+              opacity: 1,
+              y: 0,
+              clearProps: "transform",
+            },
+            "-=0.3",
+          );
+          heroTimeline.fromTo(
+            copyTargets,
+            { opacity: 0, y: 24 },
+            {
+              duration: 0.8,
+              ease: "power2.out",
+              opacity: 1,
+              y: 0,
+              stagger: 0.12,
+              clearProps: "transform",
+            },
+            "-=0.3",
+          );
+          heroTimeline.fromTo(
+            titleWords,
+            { opacity: 0, y: 24 },
+            {
+              duration: 0.8,
+              ease: "power2.out",
+              opacity: 1,
+              y: 0,
+              stagger: 0.04,
+              clearProps: "transform",
+            },
+            "<",
+          );
+
+          if (siteHeader instanceof HTMLElement) {
+            heroTimeline.to(
+              siteHeader,
+              {
+                duration: 0.8,
+                ease: "power2.out",
+                opacity: 1,
+                y: 0,
+                clearProps: "transform",
+              },
+              "-=0.2",
+            );
+          }
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    heroObserver.observe(hero);
+  }
+</script>

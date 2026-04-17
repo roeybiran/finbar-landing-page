@@ -35,6 +35,6 @@ const posterSrc = typeof poster === "string" ? poster : poster?.src;
 
 <style>
   video {
-    border-radius: var(--card-radius);
+    border-radius: var(--video-radius, var(--card-radius));
   }
 </style>

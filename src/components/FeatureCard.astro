@@ -4,19 +4,17 @@ import type { ImageMetadata } from "astro";
 
 interface Props {
   image?: ImageMetadata;
+  class?: string;
 }
 
-const { image } = Astro.props;
+const { image, class: className } = Astro.props;
 ---
 
-<article class="feature-card">
-  {
-    image && (
-      <div class="feature-card__media">
-        <Image class="feature-card__image" src={image} alt="" />
-      </div>
-    )
-  }
+<article class:list={["feature-card", className]}>
+  <div class="feature-card__media">
+    {image && <Image class="feature-card__image" src={image} alt="" />}
+    <slot name="media" />
+  </div>
   <div class="feature-card__body">
     <div class="feature-card__copy">
       <slot />
@@ -27,6 +25,7 @@ const { image } = Astro.props;
 <style>
   .feature-card {
     aspect-ratio: var(--ratio-portrait);
+    margin-inline: auto;
     display: grid;
     overflow: hidden;
     background: var(--ui-bg);
@@ -43,11 +42,26 @@ const { image } = Astro.props;
     padding: var(--space);
   }
 
+  .feature-card__media {
+    display: grid;
+    overflow: hidden;
+    --video-radius: 0;
+  }
+
   .feature-card__image {
     block-size: 100%;
     inline-size: 100%;
+    display: block;
     object-fit: cover;
-    object-position: top;
+    object-position: center;
+  }
+
+  .feature-card__media :global(.feature-card__video) {
+    block-size: 100%;
+    inline-size: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
   }
 
   .feature-card__copy {
