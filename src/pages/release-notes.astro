@@ -98,21 +98,22 @@ const releaseNotes = content
   appIcon={app.appIcon}
   appIconDark={app.appIconDark}
   xHandle={app.xHandle}
-  mainClass={["support", "support--release-notes"]}
   ogImage={app.ogImagePath}
   pageTitle="Release Notes"
   pageDescription={app.metaDescription}
   currentURL={currentURL}
 >
-  <HelpLayout currentURL={currentURL} heading={`${app.name} Release Notes`}>
-    <div class="page page--release-notes">
-      {
-        releaseNotes ? (
-          <div set:html={releaseNotes} />
-        ) : (
-          <Fallback fallbackText="No release notes yet." />
-        )
-      }
-    </div>
+  <HelpLayout
+    currentURL={currentURL}
+    heading={`${app.name} Release Notes`}
+    pageClass="page-support--release-notes"
+  >
+    {
+      releaseNotes ? (
+        <div set:html={releaseNotes} />
+      ) : (
+        <Fallback fallbackText="No release notes yet." />
+      )
+    }
   </HelpLayout>
 </SiteLayout>

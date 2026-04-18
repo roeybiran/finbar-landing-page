@@ -2,9 +2,10 @@
 interface Props {
   currentURL: string;
   heading: string;
+  pageClass?: string | string[];
 }
 
-const { currentURL, heading } = Astro.props;
+const { currentURL, heading, pageClass } = Astro.props;
 const pathname = new URL(currentURL).pathname;
 const links = [
   { href: "/help", label: "Help" },
@@ -30,12 +31,23 @@ const links = [
   <h1 class="help-page__title sr-only">{heading}</h1>
 </header>
 
-<slot />
+<div class:list={["page-support", pageClass]}>
+  <slot />
+</div>
 
 <style>
   header {
-    padding: var(--size-1) var(--page-padding-inline);
+    padding: var(--size-1) var(--space);
     border-block-end: var(--border);
+  }
+
+  .page-support {
+    padding: var(--space);
+    margin-inline: auto;
+  }
+
+  .page-support--privacy {
+    max-inline-size: var(--size-content-3);
   }
 
   .support-tabs {

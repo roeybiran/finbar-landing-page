@@ -30,62 +30,63 @@ const tocHeadings = [
   appIcon={app.appIcon}
   appIconDark={app.appIconDark}
   xHandle={app.xHandle}
-  mainClass={["support", "support--help"]}
   ogImage={app.ogImagePath}
   pageTitle="Help"
   pageDescription={app.metaDescription}
   currentURL={Astro.request.url}
 >
-  <HelpLayout currentURL={Astro.request.url} heading={`${app.name} Help`}>
-    <div class="page page--help help-page">
-      <aside class="help-toc-container">
-        <details class="help-toc">
-          <summary class="help-toc__summary">
-            <span class="help-toc__summary-label">{app.name} Help</span>
-            <span class="help-toc__chevron" aria-hidden="true"></span>
-          </summary>
-          <ul class="help-toc__list" role="list">
-            {
-              tocHeadings.map(({ depth, slug, text }) => (
-                <li class={`help-toc__item help-toc__item--depth-${depth}`}>
-                  <a class="help-toc__link" href={`#${slug}`}>
-                    {text}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </details>
-      </aside>
+  <HelpLayout
+    currentURL={Astro.request.url}
+    heading={`${app.name} Help`}
+    pageClass="page-support--help"
+  >
+    <aside class="help-toc-container">
+      <details class="help-toc">
+        <summary class="help-toc__summary">
+          <span class="help-toc__summary-label">{app.name} Help</span>
+          <span class="help-toc__chevron" aria-hidden="true"></span>
+        </summary>
+        <ul class="help-toc__list" role="list">
+          {
+            tocHeadings.map(({ depth, slug, text }) => (
+              <li class={`help-toc__item help-toc__item--depth-${depth}`}>
+                <a class="help-toc__link" href={`#${slug}`}>
+                  {text}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </aside>
 
-      <div class="help-page__contents">
-        <section id="user-guide" class="help-page__section stack">
-          <h2 class="help-page__section-title">User Guide</h2>
-          <HelpContent />
-        </section>
+    <div class="help-page__contents">
+      <section id="user-guide" class="help-page__section stack">
+        <h2 class="help-page__section-title">User Guide</h2>
+        <HelpContent />
+      </section>
 
-        <section
-          id="troubleshooting"
-          class="help-page__section help-page__section--divided stack"
-        >
-          <h2 class="help-page__section-title">Troubleshooting</h2>
-          <TroubleshootingContent />
-        </section>
+      <section
+        id="troubleshooting"
+        class="help-page__section help-page__section--divided stack"
+      >
+        <h2 class="help-page__section-title">Troubleshooting</h2>
+        <TroubleshootingContent />
+      </section>
 
-        <section
-          id="contact-us"
-          class="help-page__section help-page__section--divided stack"
-        >
-          <h2 class="help-page__section-title">Contact Us</h2>
-          <p class="help-page__contact">
-            For any feature requests or bug reports, drop us a message at{" "}
-            <a
-              class="help-page__contact-link"
-              href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a
-            >. We'd love to hear from you!
-          </p>
-        </section>
-      </div>
+      <section
+        id="contact-us"
+        class="help-page__section help-page__section--divided stack"
+      >
+        <h2 class="help-page__section-title">Contact Us</h2>
+        <p class="help-page__contact">
+          For any feature requests or bug reports, drop us a message at{" "}
+          <a
+            class="help-page__contact-link"
+            href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a
+          >. We'd love to hear from you!
+        </p>
+      </section>
     </div>
   </HelpLayout>
 </SiteLayout>

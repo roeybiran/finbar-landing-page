@@ -133,15 +133,6 @@
   line-height: var(--font-lineheight-3);
 }
 
-.support {
-  margin-inline: auto;
-}
-
-.support > .page {
-  padding: var(--space);
-  margin-inline: auto;
-}
-
 .section.footer-cta {
   min-block-size: 66svb;
 }
