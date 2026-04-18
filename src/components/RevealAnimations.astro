@@ -1,0 +1,215 @@
+<slot />
+
+<script>
+  import { gsap } from "gsap";
+  import { SplitText } from "gsap/SplitText";
+
+  gsap.registerPlugin(SplitText);
+
+  const siteHeader = document.querySelector(".site-header");
+  const hero = document.querySelector(".hero");
+  const heroImageWrapper = hero?.querySelector(".hero-image-wrapper");
+  const heroContent = hero?.querySelector(".hero__content");
+  const heroTagline = hero?.querySelector(".hero__tagline");
+  const staggerRoots = Array.from(document.querySelectorAll(".stagger")).filter(
+    (root) => !root.closest(".hero"),
+  );
+  const mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+
+          observer.unobserve(entry.target);
+          const staggerItems = Array.from(entry.target.children);
+
+          gsap.fromTo(
+            staggerItems,
+            {
+              opacity: 0,
+              y: 24,
+            },
+            {
+              delay: 0.15,
+              duration: 0.8,
+              ease: "power2.out",
+              opacity: 1,
+              y: 0,
+              stagger: 0.12,
+              clearProps: "transform",
+            },
+          );
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    for (const staggerRoot of staggerRoots) {
+      if (staggerRoot instanceof HTMLElement) {
+        const slogan = staggerRoot.querySelector(".footer-cta__slogan");
+
+        if (
+          slogan instanceof HTMLElement &&
+          !slogan.dataset.splitTextInitialized
+        ) {
+          SplitText.create(slogan, {
+            type: "words",
+            wordsClass: "footer-cta__slogan-word++",
+          });
+          slogan.dataset.splitTextInitialized = "true";
+        }
+      }
+
+      observer.observe(staggerRoot);
+    }
+
+    if (
+      heroTagline instanceof HTMLElement &&
+      !heroTagline.dataset.splitTextInitialized
+    ) {
+      SplitText.create(heroTagline, {
+        type: "words",
+        wordsClass: "hero__tagline-word++",
+      });
+      heroTagline.dataset.splitTextInitialized = "true";
+    }
+
+    const heroObserver =
+      hero instanceof HTMLElement &&
+      heroImageWrapper instanceof HTMLElement &&
+      heroContent instanceof HTMLElement
+        ? new IntersectionObserver(
+            (entries) => {
+              const backgroundLayer = heroImageWrapper.querySelector(
+                ".dynamic-image-container--hero__bg",
+              );
+              const imageLayer = heroImageWrapper.querySelector(
+                ".dynamic-image-container--hero__image",
+              );
+              const overlayLayer =
+                heroImageWrapper.querySelector(".hero__overlay");
+              const backgroundAnimationTargets = [backgroundLayer].filter(Boolean);
+              const copyTargets = Array.from(heroContent.children).filter(
+                (child) => child !== heroTagline,
+              );
+              const titleWords = Array.from(heroTagline?.children ?? []);
+
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+
+                if (heroObserver) {
+                  heroObserver.unobserve(entry.target);
+                }
+
+                const heroTimeline = gsap.timeline({ delay: 0.15 });
+                heroTimeline.fromTo(
+                  backgroundAnimationTargets,
+                  {
+                    opacity: 0,
+                    scale: 1.08,
+                    transformOrigin: "50% 50%",
+                  },
+                  {
+                    duration: 1.1,
+                    ease: "power2.out",
+                    opacity: 1,
+                    scale: 1,
+                    clearProps: "transform",
+                  },
+                );
+                heroTimeline.fromTo(
+                  [imageLayer].filter(Boolean),
+                  {
+                    opacity: 0,
+                    y: 24,
+                  },
+                  {
+                    duration: 0.8,
+                    ease: "power2.out",
+                    opacity: 1,
+                    y: 0,
+                    clearProps: "transform",
+                  },
+                  "-=0.15",
+                );
+                heroTimeline.fromTo(
+                  [overlayLayer].filter(Boolean),
+                  {
+                    opacity: 0,
+                  },
+                  {
+                    duration: 0.8,
+                    ease: "power2.out",
+                    opacity: 1,
+                  },
+                  "<",
+                );
+                heroTimeline.add("heroTextIn", "-=0.3");
+                heroTimeline.fromTo(
+                  copyTargets,
+                  {
+                    opacity: 0,
+                    y: 24,
+                  },
+                  {
+                    duration: 0.8,
+                    ease: "power2.out",
+                    opacity: 1,
+                    y: 0,
+                    stagger: 0.12,
+                    clearProps: "transform",
+                  },
+                  "heroTextIn",
+                );
+                heroTimeline.fromTo(
+                  titleWords,
+                  {
+                    opacity: 0,
+                    y: 24,
+                  },
+                  {
+                    duration: 0.8,
+                    ease: "power2.out",
+                    opacity: 1,
+                    y: 0,
+                    stagger: 0.04,
+                    clearProps: "transform",
+                  },
+                  "heroTextIn",
+                );
+
+                if (siteHeader instanceof HTMLElement) {
+                  heroTimeline.fromTo(
+                    siteHeader,
+                    {
+                      opacity: 0,
+                      y: -24,
+                    },
+                    {
+                      duration: 0.8,
+                      ease: "power2.out",
+                      opacity: 1,
+                      y: 0,
+                      clearProps: "transform",
+                    },
+                    "heroTextIn",
+                  );
+                }
+              }
+            },
+            { threshold: 0.2 },
+          )
+        : null;
+
+    if (heroObserver && hero instanceof HTMLElement) {
+      heroObserver.observe(hero);
+    }
+
+    return () => {
+      observer.disconnect();
+      heroObserver?.disconnect();
+    };
+  });
+</script>

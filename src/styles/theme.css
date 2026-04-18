@@ -225,11 +225,6 @@ body {
   grid-template-rows: auto 1fr auto;
 }
 
-main {
-  min-inline-size: 0;
-  padding-block-start: var(--site-header-height);
-}
-
 h1,
 h2,
 h3,

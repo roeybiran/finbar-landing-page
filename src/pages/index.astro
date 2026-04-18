@@ -4,6 +4,7 @@ import heroBackgroundDark from "../assets/bg-dark.jpg";
 import BigFeature from "../components/BigFeature.astro";
 import CTAButton from "../components/CTAButton.astro";
 import DynamicImageContainer from "../components/DynamicImageContainer.astro";
+import RevealAnimations from "../components/RevealAnimations.astro";
 import Review from "../components/Review.astro";
 import { Image } from "astro:assets";
 import { render } from "astro:content";
@@ -38,7 +39,7 @@ const extraFeatures = await Promise.all(
   pageDescription={app.metaDescription}
   currentURL={Astro.request.url}
 >
-  <div class="page page--overview">
+  <RevealAnimations>
     <header class="hero">
       <figure class="hero-image-wrapper stagger" data-stagger-item>
         <DynamicImageContainer
@@ -53,6 +54,7 @@ const extraFeatures = await Promise.all(
           class="hero__image"
           imageProps={{ loading: "eager" }}
         />
+        <div class="hero__overlay" aria-hidden="true"></div>
       </figure>
       <div class="hero__content stagger" data-stagger-item>
         <h1 class="hero__tagline stagger">
@@ -77,7 +79,7 @@ const extraFeatures = await Promise.all(
     </header>
 
     <div class="page__content">
-      <section class="intro" set:html={introHTML} />
+      <section class="section intro stagger" set:html={introHTML} />
 
       {
         app.reviews && (
@@ -87,27 +89,25 @@ const extraFeatures = await Promise.all(
             </header>
             <div class="reviews__viewport">
               <div class="reviews__list | reel">
-                {app.reviews.map((review) => <Review {...review} />)}
+                {app.reviews.map((review) => (
+                  <Review {...review} />
+                ))}
               </div>
             </div>
           </section>
         )
       }
 
-      <div>
-        <header class="section__header">
-          <h2 class="section__title sr-only">Features</h2>
-        </header>
-        <Content components={{ BigFeature, Image }} />
-      </div>
+      <h2 class="section__title sr-only">Features</h2>
+      <Content components={{ BigFeature, Image }} />
 
       {
         extraFeatures.length > 0 && (
-          <section class="extra-features">
+          <section class="section extra-features">
             <header class="extra-features__header">
               <h2 class="extra-features__title sr-only">Even More</h2>
             </header>
-            <div class="extra-features__content">
+            <div class="extra-features__content stagger">
               {extraFeatures.map((feature) => (
                 <article class="extra-feature">
                   <header class="extra-feature__header">
@@ -129,7 +129,7 @@ const extraFeatures = await Promise.all(
         )
       }
 
-      <section class="footer-cta stagger">
+      <section class="section footer-cta stagger">
         <div>
           <DynamicImageContainer
             image={app.appIcon}
@@ -144,167 +144,5 @@ const extraFeatures = await Promise.all(
         </div>
       </section>
     </div>
-  </div>
+  </RevealAnimations>
 </SiteLayout>
-
-<script>
-  import { gsap } from "gsap";
-  import { SplitText } from "gsap/SplitText";
-
-  gsap.registerPlugin(SplitText);
-
-  const siteHeader = document.querySelector(".site-header");
-  const hero = document.querySelector(".hero");
-  const heroImageWrapper = hero?.querySelector(".hero-image-wrapper");
-  const heroContent = hero?.querySelector(".hero__content");
-  const heroTagline = hero?.querySelector(".hero__tagline");
-  const staggerRoots = Array.from(document.querySelectorAll(".stagger")).filter(
-    (root) => !root.closest(".hero"),
-  );
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-
-        observer.unobserve(entry.target);
-        const staggerItems = Array.from(entry.target.children);
-
-        gsap.fromTo(
-          staggerItems,
-          {
-            opacity: 0,
-            y: 24,
-          },
-          {
-            delay: 0.15,
-            duration: 0.8,
-            ease: "power2.out",
-            opacity: 1,
-            y: 0,
-            stagger: 0.12,
-            clearProps: "transform",
-          },
-        );
-      }
-    },
-    { threshold: 0.2 },
-  );
-
-  if (siteHeader instanceof HTMLElement) {
-    gsap.set(siteHeader, {
-      opacity: 0,
-      y: -24,
-    });
-  }
-
-  for (const staggerRoot of staggerRoots) {
-    if (staggerRoot instanceof HTMLElement) {
-      const slogan = staggerRoot.querySelector(".footer-cta__slogan");
-
-      if (slogan instanceof HTMLElement && !slogan.dataset.splitTextInitialized) {
-        SplitText.create(slogan, {
-          type: "words",
-          wordsClass: "footer-cta__slogan-word++",
-        });
-        slogan.dataset.splitTextInitialized = "true";
-      }
-    }
-
-    observer.observe(staggerRoot);
-  }
-
-  if (heroTagline instanceof HTMLElement && !heroTagline.dataset.splitTextInitialized) {
-    SplitText.create(heroTagline, {
-      type: "words",
-      wordsClass: "hero__tagline-word++",
-    });
-    heroTagline.dataset.splitTextInitialized = "true";
-  }
-
-  if (
-    hero instanceof HTMLElement &&
-    heroImageWrapper instanceof HTMLElement &&
-    heroContent instanceof HTMLElement
-  ) {
-    const [backgroundLayer, imageLayer] = Array.from(heroImageWrapper.children);
-    const copyTargets = Array.from(heroContent.children);
-    const titleWords = Array.from(heroTagline?.children ?? []);
-    const heroObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-
-          heroObserver.unobserve(entry.target);
-
-          const heroTimeline = gsap.timeline({ delay: 0.15 });
-          heroTimeline.fromTo(
-            [backgroundLayer].filter(Boolean),
-            { opacity: 0, y: 24 },
-            {
-              duration: 0.8,
-              ease: "power2.out",
-              opacity: 1,
-              y: 0,
-              clearProps: "transform",
-            },
-          );
-          heroTimeline.fromTo(
-            [imageLayer].filter(Boolean),
-            { opacity: 0, y: 24 },
-            {
-              duration: 0.8,
-              ease: "power2.out",
-              opacity: 1,
-              y: 0,
-              clearProps: "transform",
-            },
-            "-=0.3",
-          );
-          heroTimeline.fromTo(
-            copyTargets,
-            { opacity: 0, y: 24 },
-            {
-              duration: 0.8,
-              ease: "power2.out",
-              opacity: 1,
-              y: 0,
-              stagger: 0.12,
-              clearProps: "transform",
-            },
-            "-=0.3",
-          );
-          heroTimeline.fromTo(
-            titleWords,
-            { opacity: 0, y: 24 },
-            {
-              duration: 0.8,
-              ease: "power2.out",
-              opacity: 1,
-              y: 0,
-              stagger: 0.04,
-              clearProps: "transform",
-            },
-            "<",
-          );
-
-          if (siteHeader instanceof HTMLElement) {
-            heroTimeline.to(
-              siteHeader,
-              {
-                duration: 0.8,
-                ease: "power2.out",
-                opacity: 1,
-                y: 0,
-                clearProps: "transform",
-              },
-              "-=0.2",
-            );
-          }
-        }
-      },
-      { threshold: 0.2 },
-    );
-
-    heroObserver.observe(hero);
-  }
-</script>

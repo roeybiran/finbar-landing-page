@@ -18,8 +18,13 @@ interface Props {
   imageProps?: ImageProps;
 }
 
-const { image, darkImage, alt = "", class: imageClass, imageProps = {} } =
-  Astro.props;
+const {
+  image,
+  darkImage,
+  alt = "",
+  class: imageClass,
+  imageProps = {},
+} = Astro.props;
 
 const imageElementProps = imageProps;
 
@@ -38,7 +43,7 @@ const darkImageComponentProps = darkImage
   : undefined;
 ---
 
-<span>
+<div class=`dynamic-image-container dynamic-image-container--${imageClass}`>
   <Image {...imageComponentProps} class={imageClass} />
   {
     darkImageComponentProps && (
@@ -51,10 +56,10 @@ const darkImageComponentProps = darkImage
       />
     )
   }
-</span>
+</div>
 
 <style>
-  span {
+  .dynamic-image-container {
     display: grid;
     overflow: clip;
   }

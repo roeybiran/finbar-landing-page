@@ -1,11 +1,10 @@
 .big-feature {
   inline-size: 100%;
-  min-block-size: 50svb;
+  min-block-size: 66svb;
   margin-inline: auto;
   display: grid;
   place-content: center;
   gap: var(--space);
-  padding: var(--space);
   border-radius: var(--card-radius);
 
   > * {
