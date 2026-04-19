@@ -107,7 +107,32 @@ const extraFeatures = await Promise.all(
       </div>
     </section>
   </div>
+
+  <div class="splash" data-js-splash>
+    <DynamicImageContainer
+      image={app.appIcon}
+      class="splash__icon"
+      alt=""
+      imageProps={{ loading: "eager" }}
+    />
+  </div>
 </SiteLayout>
+
+<style>
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-important);
+    display: grid;
+    place-items: center;
+    background: var(--app-bg);
+  }
+
+  :global(.splash__icon) {
+    inline-size: clamp(5rem, 8vw, 6.5rem);
+    block-size: clamp(5rem, 8vw, 6.5rem);
+  }
+</style>
 
 <script>
   import { gsap } from "gsap";
@@ -116,22 +141,99 @@ const extraFeatures = await Promise.all(
 
   gsap.registerPlugin(SplitText, ScrollTrigger);
 
-  const elements = document.querySelectorAll("[data-js-animate]");
+  const siteHeader = "[data-js-site-header]";
+  const tagline = "[data-js-hero-tagline]";
+  const heroBG = "[data-js-hero-bg]";
+  const heroTechnicals = "[data-js-hero-technicals]";
+  const heroActions = "[data-js-hero-actions] *";
+  const heroImage = "[data-js-hero-image]";
+  const heroOverlay = "[data-js-hero-overlay]";
 
-  elements.forEach((el) => {
-    const { words } = SplitText.create("[data-js-split]", {
-      type: "words",
-    });
-    gsap.set([el.children, words], { y: 12, autoAlpha: 0 });
+  const generalElements = document.querySelectorAll("[data-js-animate]");
+  const reviews = document.querySelectorAll("[data-js-review]");
 
-    gsap.to([el.children, words], {
-      y: 0,
-      autoAlpha: 1,
-      duration: 1,
-      stagger: 0.1,
-      scrollTrigger: {
-        trigger: el,
-      },
-    });
+  const { words: taglineWords } = SplitText.create(tagline, { type: "words" });
+  const { words: footerWords } = SplitText.create("[data-js-split]", {
+    type: "words",
+  });
+
+  [
+    siteHeader,
+    taglineWords,
+    heroBG,
+    heroTechnicals,
+    heroActions,
+    heroImage,
+    heroOverlay,
+  ].forEach((el) => {
+    gsap.set(el, { autoAlpha: 0 });
+  });
+
+  generalElements.forEach((el) => {
+    gsap.set([el.children], { y: 12, autoAlpha: 0 });
+  });
+
+  gsap.set(siteHeader, { yPercent: -100 });
+  gsap.set(heroBG, { scale: 1.1 });
+  gsap.set([heroImage, taglineWords, heroTechnicals, heroActions], {
+    y: 24,
+  });
+
+  const { words: reviewWords } = SplitText.create("[data-js-review-text]", {
+    type: "words",
+  });
+
+  gsap.set([reviewWords], { y: 12, autoAlpha: 0 });
+
+  const defaultTo = {
+    y: 0,
+    yPercent: 0,
+    autoAlpha: 1,
+    duration: 1,
+    stagger: 0.1,
+    scale: 1,
+  };
+
+  const heroTimeline = gsap.timeline({
+    defaults: { duration: 2, ease: "power4.out" },
+  });
+
+  gsap.to("[data-js-splash]", {
+    opacity: 0,
+    delay: 1,
+    onComplete: () => {
+      heroTimeline
+        .to(siteHeader, {
+          yPercent: 0,
+          autoAlpha: 1,
+        })
+        .to([heroBG, heroOverlay], { autoAlpha: 1, y: 0, scale: 1 }, "<")
+        .to(
+          [heroImage, taglineWords, heroTechnicals, heroActions],
+          {
+            autoAlpha: 1,
+            y: 0,
+            stagger: 0.1,
+          },
+          "<",
+        );
+
+      reviews.forEach((el) => {
+        gsap.to([el.children, reviewWords], {
+          ...defaultTo,
+          scrollTrigger: el,
+        });
+      });
+
+      generalElements.forEach((generalElement) => {
+        gsap.to(generalElement.children, {
+          ...defaultTo,
+          scrollTrigger: {
+            trigger: generalElement,
+            start: "top center",
+          },
+        });
+      });
+    },
   });
 </script>

@@ -184,3 +184,7 @@
   gap: var(--size-2);
   align-items: center;
 }
+
+.splash {
+  pointer-events: none;
+}

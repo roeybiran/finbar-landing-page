@@ -120,27 +120,4 @@ const { text, reviewer, url, platform, avatar } = Astro.props;
   }
 </style>
 
-<script>
-  import { gsap } from "gsap";
-  import { SplitText } from "gsap/SplitText";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-  gsap.registerPlugin(SplitText, ScrollTrigger);
-
-  const elements = document.querySelectorAll("[data-js-review]");
-
-  elements.forEach((el) => {
-    const { words } = SplitText.create("[data-js-review-text]", {
-      type: "words",
-    });
-    gsap.set([el.children, words], { y: 12, autoAlpha: 0 });
-
-    gsap.to([el.children, words], {
-      y: 0,
-      autoAlpha: 1,
-      duration: 1,
-      stagger: 0.1,
-      scrollTrigger: el,
-    });
-  });
-</script>
+<script></script>

@@ -144,34 +144,3 @@ const {
     color: var(--text-secondary);
   }
 </style>
-
-<script>
-  import { gsap } from "gsap";
-  import { SplitText } from "gsap/SplitText";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-  gsap.registerPlugin(SplitText, ScrollTrigger);
-
-  const heroBG = "[data-js-hero-bg]";
-  const tagline = "[data-js-hero-tagline]";
-  const heroTechnicals = "[data-js-hero-technicals]";
-  const heroActions = "[data-js-hero-actions] *";
-  const heroImage = "[data-js-hero-image]";
-  const heroOverlay = "[data-js-hero-overlay]";
-
-  const split = SplitText.create(tagline, { type: "words" });
-
-  const tl = gsap.timeline({
-    defaults: { duration: 1, ease: "power3.out" },
-    scrollTrigger: heroTechnicals,
-  });
-
-  tl.from(heroBG, { scale: 1.1, autoAlpha: 0 })
-    .from(heroOverlay, { autoAlpha: 0 })
-    .from(heroImage, { y: 24, autoAlpha: 0 }, "<")
-    .from([split.words, heroTechnicals, heroActions], {
-      autoAlpha: 0,
-      y: 24,
-      stagger: 0.1,
-    });
-</script>
