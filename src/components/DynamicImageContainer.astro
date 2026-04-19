@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import type { ComponentProps } from "astro/types";
+import type { ComponentProps, HTMLAttributes } from "astro/types";
 
 type ImageProps = Partial<
   Omit<
@@ -10,7 +10,7 @@ type ImageProps = Partial<
   >
 >;
 
-interface Props {
+interface Props extends Omit<HTMLAttributes<"div">, "class"> {
   image: ImageMetadata;
   darkImage?: ImageMetadata | undefined;
   alt?: string;
@@ -24,6 +24,7 @@ const {
   alt = "",
   class: imageClass,
   imageProps = {},
+  ...attributes
 } = Astro.props;
 
 const imageElementProps = imageProps;
@@ -43,7 +44,14 @@ const darkImageComponentProps = darkImage
   : undefined;
 ---
 
-<div class=`dynamic-image-container dynamic-image-container--${imageClass}`>
+<div
+  class:list={[
+    "dynamic-image-container",
+    typeof imageClass === "string" && `dynamic-image-container--${imageClass}`,
+    imageClass,
+  ]}
+  {...attributes}
+>
   <Image {...imageComponentProps} class={imageClass} />
   {
     darkImageComponentProps && (

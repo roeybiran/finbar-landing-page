@@ -1,3 +1,10 @@
+@import "open-props/style";
+@import "open-props/durations";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/inter/wght-italic.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
 /* 1 => App background
 2 => Subtle background
 3 => UI element background
@@ -11,24 +18,6 @@
 11 => Low-contrast text
 12 => High-contrast text
 */
-
-@font-face {
-  font-family: "Inter";
-  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2")
-    format("woff2-variations");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-italic.woff2")
-    format("woff2-variations");
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-}
 
 :root {
   --gray-1: light-dark(#fcfcfc, #111111);
@@ -122,7 +111,8 @@
   --red-11: light-dark(#ce2c31, #ff9592);
   --red-12: light-dark(#641723, #ffd1d9);
 
-  --font-ui: "Inter", var(--font-system-ui);
+  --font-ui: "Inter Variable", var(--font-system-ui);
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-code:
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --font-monospace-code: var(--font-code);

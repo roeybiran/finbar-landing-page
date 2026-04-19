@@ -25,16 +25,13 @@ contactEmail: contact@finbarapp.com
 extraFeatures:
   - title: 100% Native Mac App
     content: Finbar is built with AppKit, Apple's battle-tested UI framework — so it's very fast, efficient, and light on system resources.
-    image: ./media/feature-fast.svg
+    image: ./media/feature-native.svg
   - title: Key Equivalents
     content: See the currently assigned hot key for each menu item.
     image: ./media/feature-key-equivalents.svg
   - title: Mark Characters
     content: Quickly glance at the state of a menu item.
     image: ./media/feature-mark-characters.svg
-  - title: Global Hot Key
-    content: Summon Finbar from anywhere.
-    image: ./media/feature-global-hot-key.svg
   - title: Quick Selection
     content: >-
       Activate the top nine items using the ⌘1 through ⌘9 hot keys for an even
@@ -45,6 +42,9 @@ extraFeatures:
       Couldn't find the menu item you were looking for? Search the system help
       menu with one click.
     image: ./media/feature-fallback-search.svg
+  - title: Global Hot Key
+    content: Summon Finbar from anywhere.
+    image: ./media/feature-global-hot-key.svg
 reviews:
   - text: A must-have app for power users.
     reviewer: Michael

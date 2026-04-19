@@ -1,0 +1,177 @@
+---
+import heroBackground from "../assets/bg.jpg";
+import heroBackgroundDark from "../assets/bg-dark.jpg";
+import type { ImageMetadata } from "astro";
+import CTAButton from "./CTAButton.astro";
+import DynamicImageContainer from "./DynamicImageContainer.astro";
+
+interface Props {
+  buyLink: string;
+  downloadLink: string;
+  heroImage: ImageMetadata;
+  heroImageDark?: ImageMetadata | undefined;
+  minimumSystemVersion?: string | undefined;
+  tagline: string;
+}
+
+const {
+  buyLink,
+  downloadLink,
+  heroImage,
+  heroImageDark,
+  minimumSystemVersion,
+  tagline,
+} = Astro.props;
+---
+
+<header class="hero">
+  <figure class="hero-image-wrapper">
+    <DynamicImageContainer
+      image={heroBackground}
+      darkImage={heroBackgroundDark}
+      class="hero__bg"
+      data-js-hero-bg=""
+      imageProps={{ loading: "eager" }}
+    />
+    <DynamicImageContainer
+      image={heroImage}
+      darkImage={heroImageDark}
+      class="hero__image"
+      data-js-hero-image=""
+      imageProps={{ loading: "eager" }}
+    />
+    <div class="hero__overlay" data-js-hero-overlay aria-hidden="true"></div>
+  </figure>
+  <div class="hero__content" data-js-hero-content="">
+    <h1 class="hero__tagline" data-js-hero-tagline="">
+      {tagline}
+    </h1>
+    <div class="hero__actions" data-js-hero-actions>
+      <CTAButton href={downloadLink}>Download</CTAButton>
+      <CTAButton href={buyLink} variant="secondary" data-js-buy=""
+        >Buy</CTAButton
+      >
+    </div>
+    <div class="hero__technicals" data-js-hero-technicals>
+      <small class="hero__purchase-policy">
+        One time purchase, for 2 Macs.
+        {minimumSystemVersion && ` macOS ${minimumSystemVersion}+.`}
+      </small>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  .hero {
+    display: grid;
+    block-size: 100svb;
+    margin-block-start: calc(-1 * var(--site-header-height));
+    gap: var(--space);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-block-end: var(--space);
+  }
+
+  .hero-image-wrapper {
+    display: grid;
+    overflow: clip;
+    position: relative;
+  }
+
+  .hero-image-wrapper > * {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    background: linear-gradient(to top, var(--app-bg) 5%, transparent 25%);
+    pointer-events: none;
+    z-index: var(--layer-important);
+    will-change: opacity;
+  }
+
+  .hero__bg {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    will-change: transform, opacity;
+  }
+
+  .hero__image {
+    /* inline-size: min(var(--size-15), calc(100% - (2 * var(--space)))); */
+    max-inline-size: calc(100% - (2 * var(--space)));
+    block-size: calc(100% - var(--site-header-height) - var(--space));
+    align-self: flex-end;
+    /* justify-self: center; */
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  .hero__content {
+    align-self: flex-end;
+    display: grid;
+    justify-content: center;
+    align-items: flex-end;
+    align-content: flex-end;
+    gap: var(--space);
+  }
+
+  .hero__tagline {
+    max-inline-size: var(--size-header-1);
+    text-align: center;
+    line-height: var(--font-lineheight-0);
+    font-size: var(--font-size-fluid-3);
+    font-weight: var(--bold);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--size-2);
+  }
+
+  .hero__technicals {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: var(--font-size-0);
+    color: var(--text-secondary);
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { SplitText } from "gsap/SplitText";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(SplitText, ScrollTrigger);
+
+  const heroBG = "[data-js-hero-bg]";
+  const tagline = "[data-js-hero-tagline]";
+  const heroTechnicals = "[data-js-hero-technicals]";
+  const heroActions = "[data-js-hero-actions] *";
+  const heroImage = "[data-js-hero-image]";
+  const heroOverlay = "[data-js-hero-overlay]";
+
+  const split = SplitText.create(tagline, { type: "words" });
+
+  const tl = gsap.timeline({
+    defaults: { duration: 1, ease: "power3.out" },
+    scrollTrigger: heroTechnicals,
+  });
+
+  tl.from(heroBG, { scale: 1.1, autoAlpha: 0 })
+    .from(heroOverlay, { autoAlpha: 0 })
+    .from(heroImage, { y: 24, autoAlpha: 0 }, "<")
+    .from([split.words, heroTechnicals, heroActions], {
+      autoAlpha: 0,
+      y: 24,
+      stagger: 0.1,
+    });
+</script>

@@ -1,10 +1,9 @@
 ---
-import heroBackground from "../assets/bg.jpg";
-import heroBackgroundDark from "../assets/bg-dark.jpg";
 import BigFeature from "../components/BigFeature.astro";
 import CTAButton from "../components/CTAButton.astro";
 import DynamicImageContainer from "../components/DynamicImageContainer.astro";
-import RevealAnimations from "../components/RevealAnimations.astro";
+import ExtraFeature from "../components/ExtraFeature.astro";
+import Hero from "../components/Hero.astro";
 import Review from "../components/Review.astro";
 import { Image } from "astro:assets";
 import { render } from "astro:content";
@@ -40,110 +39,99 @@ const extraFeatures = await Promise.all(
   pageDescription={app.metaDescription}
   currentURL={Astro.request.url}
 >
-  <RevealAnimations>
-    <header class="hero">
-      <figure class="hero-image-wrapper stagger" data-stagger-item>
-        <DynamicImageContainer
-          image={heroBackground}
-          darkImage={heroBackgroundDark}
-          class="hero__bg"
-          imageProps={{ loading: "eager" }}
-        />
-        <DynamicImageContainer
-          image={app.heroImage}
-          darkImage={app.heroImageDark}
-          class="hero__image"
-          imageProps={{ loading: "eager" }}
-        />
-        <div class="hero__overlay" aria-hidden="true"></div>
-      </figure>
-      <div class="hero__content stagger" data-stagger-item>
-        <h1 class="hero__tagline stagger">
-          {app.tagline}
-        </h1>
-        <div class="hero__actions">
-          <CTAButton href={downloadLink}>Download</CTAButton>
-          <CTAButton href={buyLink} variant="secondary" data-js-buy=""
-            >Buy</CTAButton
-          >
-        </div>
-        <div class="hero__technicals">
-          <small class="hero__purchase-policy">
-            One time purchase, for 2 Macs.
-            {
-              latestDownload.minimumSystemVersion &&
-                ` macOS ${latestDownload.minimumSystemVersion}+.`
-            }
-          </small>
-        </div>
-      </div>
-    </header>
+  <Hero
+    tagline={app.tagline}
+    heroImage={app.heroImage}
+    heroImageDark={app.heroImageDark}
+    downloadLink={downloadLink}
+    buyLink={buyLink}
+    minimumSystemVersion={latestDownload.minimumSystemVersion}
+  />
 
-    <div class="page__content">
-      <section class="section intro stagger" set:html={introHTML} />
+  <div class="page__content" data-js-animate>
+    <section class="section intro" set:html={introHTML} />
 
-      {
-        app.reviews && (
-          <section class="section section--reviews">
-            <header class="section__header | center">
-              <h2 class="section__title sr-only">What People are Saying</h2>
-            </header>
-            <div class="reviews__viewport">
-              <div class="reviews__list | reel">
-                {app.reviews.map((review) => (
-                  <Review {...review} />
-                ))}
-              </div>
-            </div>
-          </section>
-        )
-      }
-
-      <h2 class="section__title sr-only">Features</h2>
-      <Content components={{ BigFeature, Image }} />
-
-      {
-        extraFeatures.length > 0 && (
-          <section class="section extra-features">
-            <header class="extra-features__header">
-              <h2 class="extra-features__title sr-only">Even More</h2>
-            </header>
-            <div class="extra-features__content stagger">
-              {extraFeatures.map((feature) => (
-                <article class="extra-feature">
-                  <header class="extra-feature__header">
-                    <Image
-                      class="extra-feature__icon"
-                      src={feature.image}
-                      alt=""
-                    />
-                    <span class="extra-feature__title">{feature.title}</span>
-                  </header>
-                  <div
-                    class="extra-feature__content"
-                    set:html={feature.contentHTML}
-                  />
-                </article>
+    {
+      app.reviews && (
+        <section class="section section--reviews">
+          <header class="section__header | center">
+            <h2 class="section__title sr-only">What People are Saying</h2>
+          </header>
+          <div class="reviews__viewport">
+            <div class="reviews__list | reel">
+              {app.reviews.map((review) => (
+                <Review {...review} />
               ))}
             </div>
-          </section>
-        )
-      }
+          </div>
+        </section>
+      )
+    }
 
-      <section class="section footer-cta stagger">
-        <div>
-          <DynamicImageContainer
-            image={app.appIcon}
-            darkImage={app.appIconDark}
-            class="footer-cta__icon"
-            alt=""
-          />
-        </div>
-        <p class="footer-cta__slogan stagger">{app.footerSlogan}</p>
-        <div class="footer-cta__actions">
-          <CTAButton href={downloadLink}>Try Now</CTAButton>
-        </div>
-      </section>
-    </div>
-  </RevealAnimations>
+    <h2 class="section__title sr-only">Features</h2>
+    <Content components={{ BigFeature, Image }} />
+
+    {
+      extraFeatures.length > 0 && (
+        <section class="section extra-features">
+          <header class="extra-features__header">
+            <h2 class="extra-features__title sr-only">Even More</h2>
+          </header>
+          <div class="extra-features__content" data-js-animate>
+            {extraFeatures.map((feature) => (
+              <ExtraFeature
+                image={feature.image}
+                title={feature.title}
+                contentHTML={feature.contentHTML}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section footer-cta" data-js-animate>
+      <div>
+        <DynamicImageContainer
+          image={app.appIcon}
+          darkImage={app.appIconDark}
+          class="footer-cta__icon"
+          alt=""
+        />
+      </div>
+      <p class="footer-cta__slogan" data-js-split>
+        {app.footerSlogan}
+      </p>
+      <div class="footer-cta__actions">
+        <CTAButton href={downloadLink}>Try Now</CTAButton>
+      </div>
+    </section>
+  </div>
 </SiteLayout>
+
+<script>
+  import { gsap } from "gsap";
+  import { SplitText } from "gsap/SplitText";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(SplitText, ScrollTrigger);
+
+  const elements = document.querySelectorAll("[data-js-animate]");
+
+  elements.forEach((el) => {
+    const { words } = SplitText.create("[data-js-split]", {
+      type: "words",
+    });
+    gsap.set([el.children, words], { y: 12, autoAlpha: 0 });
+
+    gsap.to([el.children, words], {
+      y: 0,
+      autoAlpha: 1,
+      duration: 1,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: el,
+      },
+    });
+  });
+</script>

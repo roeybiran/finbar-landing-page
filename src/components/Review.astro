@@ -14,9 +14,15 @@ const { text, reviewer, url, platform, avatar } = Astro.props;
 ---
 
 <article class="review">
-  <a class="review__link" href={url} target="_blank" rel="noopener noreferrer">
+  <a
+    class="review__link"
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-js-review
+  >
     <blockquote class="review__quote">
-      <p class="review__text">{text}</p>
+      <p class="review__text" data-js-review-text>{text}</p>
     </blockquote>
     <footer class="review__cite">
       {avatar && <Image class="review__avatar" src={avatar} alt="" />}
@@ -32,9 +38,10 @@ const { text, reviewer, url, platform, avatar } = Astro.props;
   .review {
     position: relative;
     inline-size: 100%;
+    block-size: 100%;
     max-inline-size: var(--size-content-2);
     line-height: var(--font-lineheight-1);
-    font-size: var(--font-size-4);
+    font-size: var(--font-size-6);
     padding: var(--space);
     background: var(--ui-bg);
     box-shadow: var(--card-shadow);
@@ -61,6 +68,16 @@ const { text, reviewer, url, platform, avatar } = Astro.props;
 
   .review__text {
     text-wrap: balance;
+    text-align: center;
+    font-family: var(--font-serif);
+  }
+
+  :global(.review__text > *) {
+    display: inline-block;
+  }
+
+  :global(main.home .review__text > *) {
+    opacity: 0;
   }
 
   .review__text::before {
@@ -71,9 +88,14 @@ const { text, reviewer, url, platform, avatar } = Astro.props;
     content: "”";
   }
 
+  .review__quote {
+    margin-block: auto;
+    margin-inline: 0;
+  }
+
   .review__cite {
     display: flex;
-    gap: var(--space);
+    gap: var(--size-2);
     flex-wrap: wrap;
     align-items: center;
     color: var(--text-primary);
@@ -97,3 +119,28 @@ const { text, reviewer, url, platform, avatar } = Astro.props;
     color: var(--border-secondary);
   }
 </style>
+
+<script>
+  import { gsap } from "gsap";
+  import { SplitText } from "gsap/SplitText";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(SplitText, ScrollTrigger);
+
+  const elements = document.querySelectorAll("[data-js-review]");
+
+  elements.forEach((el) => {
+    const { words } = SplitText.create("[data-js-review-text]", {
+      type: "words",
+    });
+    gsap.set([el.children, words], { y: 12, autoAlpha: 0 });
+
+    gsap.to([el.children, words], {
+      y: 0,
+      autoAlpha: 1,
+      duration: 1,
+      stagger: 0.1,
+      scrollTrigger: el,
+    });
+  });
+</script>
