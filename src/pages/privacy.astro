@@ -11,15 +11,7 @@ const { Content } = await render(privacyEntry);
 ---
 
 <SiteLayout
-  productName={app.name}
-  productTagline={app.tagline}
-  appIcon={app.appIcon}
-  appIconDark={app.appIconDark}
-  xHandle={app.xHandle}
-  ogImage={app.ogImagePath}
   pageTitle="Privacy"
-  pageDescription={app.metaDescription}
-  currentURL={Astro.request.url}
 >
   <HelpLayout
     currentURL={Astro.request.url}

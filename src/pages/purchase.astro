@@ -1,0 +1,38 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { getCurrentAppEntry } from "../utils/app";
+
+const appEntry = await getCurrentAppEntry();
+const app = appEntry.data;
+const gumroadURL = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
+---
+
+<SiteLayout
+  mainClass={["purchase-page"]}
+  pageTitle="Purchase"
+  pageDescription={`Purchase ${app.name}.`}
+>
+  <div class="purchase">
+    <header class="purchase__header | sr-only">
+      <h1 class="purchase__title">Purchase {app.name}</h1>
+    </header>
+
+    <script is:inline src="https://gumroad.com/js/gumroad-embed.js"></script>
+
+    <div class="gumroad-product-embed">
+      <a href={gumroadURL}>Loading Checkout…</a>
+    </div>
+  </div>
+</SiteLayout>
+
+<style>
+  .purchase {
+    padding: var(--space);
+  }
+
+  .gumroad-product-embed {
+    display: grid;
+    place-items: center;
+    padding: var(--space);
+  }
+</style>

@@ -17,7 +17,7 @@ const overviewEntry = await getAppDocumentEntry(appEntry.data.overview);
 const app = appEntry.data;
 const { Content } = await render(overviewEntry);
 const latestDownload = await getLatestAppDownload(appEntry.id);
-const buyLink = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
+const buyLink = "/purchase";
 const downloadLink = "/download";
 const introHTML = await renderMarkdown(app.intro);
 const extraFeatures = await Promise.all(
@@ -29,15 +29,7 @@ const extraFeatures = await Promise.all(
 ---
 
 <SiteLayout
-  productName={app.name}
-  productTagline={app.tagline}
-  appIcon={app.appIcon}
-  appIconDark={app.appIconDark}
-  xHandle={app.xHandle}
   mainClass={["home", "home--landing"]}
-  ogImage={app.ogImagePath}
-  pageDescription={app.metaDescription}
-  currentURL={Astro.request.url}
 >
   <Hero
     tagline={app.tagline}
@@ -153,9 +145,10 @@ const extraFeatures = await Promise.all(
   const reviews = document.querySelectorAll("[data-js-review]");
 
   const { words: taglineWords } = SplitText.create(tagline, { type: "words" });
-  const { words: footerWords } = SplitText.create("[data-js-split]", {
-    type: "words",
-  });
+  // Reserved for footer word-level animation if we bring it back.
+  // const { words: footerWords } = SplitText.create("[data-js-split]", {
+  //   type: "words",
+  // });
 
   [
     siteHeader,
