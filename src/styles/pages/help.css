@@ -69,11 +69,7 @@
   inline-size: var(--space);
   block-size: var(--space);
   flex: none;
-  background-color: currentColor;
-  -webkit-mask-image: url("../../assets/chevron-down.svg");
-  -webkit-mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
+  background-color: currentcolor;
   mask-image: url("../../assets/chevron-down.svg");
   mask-position: center;
   mask-repeat: no-repeat;

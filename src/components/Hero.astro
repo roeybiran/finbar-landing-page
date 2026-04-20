@@ -106,6 +106,7 @@ const {
     max-inline-size: calc(100% - (2 * var(--space)));
     block-size: calc(100% - var(--site-header-height) - var(--space));
     align-self: flex-end;
+
     /* justify-self: center; */
     margin-inline: auto;
     object-fit: contain;
@@ -114,9 +115,8 @@ const {
   .hero__content {
     align-self: flex-end;
     display: grid;
-    justify-content: center;
+    place-content: flex-end center;
     align-items: flex-end;
-    align-content: flex-end;
     gap: var(--space);
   }
 

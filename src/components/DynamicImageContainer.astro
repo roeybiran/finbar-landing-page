@@ -84,12 +84,12 @@ const darkImageComponentProps = darkImage
   }
 
   @media (prefers-color-scheme: dark) {
-    img:first-child:not(:last-child) {
-      display: none;
-    }
-
     img + img {
       display: block;
+    }
+
+    img:first-child:not(:last-child) {
+      display: none;
     }
   }
 </style>

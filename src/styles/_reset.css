@@ -7,15 +7,15 @@
 }
 
 html {
-	word-break: break-word;
+	overflow-wrap: break-word;
 	text-size-adjust: none;
 	scrollbar-gutter: stable;
 	scrollbar-width: thin;
 	hanging-punctuation: first allow-end last;
-
 	-webkit-font-smoothing: antialiased;
-	-webkit-text-size-adjust: none;
 	-webkit-tap-highlight-color: transparent;
+	interpolate-size: allow-keywords;
+	scroll-behavior: smooth;
 }
 
 table {
@@ -103,11 +103,6 @@ dd {
 
 @view-transition {
 	navigation: auto;
-}
-
-html {
-	interpolate-size: allow-keywords;
-	scroll-behavior: smooth;
 }
 
 img,

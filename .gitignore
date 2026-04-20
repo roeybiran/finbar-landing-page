@@ -3,6 +3,7 @@ node_modules
 .astro-*
 dist
 .vercel
+.codex-artifacts
 .env.local
 .env.*.local
 .DS_Store

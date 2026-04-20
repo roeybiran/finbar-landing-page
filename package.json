@@ -11,7 +11,10 @@
     "dev:finbar": "APP_SLUG=finbar astro dev",
     "dev:syphon": "APP_SLUG=syphon astro dev",
     "preview": "astro preview",
-    "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\""
+    "lint": "npm run lint:code && npm run lint:styles",
+    "lint:code": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\"",
+    "lint:styles": "stylelint \"src/**/*.{css,astro}\"",
+    "lint:styles:fix": "stylelint --fix \"src/**/*.{css,astro}\""
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",
@@ -21,6 +24,8 @@
     "@fontsource/instrument-serif": "^5.2.8",
     "@radix-ui/colors": "^3.0.0",
     "astro": "^6.1.1",
+    "entities": "^8.0.0",
+    "fast-xml-parser": "^5.7.1",
     "gsap": "^3.15.0",
     "lightningcss": "^1.32.0",
     "marked": "^17.0.5",
@@ -43,6 +48,10 @@
     "eslint": "^10.1.0",
     "eslint-plugin-astro": "^1.6.0",
     "globals": "^17.4.0",
+    "postcss-html": "^1.8.1",
+    "stylelint": "^17.8.0",
+    "stylelint-config-html": "^1.1.0",
+    "stylelint-config-standard": "^40.0.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.57.2"
   },
