@@ -6,7 +6,7 @@ import process from "node:process";
 import { appIdFromEntry, createAppSchema } from "./index";
 
 const contentBase =
-  process.env.ASTRO_ISOLATED_ROOT === "1"
+  process.env.APP_SLUG && process.env.NODE_ENV === "development"
     ? fileURLToPath(new URL("./content/", import.meta.url))
     : "src/content";
 
