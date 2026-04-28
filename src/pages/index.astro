@@ -165,7 +165,7 @@ const extraFeatures = await Promise.all(
   });
 
   generalElements.forEach((el) => {
-    gsap.set([el.children], { y: 12, autoAlpha: 0 });
+    gsap.set(el.children, { y: 12, autoAlpha: 0 });
   });
 
   gsap.set(siteHeader, { yPercent: -100 });
@@ -174,11 +174,16 @@ const extraFeatures = await Promise.all(
     y: 24,
   });
 
-  const { words: reviewWords } = SplitText.create("[data-js-review-text]", {
-    type: "words",
-  });
+  const { words: reviewWords } =
+    reviews.length > 0
+      ? SplitText.create("[data-js-review-text]", {
+          type: "words",
+        })
+      : { words: [] };
 
-  gsap.set([reviewWords], { y: 12, autoAlpha: 0 });
+  if (reviewWords.length > 0) {
+    gsap.set(reviewWords, { y: 12, autoAlpha: 0 });
+  }
 
   const defaultTo = {
     y: 0,
@@ -214,7 +219,7 @@ const extraFeatures = await Promise.all(
         );
 
       reviews.forEach((el) => {
-        gsap.to([el.children, reviewWords], {
+        gsap.to([...el.children, ...reviewWords], {
           ...defaultTo,
           scrollTrigger: el,
         });
