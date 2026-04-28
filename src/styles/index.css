@@ -18,6 +18,11 @@
   min-block-size: 66svb;
 }
 
+.big-feature + .big-feature,
+.extra-features {
+  margin-block-start: var(--size-fluid-5);
+}
+
 .overview h3 {
   font-size: var(--font-size-3);
 }
@@ -98,58 +103,27 @@
 }
 
 .theme-gray {
-  --theme-background: var(--gray-3);
-  --theme-border: var(--gray-6);
-  --theme-text: var(--gray-11);
+  --theme-background: light-dark(#f0f0f0, #222);
+  --theme-border: light-dark(#d9d9d9, #3a3a3a);
+  --theme-text: light-dark(#646464, #b4b4b4);
 }
 
 .theme-blue {
-  --theme-background: var(--blue-3);
-  --theme-border: var(--blue-6);
-  --theme-text: var(--blue-11);
+  --theme-background: light-dark(#e6f4fe, #0d2847);
+  --theme-border: light-dark(#acd8fc, #104d87);
+  --theme-text: light-dark(#0d74ce, #70b8ff);
 }
 
-.theme-plum,
 .theme-purple {
-  --theme-background: var(--plum-3);
-  --theme-border: var(--plum-6);
-  --theme-text: var(--plum-11);
+  --theme-background: light-dark(#f7edfe, #301c3b);
+  --theme-border: light-dark(#e0c4f4, #54346b);
+  --theme-text: light-dark(#8145b5, #d19dff);
 }
 
 .theme-cyan {
   --theme-background: light-dark(#def7f9, #082c36);
   --theme-border: light-dark(#9ddde7, #045468);
   --theme-text: light-dark(#107d98, #4ccce6);
-}
-
-.theme-green {
-  --theme-background: var(--green-3);
-  --theme-border: var(--green-6);
-  --theme-text: var(--green-11);
-}
-
-.theme-yellow {
-  --theme-background: var(--yellow-3);
-  --theme-border: var(--yellow-6);
-  --theme-text: var(--yellow-11);
-}
-
-.theme-orange {
-  --theme-background: light-dark(#fff1e7, #331e0b);
-  --theme-border: light-dark(#ffcca7, #66350c);
-  --theme-text: light-dark(#cc4e00, #ffa057);
-}
-
-.theme-red {
-  --theme-background: var(--red-3);
-  --theme-border: var(--red-6);
-  --theme-text: var(--red-11);
-}
-
-.theme-iris {
-  --theme-background: light-dark(#f0f1fe, #202248);
-  --theme-border: light-dark(#cbcdff, #3d3e82);
-  --theme-text: light-dark(#5753c6, #b1a9ff);
 }
 
 .feature-cards {
@@ -194,9 +168,6 @@
 }
 
 .page__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space);
   padding-inline: var(--space);
 }
 
