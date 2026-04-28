@@ -15,7 +15,7 @@ const appSlug = process.env.APP_SLUG;
 const appBuildSlug = appSlug ?? "default";
 const appPort = appSlug ? APP_PORTS[appSlug] : undefined;
 const projectRoot = fileURLToPath(new URL("./", import.meta.url));
-const useIsolatedRoot = process.env.ASTRO_ISOLATED_ROOT === "1";
+const useIsolatedRoot = Boolean(appSlug) && process.env.NODE_ENV === "development";
 
 export default defineConfig({
   root: useIsolatedRoot
