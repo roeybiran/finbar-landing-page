@@ -35,8 +35,5 @@ export default defineConfig([
     language: "css/css",
     plugins: { css },
     extends: ["css/recommended"],
-    rules: {
-      "css/use-baseline": "warn",
-    },
   },
 ]);

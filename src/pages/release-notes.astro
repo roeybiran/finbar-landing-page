@@ -1,21 +1,13 @@
 ---
 export const prerender = true;
 
-import { decodeHTML } from "entities";
-import { XMLParser } from "fast-xml-parser";
 import { marked } from "marked";
 import "../styles/pages/release-notes.css";
 import Fallback from "../components/Fallback.astro";
 import HelpLayout from "../layouts/HelpLayout.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getCurrentAppEntry } from "../utils/app";
-import { getTextFile } from "../utils/s3";
-
-interface AppcastItem {
-  description: string;
-  pubDate: string;
-  "sparkle:shortVersionString": string;
-}
+import { getAppDownloads, getTextFile } from "../utils/s3";
 
 const releaseNoteDateFormatter = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
@@ -27,96 +19,77 @@ const releaseNoteDateFormatter = new Intl.DateTimeFormat("en-US", {
 const appEntry = await getCurrentAppEntry();
 const app = appEntry.data;
 const currentURL = new URL("/release-notes", app.siteUrl).toString();
-const appcast = await getTextFile(appEntry.id, "appcast.xml");
-let releaseNotes: string | undefined;
-
-if (appcast) {
-  const appcastDocument = new XMLParser({
-    parseTagValue: false,
-    trimValues: true,
-  }).parse(appcast);
-  const items = appcastDocument.rss.channel.item as AppcastItem[];
-  const latestEntry = items[0];
-
-  if (latestEntry) {
-    const latestDescription = decodeHTML(latestEntry.description.trim());
-    const descriptionHTML = latestDescription.includes("<")
-      ? latestDescription
-      : String(await marked.parse(latestDescription));
-    releaseNotes = descriptionHTML
-      .split(/(<[^>]+>)/g)
-      .map((chunk) =>
-        chunk.startsWith("<")
-          ? chunk
-          : chunk
-              .replace(/"([^"]+)"/g, "“$1”")
-              .replace(/(\w)'(\w)/g, "$1’$2"),
-      )
-      .join("")
+const content = await getTextFile(appEntry.id, "CHANGELOG.md");
+const downloadVersions = new Set(
+  (await getAppDownloads(appEntry.id)).map(({ version }) => version),
+);
+const releaseNotes = content
+  ? String(await marked.parse(content))
+      .replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/i, "")
       .replace(
-      /<h2>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2>|$)/g,
-      (_: string, version: string, section: string) => {
-        const normalizedVersion = version.trim();
-        const dateMatch = section.match(/^\s*<p>Date:\s*([^<]+)<\/p>\s*/i);
-        const date = dateMatch?.[1]?.trim();
-        const releaseNotesEntries = section
-          .replace(dateMatch?.[0] ?? "", "")
-          .replace(/<h3>([\s\S]*?)<\/h3>/g, (_: string, heading: string) => {
-            const badgeByHeading = {
-              added: {
-                className: "release-notes__label--new",
-                label: "New",
-              },
-              new: {
-                className: "release-notes__label--new",
-                label: "New",
-              },
-              changed: {
-                className: "release-notes__label--change",
-                label: "Changes",
-              },
-              fixed: {
-                className: "release-notes__label--fix",
-                label: "Fixes",
-              },
-              notes: {
+        /<h2>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2>|$)/g,
+        (_: string, version: string, section: string) => {
+          const normalizedVersion = version.trim();
+          const dateMatch = section.match(/^\s*<p>Date:\s*([^<]+)<\/p>\s*/i);
+          const date = dateMatch?.[1]?.trim();
+          const entries = section
+            .replace(dateMatch?.[0] ?? "", "")
+            .replace(/<h3>([\s\S]*?)<\/h3>/g, (_: string, heading: string) => {
+              const badgeByHeading = {
+                added: {
+                  className: "release-notes__label--new",
+                  label: "New",
+                },
+                new: {
+                  className: "release-notes__label--new",
+                  label: "New",
+                },
+                changed: {
+                  className: "release-notes__label--change",
+                  label: "Changes",
+                },
+                fixed: {
+                  className: "release-notes__label--fix",
+                  label: "Fixes",
+                },
+                notes: {
+                  className: "release-notes__label--note",
+                  label: "Notes",
+                },
+                "known issues": {
+                  className: "release-notes__label--issue",
+                  label: "Known Issues",
+                },
+              } as const;
+              const entry = badgeByHeading[
+                heading.trim().toLowerCase() as keyof typeof badgeByHeading
+              ] ?? {
                 className: "release-notes__label--note",
-                label: "Notes",
-              },
-              "known issues": {
-                className: "release-notes__label--issue",
-                label: "Known Issues",
-              },
-            } as const;
-            const entry = badgeByHeading[
-              heading.trim().toLowerCase() as keyof typeof badgeByHeading
-            ] ?? {
-              className: "release-notes__label--note",
-              label: heading.trim(),
-            };
+                label: heading.trim(),
+              };
 
-            return `<p class="release-notes__label ${entry.className}">${entry.label}</p>`;
-          })
-          .trim()
-          .replace(
-            /(<p class="release-notes__label[\s\S]*?<\/p>[\s\S]*?)(?=<p class="release-notes__label|$)/g,
-            '<section class="release-notes__entry | stack">$1</section>',
-          );
-        const releaseNotesBody = releaseNotesEntries.includes("release-notes__entry")
-          ? releaseNotesEntries
-          : `<section class="release-notes__entry | stack">${releaseNotesEntries}</section>`;
+              return `<p class="release-notes__label ${entry.className}">${entry.label}</p>`;
+            })
+            .trim()
+            .replace(
+              /(<p class="release-notes__label[\s\S]*?<\/p>[\s\S]*?)(?=<p class="release-notes__label|$)/g,
+              '<section class="release-notes__entry | stack">$1</section>',
+            );
 
-        return `<section class="release-notes__section"><div class="release-notes__header"><h2 class="release-notes__version">${normalizedVersion}</h2>${
-          date
-            ? `<time class="release-notes__date" datetime="${date}">${releaseNoteDateFormatter.format(
-                new Date(`${date}T00:00:00Z`),
-              )}</time>`
-            : ""
-        }<a class="release-notes__download" href="/download?version=${encodeURIComponent(normalizedVersion)}">Download</a></div><div class="release-notes__entries">${releaseNotesBody}</div></section>`;
-      },
-    );
-  }
-}
+          return `<section class="release-notes__section"><div class="release-notes__header"><h2 class="release-notes__version">${normalizedVersion}</h2>${
+            date
+              ? `<time class="release-notes__date" datetime="${date}">${releaseNoteDateFormatter.format(
+                  new Date(`${date}T00:00:00Z`),
+                )}</time>`
+              : ""
+          }${
+            downloadVersions.has(normalizedVersion)
+              ? `<a class="release-notes__download" href="/download?version=${encodeURIComponent(normalizedVersion)}">Download</a>`
+              : ""
+          }</div><div class="release-notes__entries">${entries}</div></section>`;
+        },
+      )
+  : undefined;
 ---
 
 <SiteLayout
