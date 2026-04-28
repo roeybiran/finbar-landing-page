@@ -1,0 +1,51 @@
+---
+import DynamicImageContainer from "../components/DynamicImageContainer.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { getCurrentAppEntry } from "../utils/app";
+
+const appEntry = await getCurrentAppEntry();
+const app = appEntry.data;
+const pageDescription = `The page you were looking for could not be found on the ${app.name} website.`;
+---
+
+<SiteLayout
+  mainClass="not-found"
+  pageTitle="Page Not Found"
+  pageDescription={pageDescription}
+>
+  <DynamicImageContainer
+    image={app.appIcon}
+    darkImage={app.appIconDark}
+    class="not-found__icon"
+    alt=""
+  />
+  <h1>404: PAGE NOT FOUND</h1>
+  <a href="/">Home</a>
+</SiteLayout>
+
+<style>
+  :global(.not-found) {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space);
+    inline-size: 100%;
+    padding: var(--space-xl) var(--space);
+    text-align: center;
+  }
+
+  :global(.not-found__icon) {
+    inline-size: var(--size-9);
+    block-size: var(--size-9);
+    border-radius: var(--app-icon-radius);
+  }
+
+  :global(.not-found h1) {
+    margin: 0;
+    max-inline-size: none;
+    font-family: var(--font-code);
+    font-size: var(--font-size-1);
+    font-weight: var(--font-weight-4);
+    line-height: var(--font-lineheight-3);
+  }
+</style>
