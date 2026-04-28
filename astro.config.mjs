@@ -15,11 +15,14 @@ const appSlug = process.env.APP_SLUG;
 const appBuildSlug = appSlug ?? "default";
 const appPort = appSlug ? APP_PORTS[appSlug] : undefined;
 const projectRoot = fileURLToPath(new URL("./", import.meta.url));
+const useIsolatedRoot = process.env.ASTRO_ISOLATED_ROOT === "1";
 
 export default defineConfig({
-  root: fileURLToPath(
-    new URL(`./node_modules/.astro-root-${appBuildSlug}/`, import.meta.url)
-  ),
+  root: useIsolatedRoot
+    ? fileURLToPath(
+        new URL(`./node_modules/.astro-root-${appBuildSlug}/`, import.meta.url)
+      )
+    : projectRoot,
   srcDir: fileURLToPath(new URL("./src/", import.meta.url)),
   publicDir: fileURLToPath(new URL("./public/", import.meta.url)),
   outDir: fileURLToPath(new URL("./dist/", import.meta.url)),
