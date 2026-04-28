@@ -12,6 +12,7 @@ const links = [
   { href: "/release-notes", label: "Release Notes" },
   { href: "/terms", label: "Terms" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/refunds", label: "Refunds" },
 ];
 ---
 
@@ -48,8 +49,30 @@ const links = [
   }
 
   .page-support--privacy,
+  .page-support--refunds,
   .page-support--terms {
     max-inline-size: var(--size-content-3);
+  }
+
+  :global(.page-support--privacy h2) {
+    margin-block-start: var(--size-5);
+    padding-block-start: var(--size-1);
+    font-size: var(--font-size-1);
+    font-weight: var(--bold);
+  }
+
+  :global(.page-support--refunds .page-support__content h2) {
+    margin-block-start: var(--size-5);
+    padding-block-start: var(--size-1);
+    font-size: var(--font-size-1);
+    font-weight: var(--bold);
+  }
+
+  :global(.page-support--terms .page-support__content h2) {
+    margin-block-start: var(--size-5);
+    padding-block-start: var(--size-1);
+    font-size: var(--font-size-1);
+    font-weight: var(--bold);
   }
 
   .page-support__stack > * + * {

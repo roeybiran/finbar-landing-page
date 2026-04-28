@@ -13,33 +13,42 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <ul class="site-footer__links | cluster">
-      <li class="site-footer__link">
-        <a
-          class="site-footer__icon-link"
-          href={`https://x.com/${xHandle}`}
-          aria-label="X"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="sr-only">X</span>
-          <XLogoIcon aria-hidden="true" focusable="false" />
-        </a>
-      </li>
-      <li class="site-footer__link">
-        <a
-          class="site-footer__icon-link"
-          href="mailto:roeybiran@icloud.com"
-          aria-label="Email"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="sr-only">Email</span>
-          <EnvelopeIcon aria-hidden="true" focusable="false" />
-        </a>
-      </li>
-    </ul>
-    <small class="site-footer__copyright">{copyrightName} © {year}</small>
+    <div class="site-footer__group">
+      <ul class="site-footer__links | cluster">
+        <li class="site-footer__link">
+          <a
+            class="site-footer__icon-link"
+            href={`https://x.com/${xHandle}`}
+            aria-label="X"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="sr-only">X</span>
+            <XLogoIcon aria-hidden="true" focusable="false" />
+          </a>
+        </li>
+        <li class="site-footer__link">
+          <a
+            class="site-footer__icon-link"
+            href="mailto:roeybiran@icloud.com"
+            aria-label="Email"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="sr-only">Email</span>
+            <EnvelopeIcon aria-hidden="true" focusable="false" />
+          </a>
+        </li>
+      </ul>
+      <span class="site-footer__divider" aria-hidden="true"></span>
+      <nav class="site-footer__legal" aria-label="Legal">
+        <a href="/terms">Terms</a>
+        <a href="/refunds">Refunds</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <span class="site-footer__divider" aria-hidden="true"></span>
+      <small class="site-footer__copyright">{copyrightName} © {year}</small>
+    </div>
   </div>
 </footer>
 
@@ -52,23 +61,42 @@ const year = new Date().getFullYear();
   .site-footer__inner {
     padding-inline: var(--space);
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .site-footer__group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: var(--size-2);
-    text-align: center;
+    color: var(--text-secondary);
   }
 
   .site-footer__links {
     padding-inline: 0;
+
     --cluster-space: var(--size-2);
+    --cluster-align: center;
+
     list-style: none;
+  }
+
+  .site-footer__link {
+    display: flex;
+    align-items: center;
   }
 
   .site-footer__icon-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-secondary);
+    inline-size: var(--font-size-1);
+    block-size: var(--font-size-1);
+    color: inherit;
+    line-height: 1;
   }
 
   .site-footer__icon-link:hover {
@@ -76,7 +104,39 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__icon-link svg {
-    inline-size: var(--font-size-1);
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .site-footer__divider {
+    inline-size: var(--border-width);
     block-size: var(--font-size-1);
+    flex: none;
+    background: var(--border-color-subtle);
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--size-2);
+  }
+
+  .site-footer__legal a,
+  .site-footer__legal a:visited {
+    color: inherit;
+    font-size: var(--font-size-0);
+    text-decoration: underline;
+  }
+
+  .site-footer__legal a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+  }
+
+  .site-footer__copyright {
+    color: inherit;
   }
 </style>
