@@ -1,0 +1,27 @@
+---
+import HelpLayout from "../layouts/HelpLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
+import { renderMarkdown } from "../utils/render-markdown";
+
+const appEntry = await getCurrentAppEntry();
+const refundPolicyEntry = await getAppDocumentEntry("legal/refunds");
+const app = appEntry.data;
+const refundsHTML = await renderMarkdown(refundPolicyEntry.body);
+---
+
+<SiteLayout
+  pageTitle="Refunds"
+  pageDescription={`Refund policy for ${app.name}.`}
+>
+  <HelpLayout
+    currentURL={Astro.request.url}
+    heading={`${app.name} Refunds`}
+    pageClass="page-support--refunds"
+  >
+    <div class="page-support__stack">
+      <h1 class="page-support__title">{app.name} Refunds</h1>
+      <div class="page-support__content" set:html={refundsHTML} />
+    </div>
+  </HelpLayout>
+</SiteLayout>
