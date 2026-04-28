@@ -10,7 +10,7 @@ intro: >-
 releaseDate: 2024-09-01
 appIcon: ./media/app-icon.png
 appIconDark: ./media/app-icon-dark.png
-heroImage: ./media/hero.png
+heroImage: ./media/cover.png
 gumroadId: inkolq
 metaDescription: Syphon is an application and window switcher designed for keyboard enthusiasts.
 siteUrl: https://syphonapp.com
@@ -23,11 +23,6 @@ troubleshooting: syphon/troubleshooting
 privacy: syphon/privacy
 contactEmail: contact@syphonapp.com
 extraFeatures:
-  - title: Outline Browsing
-    content: >-
-      Browse apps and windows as a structured outline when hierarchy matters
-      more than raw search speed.
-    image: ./media/feature-outline-browsing.svg
   - title: One Keystroke Activation
     content: >-
       While in Syphon's search mode, simply hold the last key you pressed to

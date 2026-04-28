@@ -23,6 +23,9 @@ troubleshooting: finbar/troubleshooting
 privacy: finbar/privacy
 contactEmail: contact@finbarapp.com
 extraFeatures:
+  - title: 100% Native Mac App
+    content: Finbar is built with AppKit, Apple's battle-tested UI framework — so it's very fast, efficient, and light on system resources.
+    image: ./media/feature-native.svg
   - title: Key Equivalents
     content: See the currently assigned hot key for each menu item.
     image: ./media/feature-key-equivalents.svg

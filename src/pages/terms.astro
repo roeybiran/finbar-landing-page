@@ -6,7 +6,9 @@ import { renderMarkdown } from "../utils/render-markdown";
 const appEntry = await getCurrentAppEntry();
 const termsEntry = await getAppDocumentEntry("legal/terms");
 const app = appEntry.data;
-const termsHTML = await renderMarkdown(termsEntry.body);
+const termsHTML = await renderMarkdown(
+  termsEntry.body.replaceAll("{{SITE_HOST}}", new URL(app.siteUrl).hostname),
+);
 ---
 
 <LegalLayout
