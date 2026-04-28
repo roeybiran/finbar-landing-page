@@ -2,7 +2,6 @@
 import mdx from "@astrojs/mdx";
 import { defineConfig } from "astro/config";
 import vercel from "@astrojs/vercel";
-import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { rehypeWrapMarkdownTables } from "./src/utils/rehype-wrap-markdown-tables.mjs";
 
@@ -12,23 +11,10 @@ const APP_PORTS = {
 };
 
 const appSlug = process.env.APP_SLUG;
-const appBuildSlug = appSlug ?? "default";
 const appPort = appSlug ? APP_PORTS[appSlug] : undefined;
-const projectRoot = fileURLToPath(new URL("./", import.meta.url));
-const useIsolatedRoot = Boolean(appSlug) && process.env.NODE_ENV === "development";
 
 export default defineConfig({
-  root: useIsolatedRoot
-    ? fileURLToPath(
-        new URL(`./node_modules/.astro-root-${appBuildSlug}/`, import.meta.url)
-      )
-    : projectRoot,
-  srcDir: fileURLToPath(new URL("./src/", import.meta.url)),
-  publicDir: fileURLToPath(new URL("./public/", import.meta.url)),
-  outDir: fileURLToPath(new URL("./dist/", import.meta.url)),
-  cacheDir: fileURLToPath(
-    new URL(`./node_modules/.astro-cache-${appBuildSlug}/`, import.meta.url)
-  ),
+  cacheDir: `./node_modules/.astro-${process.env.APP_SLUG}`,
   devToolbar: {
     enabled: false,
   },
@@ -46,7 +32,6 @@ export default defineConfig({
     css: {
       transformer: "lightningcss",
     },
-    envDir: projectRoot,
   },
   integrations: [mdx()],
   adapter: vercel(),
