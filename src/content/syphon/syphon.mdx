@@ -1,23 +1,11 @@
-import fuzzySearch from "./media/fuzzy-search-1.png";
-import installedApps from "./media/installed-apps.png";
-import organization from "./media/organization.png";
-import windowSwitching from "./media/window-switching.png";
+import cover from "./media/cover.png";
 
-<BigFeature title="Fuzzy Search">
+<BigFeature title="App Switching">
   <p>
-    Simply start typing to enter Syphon's search mode, which lists all running
-    apps, their windows, and even non-running apps - all just three keystrokes
-    away.
+    Bring any running app forward from a fast, keyboard-first switcher built
+    around clear icons, stable ordering, and as few keystrokes as possible.
   </p>
-  <Image slot="media" src={fuzzySearch} alt="Fuzzy Search" />
-</BigFeature>
-
-<BigFeature title="Organize">
-  <p>
-    Keep your the most important stuff front and center by optionally putting
-    hidden apps and minimized windows in distinct sections.
-  </p>
-  <Image slot="media" src={organization} alt="Organization" />
+  <Image slot="media" src={cover} alt="Syphon placeholder" />
 </BigFeature>
 
 <BigFeature title="Window Switching">
@@ -27,17 +15,43 @@ import windowSwitching from "./media/window-switching.png";
     large, clear window previews. Seamlessly switch between app and window
     modes without having to reactivate Syphon.
   </p>
-  <Image slot="media" src={windowSwitching} alt="Window Switching" />
+  <Image slot="media" src={cover} alt="Syphon placeholder" />
 </BigFeature>
 
-<BigFeature title="App Launcher">
+<BigFeature title="Fuzzy Searching">
+  <p>
+    Simply start typing to enter Syphon's search mode, which lists all running
+    apps, their windows, and even non-running apps - all just three keystrokes
+    away.
+  </p>
+  <Image slot="media" src={cover} alt="Syphon placeholder" />
+</BigFeature>
+
+<BigFeature title="Aliases">
+  <p>
+    Teach Syphon the shortcuts that match the way you think. Add aliases for
+    apps, windows, and commands so searches keep working even when the exact
+    name is not the word on your mind.
+  </p>
+  <Image slot="media" src={cover} alt="Syphon placeholder" />
+</BigFeature>
+
+<BigFeature title="Grouping">
+  <p>
+    Keep the most important stuff front and center by optionally putting
+    hidden apps, minimized windows, and related results in distinct sections.
+  </p>
+  <Image slot="media" src={cover} alt="Syphon placeholder" />
+</BigFeature>
+
+<BigFeature title="App Launching">
   <p>
     Ever opened the Mac's app switcher to activate an app, only to realize it's
     not running? Syphon solves this by searching both installed and running
     apps. Selecting a non-running app it will launch it, allowing you to stay
     in the flow.
   </p>
-  <Image slot="media" src={installedApps} alt="Installed Apps" />
+  <Image slot="media" src={cover} alt="Syphon placeholder" />
 </BigFeature>
 
 <BigFeature title="Actions">
@@ -46,16 +60,13 @@ import windowSwitching from "./media/window-switching.png";
     through Syphon using familiar hotkeys, without disrupting its core feature:
     fuzzy search.
   </p>
-  <video
-    slot="media"
-    width="3456"
-    height="2160"
-    src="/syphon/actions.mp4"
-    poster="/syphon/actions-poster.jpg"
-    loop
-    autoplay
-    muted
-    playsinline
-  >
-  </video>
+  <Image slot="media" src={cover} alt="Syphon placeholder" />
+</BigFeature>
+
+<BigFeature title="Rules">
+  <p>
+    Shape Syphon around your workspace with rules that decide how apps,
+    windows, aliases, and groups appear, so noisy results stay out of the way.
+  </p>
+  <Image slot="media" src={cover} alt="Syphon placeholder" />
 </BigFeature>

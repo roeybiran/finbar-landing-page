@@ -4,6 +4,7 @@ import CTAButton from "../components/CTAButton.astro";
 import DynamicImageContainer from "../components/DynamicImageContainer.astro";
 import ExtraFeature from "../components/ExtraFeature.astro";
 import Hero from "../components/Hero.astro";
+import NativeAppExtraFeature from "../components/NativeAppExtraFeature.astro";
 import Review from "../components/Review.astro";
 import { Image } from "astro:assets";
 import { render } from "astro:content";
@@ -70,6 +71,7 @@ const extraFeatures = await Promise.all(
             <h2 class="extra-features__title sr-only">Even More</h2>
           </header>
           <div class="extra-features__content" data-js-animate>
+            <NativeAppExtraFeature appName={app.name} />
             {extraFeatures.map((feature) => (
               <ExtraFeature
                 image={feature.image}

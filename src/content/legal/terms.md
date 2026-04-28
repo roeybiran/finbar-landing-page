@@ -26,6 +26,6 @@ or macOS configuration.
 
 ## Website Domains
 
-These terms and related policies apply to **{{SITE_HOST}}**. Subdomains are not
+These terms and related policies apply to the site's host. Subdomains are not
 approved by default for payment-related use and must be submitted and approved
 individually where required by our payment provider.

@@ -1,0 +1,16 @@
+---
+import ExtraFeature from "./ExtraFeature.astro";
+import nativeIcon from "../assets/feature-native.svg";
+
+interface Props {
+  appName: string;
+}
+
+const { appName } = Astro.props;
+---
+
+<ExtraFeature
+  image={nativeIcon}
+  title="100% Native Mac App"
+  contentHTML={`${appName} is built with AppKit, Apple's battle-tested UI framework - so it's very fast, efficient, and light on system resources.`}
+/>
