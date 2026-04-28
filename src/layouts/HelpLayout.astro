@@ -10,6 +10,7 @@ const pathname = new URL(currentURL).pathname;
 const links = [
   { href: "/help", label: "Help" },
   { href: "/release-notes", label: "Release Notes" },
+  { href: "/terms", label: "Terms" },
   { href: "/privacy", label: "Privacy" },
 ];
 ---
@@ -46,8 +47,22 @@ const links = [
     margin-inline: auto;
   }
 
-  .page-support--privacy {
+  .page-support--privacy,
+  .page-support--terms {
     max-inline-size: var(--size-content-3);
+  }
+
+  .page-support__stack > * + * {
+    margin-block-start: var(--space-xl);
+  }
+
+  .page-support__title {
+    font-size: var(--font-size-5);
+    line-height: var(--font-lineheight-1);
+  }
+
+  .page-support__content > * + * {
+    margin-block-start: var(--space);
   }
 
   .support-tabs {

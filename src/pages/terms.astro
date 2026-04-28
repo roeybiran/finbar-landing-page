@@ -1,0 +1,38 @@
+---
+import HelpLayout from "../layouts/HelpLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
+import { renderMarkdown } from "../utils/render-markdown";
+
+const appEntry = await getCurrentAppEntry();
+const termsEntry = await getAppDocumentEntry("legal/terms");
+const app = appEntry.data;
+const termsHTML = await renderMarkdown(
+  termsEntry.body.replaceAll("{{SITE_HOST}}", new URL(app.siteUrl).hostname),
+);
+---
+
+<SiteLayout
+  pageTitle="Terms"
+  pageDescription={`Terms for using ${app.name}.`}
+>
+  <HelpLayout
+    currentURL={Astro.request.url}
+    heading={`${app.name} Terms`}
+    pageClass="page-support--terms"
+  >
+    <div class="page-support__stack">
+      <h1 class="page-support__title">{app.name} Terms</h1>
+      <div class="page-support__content" set:html={termsHTML} />
+    </div>
+  </HelpLayout>
+</SiteLayout>
+
+<style>
+  :global(.page-support--terms .page-support__content h2) {
+    margin-block-start: var(--size-5);
+    padding-block-start: var(--size-1);
+    font-size: var(--font-size-1);
+    font-weight: var(--bold);
+  }
+</style>
