@@ -1,0 +1,50 @@
+---
+import HelpLayout from "./HelpLayout.astro";
+import SiteLayout from "./SiteLayout.astro";
+
+interface Props {
+  heading: string;
+  pageClass: string | string[];
+  pageDescription?: string;
+  pageTitle: string;
+}
+
+const { heading, pageClass, pageDescription, pageTitle }: Props = Astro.props;
+---
+
+<SiteLayout pageTitle={pageTitle} pageDescription={pageDescription}>
+  <HelpLayout
+    currentURL={Astro.request.url}
+    heading={heading}
+    pageClass={["page-support--legal", pageClass]}
+  >
+    <div class="page-support__stack">
+      <h1 class="page-support__title">{heading}</h1>
+      <div class="page-support__content">
+        <slot />
+      </div>
+    </div>
+  </HelpLayout>
+</SiteLayout>
+
+<style>
+  .page-support__title {
+    font-size: var(--font-size-5);
+    line-height: var(--font-lineheight-1);
+  }
+
+  :global(.page-support__content > * + *) {
+    margin-block-start: var(--space);
+  }
+
+  :global(.page-support__content > h2 + p) {
+    margin-block-start: 0;
+  }
+
+  :global(.page-support__content > h2) {
+    margin-block-start: var(--size-5);
+    padding-block-start: var(--size-1);
+    font-size: var(--font-size-1);
+    font-weight: var(--bold);
+  }
+</style>
