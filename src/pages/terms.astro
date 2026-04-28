@@ -1,6 +1,5 @@
 ---
-import HelpLayout from "../layouts/HelpLayout.astro";
-import SiteLayout from "../layouts/SiteLayout.astro";
+import LegalLayout from "../layouts/LegalLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
 import { renderMarkdown } from "../utils/render-markdown";
 
@@ -12,18 +11,11 @@ const termsHTML = await renderMarkdown(
 );
 ---
 
-<SiteLayout
+<LegalLayout
   pageTitle="Terms"
   pageDescription={`Terms for using ${app.name}.`}
+  heading={`${app.name} Terms`}
+  pageClass="page-support--terms"
 >
-  <HelpLayout
-    currentURL={Astro.request.url}
-    heading={`${app.name} Terms`}
-    pageClass="page-support--terms"
-  >
-    <div class="page-support__stack">
-      <h1 class="page-support__title">{app.name} Terms</h1>
-      <div class="page-support__content" set:html={termsHTML} />
-    </div>
-  </HelpLayout>
-</SiteLayout>
+  <Fragment set:html={termsHTML} />
+</LegalLayout>

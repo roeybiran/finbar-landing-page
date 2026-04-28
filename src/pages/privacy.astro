@@ -1,7 +1,6 @@
 ---
 import { render } from "astro:content";
-import HelpLayout from "../layouts/HelpLayout.astro";
-import SiteLayout from "../layouts/SiteLayout.astro";
+import LegalLayout from "../layouts/LegalLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
 
 const appEntry = await getCurrentAppEntry();
@@ -10,14 +9,10 @@ const app = appEntry.data;
 const { Content } = await render(privacyEntry);
 ---
 
-<SiteLayout
+<LegalLayout
   pageTitle="Privacy"
+  heading={`${app.name} Privacy`}
+  pageClass="page-support--privacy"
 >
-  <HelpLayout
-    currentURL={Astro.request.url}
-    heading={`${app.name} Privacy`}
-    pageClass="page-support--privacy"
-  >
-    <Content />
-  </HelpLayout>
-</SiteLayout>
+  <Content />
+</LegalLayout>
