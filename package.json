@@ -8,8 +8,8 @@
     "build:syphon": "APP_SLUG=syphon astro build",
     "dev": "npm run dev:all",
     "dev:all": "concurrently \"npm:dev:finbar\" \"npm:dev:syphon\"",
-    "dev:finbar": "APP_SLUG=finbar astro dev",
-    "dev:syphon": "APP_SLUG=syphon astro dev",
+    "dev:finbar": "ASTRO_ISOLATED_ROOT=1 APP_SLUG=finbar astro dev",
+    "dev:syphon": "ASTRO_ISOLATED_ROOT=1 APP_SLUG=syphon astro dev",
     "preview": "astro preview",
     "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\""
   },
