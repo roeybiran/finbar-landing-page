@@ -14,10 +14,6 @@
   line-height: var(--font-lineheight-3);
 }
 
-.section.footer-cta {
-  min-block-size: 66svb;
-}
-
 .overview h3 {
   font-size: var(--font-size-3);
 }
@@ -47,7 +43,6 @@
 
 .section--reviews {
   display: grid;
-  min-block-size: 66svb;
   place-content: center;
   gap: var(--space);
 
@@ -200,7 +195,7 @@
 .page__content {
   display: flex;
   flex-direction: column;
-  gap: var(--space);
+  gap: var(--size-fluid-7);
   padding-inline: var(--space);
 }
 

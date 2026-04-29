@@ -28,9 +28,7 @@ const extraFeatures = await Promise.all(
 );
 ---
 
-<SiteLayout
-  mainClass={["home", "home--landing"]}
->
+<SiteLayout mainClass={["home", "home--landing"]}>
   <Hero
     tagline={app.tagline}
     heroImage={app.heroImage}
@@ -228,7 +226,7 @@ const extraFeatures = await Promise.all(
           ...defaultTo,
           scrollTrigger: {
             trigger: generalElement,
-            start: "top center",
+            // start: "top center",
           },
         });
       });

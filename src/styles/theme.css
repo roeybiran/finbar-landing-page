@@ -2,8 +2,6 @@
 @import "open-props/durations";
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource-variable/inter/wght-italic.css";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
 
 /* 1 => App background
 2 => Subtle background
@@ -112,7 +110,7 @@
   --red-12: light-dark(#641723, #ffd1d9);
 
   --font-ui: "Inter Variable", var(--font-system-ui);
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-serif: var(--font-ui);
   --font-code:
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --font-monospace-code: var(--font-code);
@@ -162,7 +160,7 @@
 
   --site-header-height: var(--size-8);
 
-  color-scheme: light dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   font-family: var(--font-ui);
   color: var(--text-primary);
