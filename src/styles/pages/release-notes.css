@@ -7,10 +7,10 @@
   border-block-start-style: dashed;
   padding-block-start: var(--size-6);
   margin-block-start: var(--size-6);
-  container-type: inline-size;
 }
 
 .release-notes__section {
+  container-type: inline-size;
   display: flex;
   gap: var(--space);
   flex-wrap: wrap;

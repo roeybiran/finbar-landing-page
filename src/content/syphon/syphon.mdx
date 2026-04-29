@@ -1,13 +1,21 @@
 import hero from "./media/hero.png";
+import aliases from "./media/aliases.png";
 import grouping from "./media/grouping.png";
 import rules from "./media/rules.png";
+import Video from "../../components/Video.astro";
 
 <BigFeature title="App Switching" theme="blue">
   <p>
     Bring any running app forward from a fast, keyboard-first switcher built
     around clear icons, stable ordering, and as few keystrokes as possible.
   </p>
-  <Image slot="media" src={hero} alt="Syphon placeholder" />
+  <Video
+    slot="media"
+    src="/syphon/app-switching.mp4"
+    poster="/syphon/app-switching-poster.jpg"
+    width={1440}
+    height={810}
+  />
 </BigFeature>
 
 <BigFeature title="Window Switching" theme="green">
@@ -17,7 +25,13 @@ import rules from "./media/rules.png";
     large, clear window previews. Seamlessly switch between app and window
     modes without having to reactivate Syphon.
   </p>
-  <Image slot="media" src={hero} alt="Syphon placeholder" />
+  <Video
+    slot="media"
+    src="/syphon/window-switching.mp4"
+    poster="/syphon/window-switching-poster.jpg"
+    width={1440}
+    height={810}
+  />
 </BigFeature>
 
 <BigFeature title="Fuzzy Searching" theme="cyan">
@@ -29,16 +43,16 @@ import rules from "./media/rules.png";
   <Image slot="media" src={hero} alt="Syphon placeholder" />
 </BigFeature>
 
-<BigFeature title="Aliases" theme="plum">
+<BigFeature title="Aliases" theme="plum" bg={true}>
   <p>
     Teach Syphon the shortcuts that match the way you think. Add aliases for
     apps, windows, and commands so searches keep working even when the exact
     name is not the word on your mind.
   </p>
-  <Image slot="media" src={hero} alt="Syphon placeholder" />
+  <Image slot="media" src={aliases} alt="Aliases" />
 </BigFeature>
 
-<BigFeature title="Grouping" theme="yellow">
+<BigFeature title="Grouping" theme="yellow" bg>
   <p>
     Keep the most important stuff front and center by optionally putting
     hidden apps, minimized windows, and related results in distinct sections.
@@ -53,7 +67,13 @@ import rules from "./media/rules.png";
     apps. Selecting a non-running app it will launch it, allowing you to stay
     in the flow.
   </p>
-  <Image slot="media" src={hero} alt="Syphon placeholder" />
+  <Video
+    slot="media"
+    src="/syphon/app-launching.mp4"
+    poster="/syphon/app-launching-poster.jpg"
+    width={1440}
+    height={810}
+  />
 </BigFeature>
 
 <BigFeature title="Actions" theme="red">
@@ -65,7 +85,7 @@ import rules from "./media/rules.png";
   <Image slot="media" src={hero} alt="Syphon placeholder" />
 </BigFeature>
 
-<BigFeature title="Rules" theme="iris">
+<BigFeature title="Rules" theme="iris" bg>
   <p>
     Shape Syphon around your workspace with rules that decide how apps,
     windows, aliases, and groups appear, so noisy results stay out of the way.

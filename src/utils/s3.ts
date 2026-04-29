@@ -1,4 +1,5 @@
 import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { XMLParser } from "fast-xml-parser";
 import path from "node:path";
 import { toAppSlug } from "../index";
 
@@ -6,6 +7,30 @@ type AppDownload = {
   filename: string;
   minimumSystemVersion?: string;
   version: string;
+};
+
+type AppcastItem = {
+  date?: string;
+  description?: string;
+  link?: string;
+  minimumSystemVersion?: string;
+  version: string;
+};
+
+type ParsedAppcastItem = {
+  description?: { __cdata?: string };
+  enclosure?: { url?: string };
+  pubDate?: string;
+  "sparkle:minimumSystemVersion"?: string;
+  "sparkle:shortVersionString"?: string;
+};
+
+type ParsedAppcast = {
+  rss: {
+    channel: {
+      item: ParsedAppcastItem[];
+    };
+  };
 };
 
 let s3Client: S3Client | undefined;
@@ -86,38 +111,64 @@ export async function getTextFile(slug: string, filename: string) {
   }
 }
 
-export async function getAppDownloads(slug: string) {
+export async function getAppcastItems(slug: string): Promise<AppcastItem[]> {
   const xmlContent = await getTextFile(slug, "appcast.xml");
 
   if (!xmlContent) {
     throw new Error(`No appcast.xml found for ${slug}`);
   }
 
-  const downloads = [...xmlContent.matchAll(/<item>([\s\S]*?)<\/item>/g)].flatMap(
-    ([, item = ""]) => {
-      const versionMatch = item.match(
-        /<sparkle:shortVersionString>([^<]+)<\/sparkle:shortVersionString>/
-      );
-      const minimumSystemVersionMatch = item.match(
-        /<sparkle:minimumSystemVersion>([^<]+)<\/sparkle:minimumSystemVersion>/
-      );
-      const enclosureMatch = item.match(/<enclosure url="([^"]+\.dmg)"/i);
+  const appcast = new XMLParser({
+    attributeNamePrefix: "",
+    isArray: (_name, jpath) => jpath === "rss.channel.item",
+    cdataPropName: "__cdata",
+    ignoreAttributes: false,
+    parseAttributeValue: false,
+    parseTagValue: false,
+    trimValues: true,
+  }).parse(xmlContent) as ParsedAppcast;
 
-      if (!versionMatch?.[1] || !enclosureMatch?.[1]) {
-        return [];
-      }
+  return appcast.rss.channel.item.flatMap((item) => {
+    const version = item["sparkle:shortVersionString"]?.trim();
 
-      const filename = decodeURIComponent(enclosureMatch[1]).split("/").pop();
-
-      return filename
-        ? [{
-            filename,
-            minimumSystemVersion: minimumSystemVersionMatch?.[1]?.trim(),
-            version: versionMatch[1].trim() satisfies AppDownload["version"],
-          }]
-        : [];
+    if (!version) {
+      return [];
     }
-  );
+
+    const description = item.description?.__cdata?.trim();
+
+    return [{
+      ...(item.pubDate ? { date: item.pubDate.trim() } : {}),
+      ...(description ? { description } : {}),
+      ...(item.enclosure?.url ? { link: item.enclosure.url } : {}),
+      ...(item["sparkle:minimumSystemVersion"]
+        ? { minimumSystemVersion: item["sparkle:minimumSystemVersion"].trim() }
+        : {}),
+      version,
+    }];
+  });
+}
+
+export async function getAppDownloads(slug: string) {
+  const downloads: AppDownload[] = (await getAppcastItems(slug)).flatMap((item) => {
+    if (!item.link) {
+      return [];
+    }
+
+    const filename = decodeURIComponent(new URL(item.link).pathname)
+      .split("/")
+      .pop();
+
+    return filename
+      ? [{
+          filename,
+          ...(item.minimumSystemVersion
+            ? { minimumSystemVersion: item.minimumSystemVersion }
+            : {}),
+          version: item.version,
+        }]
+      : [];
+  });
 
   if (!downloads.length) {
     throw new Error(`No DMG downloads found in appcast for ${slug}`);
