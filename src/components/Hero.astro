@@ -1,46 +1,24 @@
 ---
-import heroBackground from "../assets/bg.jpg";
-import heroBackgroundDark from "../assets/bg-dark.jpg";
 import type { ImageMetadata } from "astro";
 import CTAButton from "./CTAButton.astro";
-import DynamicImageContainer from "./DynamicImageContainer.astro";
+import { Image } from "astro:assets";
 
 interface Props {
   buyLink: string;
   downloadLink: string;
   heroImage: ImageMetadata;
-  heroImageDark?: ImageMetadata | undefined;
   minimumSystemVersion?: string | undefined;
   tagline: string;
 }
 
-const {
-  buyLink,
-  downloadLink,
-  heroImage,
-  heroImageDark,
-  minimumSystemVersion,
-  tagline,
-} = Astro.props;
+const { buyLink, downloadLink, heroImage, minimumSystemVersion, tagline } =
+  Astro.props;
 ---
 
 <header class="hero">
   <figure class="hero-image-wrapper">
-    <DynamicImageContainer
-      image={heroBackground}
-      darkImage={heroBackgroundDark}
-      class="hero__bg"
-      data-js-hero-bg=""
-      imageProps={{ loading: "eager" }}
-    />
-    <DynamicImageContainer
-      image={heroImage}
-      darkImage={heroImageDark}
-      class="hero__image"
-      data-js-hero-image=""
-      imageProps={{ loading: "eager" }}
-    />
-    <div class="hero__overlay" data-js-hero-overlay aria-hidden="true"></div>
+    <Image class="hero__image" src={heroImage} alt="" />
+    <!-- <div class="hero__overlay" data-js-hero-overlay aria-hidden="true"></div> -->
   </figure>
   <div class="hero__content" data-js-hero-content="">
     <h1 class="hero__tagline" data-js-hero-tagline="">
@@ -73,42 +51,18 @@ const {
   }
 
   .hero-image-wrapper {
-    display: grid;
-    overflow: clip;
-    position: relative;
-  }
-
-  .hero-image-wrapper > * {
-    grid-area: 1 / 1;
-    inline-size: 100%;
-    block-size: 100%;
-    min-block-size: 0;
-    min-inline-size: 0;
-  }
-
-  .hero__overlay {
-    position: absolute;
-    background: linear-gradient(to top, var(--app-bg) 5%, transparent 25%);
-    pointer-events: none;
-    z-index: var(--layer-important);
-    will-change: opacity;
-  }
-
-  .hero__bg {
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-    will-change: transform, opacity;
+    padding: var(--space);
   }
 
   .hero__image {
-    /* inline-size: min(var(--size-15), calc(100% - (2 * var(--space)))); */
-    max-inline-size: calc(100% - (2 * var(--space)));
-    block-size: calc(100% - var(--site-header-height) - var(--space));
-    align-self: flex-end;
-    /* justify-self: center; */
+    inline-size: 100%;
+    block-size: 100%;
     margin-inline: auto;
     object-fit: contain;
+
+    @media (orientation: portrait) {
+      object-fit: cover;
+    }
   }
 
   .hero__content {

@@ -8,9 +8,7 @@ intro: >-
   bar's true potential as a native, ubiquitous command palette.
 releaseDate: 2022-11-12
 appIcon: ./media/app-icon.png
-appIconDark: ./media/app-icon-dark.png
 heroImage: ./media/hero.png
-heroImageDark: ./media/hero-dark.png
 gumroadId: mgpnr
 metaDescription: Finbar is a Mac app for supercharged menu bar searching.
 siteUrl: https://finbarapp.com

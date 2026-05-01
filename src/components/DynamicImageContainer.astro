@@ -12,7 +12,6 @@ type ImageProps = Partial<
 
 interface Props extends Omit<HTMLAttributes<"div">, "class"> {
   image: ImageMetadata;
-  darkImage?: ImageMetadata | undefined;
   alt?: string;
   class?: string;
   imageProps?: ImageProps;

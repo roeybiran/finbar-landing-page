@@ -1,108 +1,173 @@
-import hero from "./media/hero.png";
-import aliases from "./media/aliases.png";
-import grouping from "./media/grouping.png";
-import rules from "./media/rules.png";
-import Video from "../../components/Video.astro";
+import featureActionsAppsPoster from "./media/feature-actions-apps-poster.jpg";
+import featureActionsAppsVideo from "./media/feature-actions-apps.mp4";
+import featureActionsPoster from "./media/feature-actions-poster.jpg";
+import featureActionsVideo from "./media/feature-actions.mp4";
+import featureActionsWindowsPoster from "./media/feature-actions-windows-poster.jpg";
+import featureActionsWindowsVideo from "./media/feature-actions-windows.mp4";
+import featureAliasesImage from "./media/feature-aliases.png";
+import featureAppLaunchingPoster from "./media/feature-app-launching-poster.jpg";
+import featureAppLaunchingVideo from "./media/feature-app-launching.mp4";
+import featureAppSwitchingPoster from "./media/feature-app-switching-poster.jpg";
+import featureAppSwitchingVideo from "./media/feature-app-switching.mp4";
+import featureFuzzySearchPoster from "./media/feature-fuzzy-search-poster.jpg";
+import featureFuzzySearchVideo from "./media/feature-fuzzy-search.mp4";
+import featureGroupingImage from "./media/feature-grouping.png";
+import featureRulesImage from "./media/feature-rules.png";
+import featureWindowSwitchingPoster from "./media/feature-window-switching-poster.jpg";
+import featureWindowSwitchingVideo from "./media/feature-window-switching.mp4";
 
-<BigFeature title="App Switching" theme="blue">
-  <p>
+<Feature
+  title="App Switching"
+  theme="blue"
+  mediaItems={[
+    {
+      src: featureAppSwitchingVideo,
+      poster: featureAppSwitchingPoster,
+      width: 1440,
+      height: 810,
+    },
+  ]}
+>
     Bring any running app forward from a fast, keyboard-first switcher built
     around clear icons, stable ordering, and as few keystrokes as possible.
-  </p>
-  <Video
-    slot="media"
-    src="/syphon/app-switching.mp4"
-    poster="/syphon/app-switching-poster.jpg"
-    width={1440}
-    height={810}
-  />
-</BigFeature>
+</Feature>
 
-<BigFeature title="Window Switching" theme="green">
-  <p>
+<Feature
+  title="Window Switching"
+  theme="green"
+  mediaItems={[
+    {
+      src: featureWindowSwitchingVideo,
+      poster: featureWindowSwitchingPoster,
+      width: 1440,
+      height: 810,
+    },
+  ]}
+>
     Use a dedicated hotkey to list the windows of the frontmost app or perform
     a fuzzy search across all windows from all applications, both feature
     large, clear window previews. Seamlessly switch between app and window
     modes without having to reactivate Syphon.
-  </p>
-  <Video
-    slot="media"
-    src="/syphon/window-switching.mp4"
-    poster="/syphon/window-switching-poster.jpg"
-    width={1440}
-    height={810}
-  />
-</BigFeature>
+</Feature>
 
-<BigFeature title="Fuzzy Searching" theme="cyan">
-  <p>
+<Feature
+  title="Fuzzy Searching"
+  theme="cyan"
+  mediaItems={[
+    {
+      src: featureFuzzySearchVideo,
+      poster: featureFuzzySearchPoster,
+      width: 1440,
+      height: 810,
+    },
+  ]}
+>
     Simply start typing to enter Syphon's search mode, which lists all running
     apps, their windows, and even non-running apps - all just three keystrokes
     away.
-  </p>
-  <Video
-    slot="media"
-    src="/syphon/fuzzy-search.mp4"
-    poster="/syphon/fuzzy-search-poster.jpg"
-    width={1440}
-    height={810}
-  />
-</BigFeature>
+</Feature>
 
-<BigFeature title="Aliases" theme="plum" bg={true}>
-  <p>
+<Feature
+  title="Aliases"
+  theme="plum"
+  mediaItems={[
+    {
+      src: featureAliasesImage,
+      alt: "Aliases",
+      wantsBackground: true,
+    },
+  ]}
+>
     Teach Syphon the shortcuts that match the way you think. Add aliases for
     apps, windows, and commands so searches keep working even when the exact
     name is not the word on your mind.
-  </p>
-  <Image slot="media" src={aliases} alt="Aliases" />
-</BigFeature>
+</Feature>
 
-<BigFeature title="Grouping" theme="yellow" bg>
-  <p>
+<Feature
+  title="Grouping"
+  theme="yellow"
+  mediaItems={[
+    {
+      src: featureGroupingImage,
+      alt: "Grouping",
+      wantsBackground: true,
+    },
+  ]}
+>
     Keep the most important stuff front and center by optionally putting
     hidden apps, minimized windows, and related results in distinct sections.
-  </p>
-  <Image slot="media" src={grouping} alt="Grouping" />
-</BigFeature>
+</Feature>
 
-<BigFeature title="App Launching" theme="orange">
-  <p>
+<Feature
+  title="App Launching"
+  theme="orange"
+  mediaItems={[
+    {
+      src: featureAppLaunchingVideo,
+      poster: featureAppLaunchingPoster,
+      width: 1440,
+      height: 810,
+    },
+  ]}
+>
     Ever opened the Mac's app switcher to activate an app, only to realize it's
     not running? Syphon solves this by searching both installed and running
     apps. Selecting a non-running app it will launch it, allowing you to stay
     in the flow.
-  </p>
-  <Video
-    slot="media"
-    src="/syphon/app-launching.mp4"
-    poster="/syphon/app-launching-poster.jpg"
-    width={1440}
-    height={810}
-  />
-</BigFeature>
+</Feature>
 
-<BigFeature title="Actions" theme="red">
-  <p>
+<Feature
+  title="Actions"
+  theme="red"
+  mediaItems={[
+    {
+      src: featureActionsAppsVideo,
+      poster: featureActionsAppsPoster,
+      text: "**App actions.** Quit, hide, and unhide apps from the switcher.",
+      width: 3456,
+      height: 2160,
+    },
+    {
+      src: featureActionsWindowsVideo,
+      poster: featureActionsWindowsPoster,
+      text: "**Window actions.** Close, minimize, and un-minimize windows with familiar hotkeys.",
+      width: 3456,
+      height: 2160,
+    },
+  ]}
+>
     Quit, hide or unhide apps; close, minimize or un-minimize windows - all
     through Syphon using familiar hotkeys, without disrupting its core feature:
     fuzzy search.
-  </p>
-  <Image slot="media" src={hero} alt="Syphon placeholder" />
-</BigFeature>
+</Feature>
 
-<BigFeature title="Rules" theme="iris" bg>
-  <p>
+<Feature
+  title="Rules"
+  theme="iris"
+  mediaItems={[
+    {
+      src: featureRulesImage,
+      alt: "Rules",
+      wantsBackground: true,
+    },
+  ]}
+>
     Shape Syphon around your workspace with rules that decide how apps,
     windows, aliases, and groups appear, so noisy results stay out of the way.
-  </p>
-  <Image slot="media" src={rules} alt="Rules" />
-</BigFeature>
+</Feature>
 
-<BigFeature title="Real Time Upadtes" theme="gray">
-  <p>
+<Feature
+  title="Real Time Upadtes"
+  theme="gray"
+  mediaItems={[
+    {
+      src: featureActionsVideo,
+      poster: featureActionsPoster,
+      width: 610,
+      height: 1084,
+    },
+  ]}
+>
     Syphon tracks changes as they happen, keeping apps, windows, and their
     current state fresh without requiring you to reopen the switcher.
-  </p>
-  <Image slot="media" src={hero} alt="Syphon placeholder" />
-</BigFeature>
+</Feature>

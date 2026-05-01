@@ -9,13 +9,7 @@ interface Props {
   height?: number;
 }
 
-const {
-  src,
-  poster,
-  class: className,
-  width,
-  height,
-} = Astro.props;
+const { src, poster, class: className, width, height } = Astro.props;
 
 const posterSrc = typeof poster === "string" ? poster : poster?.src;
 ---
@@ -30,11 +24,12 @@ const posterSrc = typeof poster === "string" ? poster : poster?.src;
   loop
   muted
   playsinline
+  preload="metadata"
 >
 </video>
 
 <style>
   video {
-    border-radius: var(--video-radius, var(--card-radius));
+    border-radius: var(--card-radius);
   }
 </style>

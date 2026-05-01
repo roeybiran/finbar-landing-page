@@ -27,7 +27,7 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
 ---
 
 <!doctype html>
-<html lang="en" data-theme-mode="light">
+<html lang="en">
   <SiteHead
     pageTitle={composedTitle}
     pageDescription={pageDescription ?? app.metaDescription}
@@ -39,7 +39,6 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
     <SiteHeader
       productName={app.name}
       appIcon={app.appIcon}
-      appIconDark={app.appIconDark}
     />
     <main class:list={mainClass}>
       <slot />

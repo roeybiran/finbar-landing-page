@@ -5,10 +5,9 @@ import DynamicImageContainer from "./DynamicImageContainer.astro";
 interface Props {
   productName: string;
   appIcon: ImageMetadata;
-  appIconDark: ImageMetadata;
 }
 
-const { productName, appIcon, appIconDark } = Astro.props;
+const { productName, appIcon } = Astro.props;
 ---
 
 <header class="site-header" data-js-site-header>
@@ -18,7 +17,6 @@ const { productName, appIcon, appIconDark } = Astro.props;
         <a class="site-header__link site-header__link--home" href="/">
           <DynamicImageContainer
             image={appIcon}
-            darkImage={appIconDark}
             class="site-header__icon"
           />
           {productName}

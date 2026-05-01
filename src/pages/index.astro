@@ -1,5 +1,5 @@
 ---
-import BigFeature from "../components/BigFeature.astro";
+import Feature from "../components/Feature.astro";
 import CTAButton from "../components/CTAButton.astro";
 import DynamicImageContainer from "../components/DynamicImageContainer.astro";
 import ExtraFeature from "../components/ExtraFeature.astro";
@@ -32,7 +32,6 @@ const extraFeatures = await Promise.all(
   <Hero
     tagline={app.tagline}
     heroImage={app.heroImage}
-    heroImageDark={app.heroImageDark}
     downloadLink={downloadLink}
     buyLink={buyLink}
     minimumSystemVersion={latestDownload.minimumSystemVersion}
@@ -47,19 +46,20 @@ const extraFeatures = await Promise.all(
           <header class="section__header | center">
             <h2 class="section__title sr-only">What People are Saying</h2>
           </header>
-          <div class="reviews__viewport">
-            <div class="reviews__list | reel">
-              {app.reviews.map((review) => (
-                <Review {...review} />
-              ))}
-            </div>
+          <div class="reviews__list | carousel">
+            {app.reviews.map((review) => (
+              <Review {...review} />
+            ))}
           </div>
         </section>
       )
     }
 
     <h2 class="section__title sr-only">Features</h2>
-    <Content components={{ BigFeature, Image }} />
+
+    <div class="features">
+      <Content components={{ Feature, Image }} />
+    </div>
 
     {
       extraFeatures.length > 0 && (
@@ -84,7 +84,6 @@ const extraFeatures = await Promise.all(
       <div>
         <DynamicImageContainer
           image={app.appIcon}
-          darkImage={app.appIconDark}
           class="footer-cta__icon"
           alt=""
         />
@@ -98,138 +97,6 @@ const extraFeatures = await Promise.all(
     </section>
   </div>
 
-  <div class="splash" data-js-splash>
-    <DynamicImageContainer
-      image={app.appIcon}
-      class="splash__icon"
-      alt=""
-      imageProps={{ loading: "eager" }}
-    />
-  </div>
+  <!-- <Splash image={app.appIcon} />
+  <HomeAnimations /> -->
 </SiteLayout>
-
-<style>
-  .splash {
-    position: fixed;
-    inset: 0;
-    z-index: var(--layer-important);
-    display: grid;
-    place-items: center;
-    background: var(--app-bg);
-  }
-
-  :global(.splash__icon) {
-    inline-size: clamp(5rem, 8vw, 6.5rem);
-    block-size: clamp(5rem, 8vw, 6.5rem);
-  }
-</style>
-
-<script>
-  import { gsap } from "gsap";
-  import { SplitText } from "gsap/SplitText";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-  gsap.registerPlugin(SplitText, ScrollTrigger);
-
-  const siteHeader = "[data-js-site-header]";
-  const tagline = "[data-js-hero-tagline]";
-  const heroBG = "[data-js-hero-bg]";
-  const heroTechnicals = "[data-js-hero-technicals]";
-  const heroActions = "[data-js-hero-actions] *";
-  const heroImage = "[data-js-hero-image]";
-  const heroOverlay = "[data-js-hero-overlay]";
-
-  const generalElements = document.querySelectorAll("[data-js-animate]");
-  const reviews = document.querySelectorAll("[data-js-review]");
-
-  const { words: taglineWords } = SplitText.create(tagline, { type: "words" });
-  // Reserved for footer word-level animation if we bring it back.
-  // const { words: footerWords } = SplitText.create("[data-js-split]", {
-  //   type: "words",
-  // });
-
-  [
-    siteHeader,
-    taglineWords,
-    heroBG,
-    heroTechnicals,
-    heroActions,
-    heroImage,
-    heroOverlay,
-  ].forEach((el) => {
-    gsap.set(el, { autoAlpha: 0 });
-  });
-
-  generalElements.forEach((el) => {
-    gsap.set(el.children, { y: 12, autoAlpha: 0 });
-  });
-
-  gsap.set(siteHeader, { yPercent: -100 });
-  gsap.set(heroBG, { scale: 1.1 });
-  gsap.set([heroImage, taglineWords, heroTechnicals, heroActions], {
-    y: 24,
-  });
-
-  const { words: reviewWords } =
-    reviews.length > 0
-      ? SplitText.create("[data-js-review-text]", {
-          type: "words",
-        })
-      : { words: [] };
-
-  if (reviewWords.length > 0) {
-    gsap.set(reviewWords, { y: 12, autoAlpha: 0 });
-  }
-
-  const defaultTo = {
-    y: 0,
-    yPercent: 0,
-    autoAlpha: 1,
-    duration: 1,
-    stagger: 0.1,
-    scale: 1,
-  };
-
-  const heroTimeline = gsap.timeline({
-    defaults: { duration: 2, ease: "power4.out" },
-  });
-
-  gsap.to("[data-js-splash]", {
-    opacity: 0,
-    delay: 1,
-    onComplete: () => {
-      heroTimeline
-        .to(siteHeader, {
-          yPercent: 0,
-          autoAlpha: 1,
-        })
-        .to([heroBG, heroOverlay], { autoAlpha: 1, y: 0, scale: 1 }, "<")
-        .to(
-          [heroImage, taglineWords, heroTechnicals, heroActions],
-          {
-            autoAlpha: 1,
-            y: 0,
-            stagger: 0.1,
-          },
-          "<",
-        );
-
-      reviews.forEach((el) => {
-        gsap.to([...el.children, ...reviewWords], {
-          ...defaultTo,
-          scrollTrigger: el,
-        });
-      });
-
-      generalElements.forEach((generalElement) => {
-        gsap.to(generalElement.children, {
-          ...defaultTo,
-          scrollTrigger: {
-            trigger: generalElement,
-            // start: "top center",
-          },
-        });
-      });
-    },
-  });
-</script>
