@@ -98,8 +98,6 @@ const renderedMediaItems = await Promise.all(
 
 <style is:global>
   .feature {
-    /* min-block-size: 66svb; */
-
     display: grid;
     place-content: center;
     gap: var(--space);
@@ -130,7 +128,7 @@ const renderedMediaItems = await Promise.all(
   }
 
   .feature__label {
-    font-size: var(--font-size-00);
+    font-size: var(--font-size-0);
     display: grid;
     justify-self: center;
     place-content: center;
@@ -149,7 +147,7 @@ const renderedMediaItems = await Promise.all(
 
   .feature__content {
     display: grid;
-    font-size: var(--font-size-fluid-0);
+    font-size: var(--font-size-fluid-1);
   }
 
   .feature__slogan {
@@ -179,6 +177,7 @@ const renderedMediaItems = await Promise.all(
   }
 
   .feature__card {
+    /* aspect-ratio: var(--ratio-portrait); */
     display: grid;
     grid-template-rows: auto 1fr;
 
