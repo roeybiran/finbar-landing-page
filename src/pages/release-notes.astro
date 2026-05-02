@@ -2,12 +2,10 @@
 export const prerender = true;
 
 import { marked } from "marked";
-import "../styles/pages/release-notes.css";
 import Fallback from "../components/Fallback.astro";
 import HelpLayout from "../layouts/HelpLayout.astro";
-import SiteLayout from "../layouts/SiteLayout.astro";
 import { getCurrentAppEntry } from "../utils/app";
-import { getAppDownloads, getTextFile } from "../utils/s3";
+import { getAppcastItems } from "../utils/s3";
 
 const releaseNoteDateFormatter = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
@@ -19,93 +17,222 @@ const releaseNoteDateFormatter = new Intl.DateTimeFormat("en-US", {
 const appEntry = await getCurrentAppEntry();
 const app = appEntry.data;
 const currentURL = new URL("/release-notes", app.siteUrl).toString();
-const content = await getTextFile(appEntry.id, "CHANGELOG.md");
-const downloadVersions = new Set(
-  (await getAppDownloads(appEntry.id)).map(({ version }) => version),
+const appcastItems = await getAppcastItems(appEntry.id);
+const [latestRelease] = appcastItems;
+const appcastItemByVersion = new Map(
+  appcastItems.map((item) => [item.version, item]),
 );
-const releaseNotes = content
-  ? String(await marked.parse(content))
-      .replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/i, "")
-      .replace(
-        /<h2>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2>|$)/g,
-        (_: string, version: string, section: string) => {
-          const normalizedVersion = version.trim();
-          const dateMatch = section.match(/^\s*<p>Date:\s*([^<]+)<\/p>\s*/i);
-          const date = dateMatch?.[1]?.trim();
-          const entries = section
-            .replace(dateMatch?.[0] ?? "", "")
-            .replace(/<h3>([\s\S]*?)<\/h3>/g, (_: string, heading: string) => {
-              const badgeByHeading = {
-                added: {
-                  className: "release-notes__label--new",
-                  label: "New",
-                },
-                new: {
-                  className: "release-notes__label--new",
-                  label: "New",
-                },
-                changed: {
-                  className: "release-notes__label--change",
-                  label: "Changes",
-                },
-                fixed: {
-                  className: "release-notes__label--fix",
-                  label: "Fixes",
-                },
-                notes: {
-                  className: "release-notes__label--note",
-                  label: "Notes",
-                },
-                "known issues": {
-                  className: "release-notes__label--issue",
-                  label: "Known Issues",
-                },
-              } as const;
-              const entry = badgeByHeading[
-                heading.trim().toLowerCase() as keyof typeof badgeByHeading
-              ] ?? {
-                className: "release-notes__label--note",
-                label: heading.trim(),
-              };
+const releaseNotesRenderer = new marked.Renderer();
+const renderHeading = releaseNotesRenderer.heading.bind(releaseNotesRenderer);
+releaseNotesRenderer.heading = function (token) {
+  if (token.depth !== 3) {
+    return renderHeading(token);
+  }
 
-              return `<p class="release-notes__label ${entry.className}">${entry.label}</p>`;
-            })
-            .trim()
-            .replace(
-              /(<p class="release-notes__label[\s\S]*?<\/p>[\s\S]*?)(?=<p class="release-notes__label|$)/g,
-              '<section class="release-notes__entry | stack">$1</section>',
-            );
+  const labelClassByHeading: Record<string, string> = {
+    added: "release-notes__label--new",
+    changed: "release-notes__label--change",
+    fixed: "release-notes__label--fix",
+    new: "release-notes__label--new",
+    notes: "release-notes__label--note",
+    "known issues": "release-notes__label--issue",
+  };
+  const labelClassName =
+    labelClassByHeading[token.text.trim().toLowerCase()] ??
+    "release-notes__label--note";
 
-          return `<section class="release-notes__section"><div class="release-notes__header"><h2 class="release-notes__version">${normalizedVersion}</h2>${
-            date
-              ? `<time class="release-notes__date" datetime="${date}">${releaseNoteDateFormatter.format(
-                  new Date(`${date}T00:00:00Z`),
-                )}</time>`
-              : ""
-          }${
-            downloadVersions.has(normalizedVersion)
-              ? `<a class="release-notes__download" href="/download?version=${encodeURIComponent(normalizedVersion)}">Download</a>`
-              : ""
-          }</div><div class="release-notes__entries">${entries}</div></section>`;
-        },
-      )
-  : undefined;
+  return `<h3 class="release-notes__label ${labelClassName}">${this.parser.parseInline(token.tokens)}</h3>`;
+};
+const releaseSections = (latestRelease?.description ?? "")
+  .split(/^##\s+/m)
+  .flatMap((section) => {
+    const [version = "", ...bodyLines] = section.trim().split("\n");
+
+    if (!/^\d/.test(version)) {
+      return [];
+    }
+
+    const appcastItem = appcastItemByVersion.get(version);
+    const dateLineIndex = bodyLines.findIndex((line) =>
+      line.trim().toLowerCase().startsWith("date:"),
+    );
+    const dateText =
+      dateLineIndex >= 0
+        ? bodyLines[dateLineIndex]!.replace(/^date:\s*/i, "").trim()
+        : appcastItem?.date;
+    const releaseDate = dateText
+      ? new Date(`${dateText}T00:00:00Z`)
+      : undefined;
+    const date =
+      releaseDate && !Number.isNaN(releaseDate.valueOf())
+        ? releaseDate.toISOString().slice(0, 10)
+        : undefined;
+
+    if (dateLineIndex >= 0) {
+      bodyLines.splice(dateLineIndex, 1);
+    }
+
+    return [
+      {
+        ...(date && releaseDate
+          ? { date, dateLabel: releaseNoteDateFormatter.format(releaseDate) }
+          : {}),
+        ...(appcastItem?.link ? { link: appcastItem.link } : {}),
+        markdown: bodyLines.join("\n").trim(),
+        version,
+      },
+    ];
+  });
 ---
 
-<SiteLayout
+<HelpLayout
+  currentURL={currentURL}
+  heading="Release Notes"
+  pageClass="page-support--release-notes"
   pageTitle="Release Notes"
 >
-  <HelpLayout
-    currentURL={currentURL}
-    heading={`${app.name} Release Notes`}
-    pageClass="page-support--release-notes"
-  >
-    {
-      releaseNotes ? (
-        <div set:html={releaseNotes} />
-      ) : (
-        <Fallback fallbackText="No release notes yet." />
-      )
+  {
+    releaseSections.length ? (
+      releaseSections.map((section) => {
+        return (
+          <section class="release-notes__section">
+            <div class="release-notes__header">
+              <h2 class="release-notes__version">{section.version}</h2>
+              {section.date ? (
+                <time class="release-notes__date" datetime={section.date}>
+                  {section.dateLabel}
+                </time>
+              ) : null}
+              {section.link ? (
+                <a
+                  class="release-notes__download"
+                  href={`/download?version=${encodeURIComponent(section.version)}`}
+                >
+                  Download
+                </a>
+              ) : null}
+            </div>
+            <div
+              class="release-notes__entries"
+              set:html={String(
+                marked.parse(section.markdown, {
+                  renderer: releaseNotesRenderer,
+                }),
+              )}
+            />
+          </section>
+        );
+      })
+    ) : (
+      <Fallback fallbackText="No release notes yet." />
+    )
+  }
+</HelpLayout>
+
+<style is:global>
+  .page-support--release-notes {
+    max-inline-size: none;
+  }
+
+  .release-notes__section + .release-notes__section {
+    border-block-start: var(--border);
+    border-block-start-style: dashed;
+    padding-block-start: var(--size-6);
+    margin-block-start: var(--size-6);
+  }
+
+  .release-notes__section {
+    container-type: inline-size;
+    display: flex;
+    gap: var(--space);
+    flex-wrap: wrap;
+  }
+
+  .release-notes__header {
+    flex: var(--size-content-1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    @container (inline-size > 80ch) {
+      align-items: flex-end;
     }
-  </HelpLayout>
-</SiteLayout>
+  }
+
+  .release-notes__entries {
+    flex: var(--size-content-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space);
+  }
+
+  .release-notes__version {
+    font-size: var(--font-size-4);
+    max-inline-size: none;
+  }
+
+  .release-notes__date {
+    font-size: var(--font-size-0);
+    color: var(--text-secondary);
+    display: block;
+    margin-block-start: var(--size-1);
+  }
+
+  .release-notes__download {
+    display: inline-block;
+    font-size: var(--font-size-0);
+  }
+
+  .release-notes__entry > * + * {
+    margin-block-start: var(--size-1);
+  }
+
+  .release-notes__entry li > ul,
+  .release-notes__entry li > ol {
+    margin-block-start: var(--size-2);
+  }
+
+  .release-notes__label {
+    font-size: var(--font-size-0);
+    line-height: var(--font-lineheight-1);
+    text-transform: uppercase;
+    letter-spacing: var(--font-letterspacing-4);
+    display: inline-flex;
+    align-items: center;
+    inline-size: fit-content;
+    padding-inline: var(--size-2);
+    padding-block: var(--size-px-1);
+    border: var(--border);
+    border-radius: var(--radius-2);
+  }
+
+  .release-notes__label--new {
+    color: var(--green-11);
+    background: var(--green-3);
+    border-color: var(--green-7);
+  }
+
+  .release-notes__label--change {
+    color: var(--plum-11);
+    background: var(--plum-3);
+    border-color: var(--plum-7);
+  }
+
+  .release-notes__label--issue {
+    color: var(--yellow-11);
+    background: var(--yellow-3);
+    border-color: var(--yellow-7);
+  }
+
+  .release-notes__label--fix {
+    color: var(--blue-11);
+    background: var(--blue-3);
+    border-color: var(--blue-7);
+  }
+
+  .release-notes__label--note {
+    color: var(--text-secondary);
+    background: var(--ui-bg);
+    border-color: var(--border-color);
+  }
+</style>

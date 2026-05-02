@@ -3,100 +3,9 @@
 @import url(./utilities/sr-only.css);
 @import url(./utilities/center.css);
 @import url(./utilities/cluster.css);
-@import url(./utilities/reel.css);
+@import url(./utilities/carousel.css);
 @import url(./utilities/stack.css);
 @import url(./utilities/constrained.css);
-
-.intro {
-  margin-inline: auto;
-  max-inline-size: var(--size-content-3);
-  font-size: var(--font-size-4);
-  line-height: var(--font-lineheight-3);
-}
-
-.section.footer-cta {
-  min-block-size: 66svb;
-}
-
-.overview h3 {
-  font-size: var(--font-size-3);
-}
-
-.overview .footnotes {
-  border-block-start: var(--border);
-  margin-block-start: var(--size-10);
-  padding-block-start: var(--size-2);
-  font-size: var(--font-size-0);
-  color: var(--text-secondary);
-}
-
-.extra-features__header {
-  text-align: center;
-  display: flex;
-  justify-content: center;
-}
-
-.extra-features__content {
-  margin-inline: auto;
-  max-inline-size: var(--app-features-max-inline-size);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space);
-}
-
-.section--reviews {
-  display: grid;
-  min-block-size: 66svb;
-  place-content: center;
-  gap: var(--space);
-
-  > * {
-    min-block-size: 0;
-    min-inline-size: 0;
-  }
-}
-
-.section__title {
-  text-align: center;
-}
-
-.reviews__viewport {
-  position: relative;
-  max-inline-size: min(100%, var(--size-content-3));
-  margin-inline: auto;
-  overflow: clip;
-}
-
-.reviews__viewport::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to right,
-    var(--app-bg),
-    transparent 12%,
-    transparent 88%,
-    var(--app-bg)
-  );
-}
-
-.reviews__list {
-  --reel-item-size: min(100%, var(--size-content-2));
-
-  padding: var(--space);
-  scroll-padding-inline: var(--space);
-
-  inline-size: 100%;
-  align-items: stretch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.reviews__list::-webkit-scrollbar {
-  display: none;
-}
 
 .theme-gray {
   --theme-background: var(--gray-3);
@@ -118,9 +27,9 @@
 }
 
 .theme-cyan {
-  --theme-background: light-dark(#def7f9, #082c36);
-  --theme-border: light-dark(#9ddde7, #045468);
-  --theme-text: light-dark(#107d98, #4ccce6);
+  --theme-background: var(--cyan-3);
+  --theme-border: var(--cyan-6);
+  --theme-text: var(--cyan-11);
 }
 
 .theme-green {
@@ -136,9 +45,9 @@
 }
 
 .theme-orange {
-  --theme-background: light-dark(#fff1e7, #331e0b);
-  --theme-border: light-dark(#ffcca7, #66350c);
-  --theme-text: light-dark(#cc4e00, #ffa057);
+  --theme-background: var(--orange-3);
+  --theme-border: var(--orange-6);
+  --theme-text: var(--orange-11);
 }
 
 .theme-red {
@@ -148,9 +57,47 @@
 }
 
 .theme-iris {
-  --theme-background: light-dark(#f0f1fe, #202248);
-  --theme-border: light-dark(#cbcdff, #3d3e82);
-  --theme-text: light-dark(#5753c6, #b1a9ff);
+  --theme-background: var(--iris-3);
+  --theme-border: var(--iris-6);
+  --theme-text: var(--iris-11);
+}
+
+.intro {
+  margin-inline: auto;
+  font-size: var(--font-size-fluid-1);
+  max-inline-size: var(--size-content-2);
+}
+
+.overview h3 {
+  font-size: var(--font-size-3);
+}
+
+.overview .footnotes {
+  border-block-start: var(--border);
+  margin-block-start: var(--size-10);
+  padding-block-start: var(--size-2);
+  font-size: var(--font-size-0);
+  color: var(--text-secondary);
+}
+
+.section--reviews {
+  display: grid;
+  place-content: center;
+  gap: var(--space);
+  margin-inline: calc(var(--space) * -1);
+
+  > * {
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+}
+
+.reviews__list {
+  --carousel-item-size: var(--size-content-2);
+}
+
+.section__title {
+  text-align: center;
 }
 
 .feature-cards {
@@ -198,22 +145,37 @@
 }
 
 .page__content {
+  --page-gap: var(--size-fluid-6);
   display: flex;
   flex-direction: column;
-  gap: var(--space);
+  gap: var(--page-gap);
   padding-inline: var(--space);
 }
 
-.intro {
-  max-inline-size: var(--size-content-3);
+.features {
+  display: grid;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--page-gap);
 }
 
-.big-feature__mode-card header {
+.feature__mode-card header {
   display: flex;
   gap: var(--size-2);
   align-items: center;
 }
 
-.splash {
-  pointer-events: none;
+.extra-features__header {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+
+.extra-features__content {
+  margin-inline: auto;
+  max-inline-size: var(--app-features-max-inline-size);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space);
 }

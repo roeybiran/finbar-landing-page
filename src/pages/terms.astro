@@ -1,21 +1,47 @@
 ---
-import LegalLayout from "../layouts/LegalLayout.astro";
-import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
-import { renderMarkdown } from "../utils/render-markdown";
+import HelpLayout from "../layouts/HelpLayout.astro";
+import { getCurrentAppEntry } from "../utils/app";
 
 const appEntry = await getCurrentAppEntry();
-const termsEntry = await getAppDocumentEntry("legal/terms");
 const app = appEntry.data;
-const termsHTML = await renderMarkdown(
-  termsEntry.body.replaceAll("{{SITE_HOST}}", new URL(app.siteUrl).hostname),
-);
 ---
 
-<LegalLayout
+<HelpLayout
+  currentURL={Astro.request.url}
   pageTitle="Terms"
   pageDescription={`Terms for using ${app.name}.`}
-  heading={`${app.name} Terms`}
-  pageClass="page-support--terms"
+  heading="Terms"
+  pageClass={["page-support--legal", "page-support--terms"]}
 >
-  <Fragment set:html={termsHTML} />
-</LegalLayout>
+  <div class="page-support__content">
+    <p>By purchasing, downloading, or using the app, you agree to these terms.</p>
+
+    <h2>License</h2>
+    <p>
+      The app is licensed, not sold. You receive a personal, non-exclusive,
+      non-transferable license to use the app on Macs that you own or control,
+      subject to the purchase terms shown at checkout.
+    </p>
+
+    <h2>Acceptable Use</h2>
+    <p>
+      You may not resell, sublicense, redistribute, or use the app in a way that
+      violates applicable law. You may not remove notices of ownership from the
+      app or its bundled assets.
+    </p>
+
+    <h2>Updates and Availability</h2>
+    <p>
+      The app may change over time. Features may be added, modified, or removed,
+      and the app or website may be updated without prior notice.
+    </p>
+
+    <h2>No Warranty</h2>
+    <p>
+      The app is provided as-is and as-available to the fullest extent permitted
+      by law. We do our best to keep it reliable, but we do not guarantee
+      uninterrupted operation or compatibility with every third-party app,
+      workflow, or macOS configuration.
+    </p>
+  </div>
+</HelpLayout>

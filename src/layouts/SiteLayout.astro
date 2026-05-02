@@ -27,20 +27,18 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
 ---
 
 <!doctype html>
-<html lang="en" data-theme-mode="dark">
+<html lang="en">
   <SiteHead
     pageTitle={composedTitle}
     pageDescription={pageDescription ?? app.metaDescription}
     ogImage={ogImage ?? app.ogImagePath}
     currentURL={currentURL}
     appIcon={app.appIcon}
-    appIconDark={app.appIconDark}
   />
   <body>
     <SiteHeader
       productName={app.name}
       appIcon={app.appIcon}
-      appIconDark={app.appIconDark}
     />
     <main class:list={mainClass}>
       <slot />

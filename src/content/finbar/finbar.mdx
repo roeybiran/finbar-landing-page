@@ -1,108 +1,97 @@
-import DynamicImageContainer from "../../components/DynamicImageContainer.astro";
-import FeatureCard from "../../components/FeatureCard.astro";
-import browsingPoster from "./media/browsing-poster.jpg";
-import browsingVideo from "./media/browsing.mp4";
+import featureBrowsingPoster from "./media/feature-browsing-poster.jpg";
+import featureBrowsingVideo from "./media/feature-browsing.mp4";
 import featureMenuBarScopingVideo from "./media/feature-menu-bar-scoping.mp4";
 import featureRecentsVideo from "./media/feature-recents.mp4";
-import searchListVideo from "./media/searching-list.mp4";
-import searchOutlineVideo from "./media/searching-outline.mp4";
-import Video from "../../components/Video.astro";
-import rulesDark from "./media/rules-dark.png";
-import rules from "./media/rules.png";
-import scriptsDark from "./media/scripts-dark.png";
-import scripts from "./media/scripts.png";
+import featureRulesImage from "./media/feature-rules.png";
+import featureScriptsImage from "./media/feature-scripts.png";
+import featureSearchingListVideo from "./media/feature-searching-list.mp4";
+import featureSearchingOutlineVideo from "./media/feature-searching-outline.mp4";
 
-<BigFeature title="Recents">
-  <p>
+<Feature
+  title="Recents"
+  mediaItems={[
+    {
+      src: featureRecentsVideo,
+      width: 2160,
+      height: 2160,
+    },
+  ]}
+>
     Finbar remembers every menu item you've selected, gradually accumulating a
     list of your favorite menu items. This list stays relevant across launches,
     and even when menu items have a dynamic, varying title.
-  </p>
-  <Video slot="media" src={featureRecentsVideo} class="big-feature__image" />
-</BigFeature>
+</Feature>
 
-<BigFeature
+<Feature
   title="Searching"
   theme="cyan"
   slogan="Less typing. More menu items."
+  mediaItems={[
+    {
+      src: featureSearchingListVideo,
+      text: "**List mode** flattens the entire menu bar into one big list and sorts items by their match score.",
+    },
+    {
+      src: featureSearchingOutlineVideo,
+      text: "**Outline mode** filters the menu bar while preserving order and hierarchy — great for viewing menu items in context.",
+    },
+  ]}
 >
     Find the menu item you were looking for faster and with minimal typing, all
     while eschewing tiresome memorization of its title.
     Select a menu item with children to narrow the search and keep going within
     that scope.
-  <div slot="trailing-content" class="feature-cards">
-    <FeatureCard>
-      <Video slot="media" src={searchListVideo} class="feature-card__video" />
-      **List mode** flattens the entire menu bar into one big list and sorts items by
-      their match score.
-    </FeatureCard>
-    <FeatureCard>
-      <Video slot="media" src={searchOutlineVideo} class="feature-card__video" />
-      **Outline mode** filters the menu bar while preserving order and hierarchy — great for
-      viewing menu items in context.
-    </FeatureCard>
-  </div>
-</BigFeature>
+</Feature>
 
-<BigFeature
+<Feature
   title="Browsing"
   theme="blue"
   slogan="A Finder for the menu bar."
+  mediaItems={[
+    {
+      src: featureBrowsingVideo,
+      poster: featureBrowsingPoster,
+      width: 1080,
+      height: 1080,
+      text: "**Outline mode** turns the menu bar into browsable outline, just like Finder does for your file system."
+    },
+    {
+      src: featureMenuBarScopingVideo,
+      text: "**Menu bar scoping.** Select a container menu item to focus on a subset of the menu bar, and view and search just the hierarchy of that menu item.",
+    },
+  ]}
 >
-    Breeze through the most complex menu bar hierarchies with just a few
-    keystrokes: Finbar turns every menu bar into a browsable outline, just like
-    Finder does for your file system.
-  <Video
-    slot="media"
-    src={browsingVideo}
-    poster={browsingPoster}
-    width={1920}
-    height={1080}
-    class="big-feature__image"
-  />
-  <FeatureCard slot="trailing-content" class="menu-bar-scoping">
-    <Video
-      slot="media"
-      src={featureMenuBarScopingVideo}
-      class="feature-card__video"
-    />
-    **Menu bar scoping.** Select a container menu item to focus on a subset of the menu bar, and view and search just the hierarchy of that menu item.
-  </FeatureCard>
-</BigFeature>
+    Breeze through the most complex menu bar hierarchies without ever touching your mouse: Finbar makes it easy to reach every menu item with just a few
+    keystrokes.
+</Feature>
 
-<BigFeature
+<Feature
   title="Rules"
   theme="gray"
   slogan="A menu bar without the noise."
+  mediaItems={[
+    {
+      src: featureRulesImage,
+      alt: "Rule Editor",
+    },
+  ]}
 >
-  <p>
     Create incredibly intricate rules using the Mac's tried and true rule
     editing interface, and never see an irrelevant menu item again.
-  </p>
-  <DynamicImageContainer
-    slot="media"
-    image={rules}
-    darkImage={rulesDark}
-    alt="Rule Editor"
-    class="big-feature__image"
-  />
-</BigFeature>
+</Feature>
 
-<BigFeature
+<Feature
   title="Scripts"
   theme="purple"
-  slogan="BYOMI (bring your own menu items)."
+  slogan="Bring your own menu items."
+  mediaItems={[
+    {
+      src: featureScriptsImage,
+      alt: "Scripts",
+    },
+  ]}
 >
-  <p>
     Finbar will automatically pick up any shell scripts or AppleScript files
     placed inside a designated folder and integrate them with the rest of the
     menu bar, essentially a way for you to add "menu items" of your own.
-  </p>
-  <DynamicImageContainer
-    slot="media"
-    image={scripts}
-    darkImage={scriptsDark}
-    alt="Scripts"
-    class="big-feature__image"
-  />
-</BigFeature>
+</Feature>

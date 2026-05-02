@@ -1,8 +1,6 @@
 ---
 import { render } from "astro:content";
-import "../styles/pages/help.css";
 import HelpLayout from "../layouts/HelpLayout.astro";
-import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
 
 const appEntry = await getCurrentAppEntry();
@@ -24,61 +22,182 @@ const tocHeadings = [
 ];
 ---
 
-<SiteLayout
+<HelpLayout
+  currentURL={Astro.request.url}
+  heading={`${app.name} Help`}
+  pageClass="page-support--help"
   pageTitle="Help"
 >
-  <HelpLayout
-    currentURL={Astro.request.url}
-    heading={`${app.name} Help`}
-    pageClass="page-support--help"
-  >
-    <aside class="help-toc-container">
-      <details class="help-toc">
-        <summary class="help-toc__summary">
-          <span class="help-toc__summary-label">{app.name} Help</span>
-          <span class="help-toc__chevron" aria-hidden="true"></span>
-        </summary>
-        <ul class="help-toc__list" role="list">
-          {
-            tocHeadings.map(({ depth, slug, text }) => (
-              <li class={`help-toc__item help-toc__item--depth-${depth}`}>
-                <a class="help-toc__link" href={`#${slug}`}>
-                  {text}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </details>
-    </aside>
+  <aside class="help-toc-container">
+    <details class="help-toc">
+      <summary class="help-toc__summary">
+        <span class="help-toc__summary-label">{app.name} Help</span>
+        <span class="help-toc__chevron" aria-hidden="true"></span>
+      </summary>
+      <ul class="help-toc__list" role="list">
+        {
+          tocHeadings.map(({ depth, slug, text }) => (
+            <li class={`help-toc__item help-toc__item--depth-${depth}`}>
+              <a class="help-toc__link" href={`#${slug}`}>
+                {text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </aside>
 
-    <div class="help-page__contents">
-      <section id="user-guide" class="help-page__section stack">
-        <h2 class="help-page__section-title">User Guide</h2>
-        <HelpContent />
-      </section>
+  <div class="help-page__contents">
+    <section id="user-guide" class="help-page__section stack">
+      <h2 class="help-page__section-title">User Guide</h2>
+      <HelpContent />
+    </section>
 
-      <section
-        id="troubleshooting"
-        class="help-page__section help-page__section--divided stack"
-      >
-        <h2 class="help-page__section-title">Troubleshooting</h2>
-        <TroubleshootingContent />
-      </section>
+    <section
+      id="troubleshooting"
+      class="help-page__section help-page__section--divided stack"
+    >
+      <h2 class="help-page__section-title">Troubleshooting</h2>
+      <TroubleshootingContent />
+    </section>
 
-      <section
-        id="contact-us"
-        class="help-page__section help-page__section--divided stack"
-      >
-        <h2 class="help-page__section-title">Contact Us</h2>
-        <p class="help-page__contact">
-          For any feature requests or bug reports, drop us a message at{" "}
-          <a
-            class="help-page__contact-link"
-            href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a
-          >. We'd love to hear from you!
-        </p>
-      </section>
-    </div>
-  </HelpLayout>
-</SiteLayout>
+    <section
+      id="contact-us"
+      class="help-page__section help-page__section--divided stack"
+    >
+      <h2 class="help-page__section-title">Contact Us</h2>
+      <p class="help-page__contact">
+        For any feature requests or bug reports, drop us a message at{" "}
+        <a class="help-page__contact-link" href={`mailto:${app.contactEmail}`}
+          >{app.contactEmail}</a
+        >. We'd love to hear from you!
+      </p>
+    </section>
+  </div>
+</HelpLayout>
+
+<style is:global>
+  .page-support--help {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space);
+    justify-content: center;
+  }
+
+  .help-toc-container {
+    flex-basis: var(--size-content-2);
+  }
+
+  .help-page__contents {
+    flex-basis: var(--size-content-3);
+    min-inline-size: 0;
+  }
+
+  .help-page__contents table {
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+
+  .help-toc {
+    inline-size: 100%;
+    padding: var(--space);
+    border-radius: var(--radius-2);
+    background: var(--ui-bg);
+    position: sticky;
+    inset-block-start: calc(var(--space) + var(--site-header-height));
+    color: var(--text-secondary);
+  }
+
+  .help-toc::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow-y: clip;
+    transition:
+      block-size var(--duration-moderate-1) var(--ease),
+      opacity var(--duration-moderate-1) var(--ease),
+      content-visibility var(--duration-moderate-1) allow-discrete;
+  }
+
+  .help-toc[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  .help-toc__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .help-toc__summary {
+    cursor: default;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--size-2);
+    color: var(--text-primary);
+  }
+
+  .help-toc__summary:hover {
+    color: var(--link);
+  }
+
+  .help-toc__chevron {
+    inline-size: var(--space);
+    block-size: var(--space);
+    flex: none;
+    background-color: currentColor;
+    -webkit-mask-image: url("../assets/chevron-down.svg");
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-image: url("../assets/chevron-down.svg");
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    transition: rotate var(--duration-moderate-1) var(--ease);
+  }
+
+  .help-toc[open] .help-toc__chevron {
+    rotate: -180deg;
+  }
+
+  .help-toc__list {
+    margin-block-start: var(--space);
+    padding-block-start: var(--space);
+    border-block-start: var(--border);
+    list-style: disc;
+    gap: var(--size-1);
+  }
+
+  .help-toc__link,
+  .help-toc__link:visited {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .help-toc__link:hover {
+    text-decoration: underline;
+  }
+
+  .help-toc__item--depth-3 {
+    margin-inline-start: var(--size-4);
+  }
+
+  .help-page__section--divided {
+    border-block-start: var(--border-size-1) dashed var(--border-color-hover);
+    margin-block: var(--size-8);
+    padding-block-start: var(--size-8);
+  }
+
+  @media (width >= 72rem) {
+    .page-support--help {
+      grid-template-columns: 18rem minmax(0, var(--size-content-3));
+      justify-content: center;
+      align-items: start;
+    }
+  }
+</style>

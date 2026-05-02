@@ -1,0 +1,222 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { renderMarkdown } from "../utils/render-markdown";
+import Video from "./Video.astro";
+
+type MediaItem = {
+  src: ImageMetadata | string;
+  alt?: string;
+  poster?: ImageMetadata | string;
+  text?: string;
+  wantsBackground?: boolean;
+  width?: number;
+  height?: number;
+};
+
+interface Props {
+  mediaItems?: MediaItem[];
+  title: string;
+  slogan?: string;
+  theme?: string;
+}
+
+const { mediaItems = [], slogan, theme = "gray", title } = Astro.props;
+
+const isVideo = (src: ImageMetadata | string) =>
+  typeof src === "string" && /\.(mp4|webm|mov)(?:[?#].*)?$/i.test(src);
+
+const getImageDimension = (
+  mediaItem: MediaItem,
+  dimension: "width" | "height",
+) =>
+  mediaItem[dimension] ??
+  (typeof mediaItem.src === "string" ? undefined : mediaItem.src[dimension]);
+
+const renderedMediaItems = await Promise.all(
+  mediaItems.map(async (mediaItem) => ({
+    ...mediaItem,
+    textHTML: mediaItem.text ? await renderMarkdown(mediaItem.text) : undefined,
+  })),
+);
+---
+
+<section class="section feature" data-js-animate>
+  <div class="feature-texts-container">
+    <h3 class:list={["feature__label", `theme-${theme}`]}>
+      {title}
+    </h3>
+    <div class="feature__content">
+      {slogan && <p class="feature__slogan">{slogan}</p>}
+      <slot />
+    </div>
+  </div>
+  <div class="feature-media-container">
+    <ul
+      class:list={[
+        "feature__media",
+        renderedMediaItems.length > 1 && ["carousel", "carousel--feature"],
+      ]}
+    >
+      {
+        renderedMediaItems.map((mediaItem) => {
+          const width = getImageDimension(mediaItem, "width");
+          const height = getImageDimension(mediaItem, "height");
+          const imageDimensions = {
+            ...(width !== undefined ? { width } : {}),
+            ...(height !== undefined ? { height } : {}),
+          };
+
+          return (
+            <li class="feature__media-item">
+              <article class="feature__card">
+                <div class="feature__card-media">
+                  {isVideo(mediaItem.src) ? (
+                    <Video
+                      class="feature__card-media-element"
+                      src={mediaItem.src as string}
+                      poster={mediaItem.poster}
+                      width={width}
+                      height={height}
+                    />
+                  ) : (
+                    <Image
+                      class="feature__card-media-element"
+                      src={mediaItem.src as ImageMetadata}
+                      alt={mediaItem.alt ?? ""}
+                      {...imageDimensions}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+                {mediaItem.textHTML && (
+                  <div
+                    class="feature__card-body"
+                    set:html={mediaItem.textHTML}
+                  />
+                )}
+              </article>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .feature {
+    display: grid;
+    place-content: center;
+    gap: var(--space);
+
+    grid-template-rows: auto 1fr;
+
+    > * {
+      min-block-size: 0;
+      min-inline-size: 0;
+    }
+  }
+
+  .feature-texts-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space);
+  }
+
+  .feature-media-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .feature__label,
+  .feature__content {
+    max-inline-size: var(--size-content-2);
+    margin-inline: auto;
+  }
+
+  .feature__label {
+    font-size: var(--font-size-0);
+    display: grid;
+    justify-self: center;
+    place-content: center;
+    padding-block: var(--size-1);
+    padding-inline: var(--size-2);
+    border-radius: var(--radius-round);
+    background: var(--theme-background);
+    border: var(--border-width) solid var(--theme-border);
+    color: var(--theme-text);
+    font-weight: var(--bold);
+    letter-spacing: var(--font-letterspacing-3);
+    text-align: center;
+    line-height: var(--font-lineheight-0);
+    text-transform: uppercase;
+  }
+
+  .feature__content {
+    display: grid;
+    font-size: var(--font-size-fluid-1);
+  }
+
+  .feature__slogan {
+    color: var(--text-primary);
+    font-weight: var(--bold);
+  }
+
+  .feature__media {
+    display: grid;
+    position: relative;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > * {
+      min-inline-size: 0;
+      min-block-size: 0;
+    }
+  }
+
+  .feature__media:not(.carousel) {
+    max-inline-size: var(--size-content-3);
+    margin-inline: auto;
+  }
+
+  .feature__media-item {
+    display: grid;
+  }
+
+  .feature__card-media-element {
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: contain;
+  }
+
+  .feature__card {
+    /* aspect-ratio: var(--ratio-portrait); */
+    display: grid;
+    grid-template-rows: auto 1fr;
+
+    > * {
+      min-block-size: 0;
+      min-inline-size: 0;
+    }
+  }
+
+  /* .carousel--feature .feature__card {
+    overflow: clip;
+  } */
+
+  .feature__card-body {
+    color: var(--text-secondary);
+    padding: var(--space);
+    text-wrap: pretty;
+  }
+
+  .feature__card-body strong {
+    color: var(--text-primary);
+    font-weight: var(--bold);
+  }
+</style>

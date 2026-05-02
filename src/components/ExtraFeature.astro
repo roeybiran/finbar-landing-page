@@ -24,9 +24,13 @@ const { image, title, contentHTML } = Astro.props;
     flex: 0 1 var(--size-content-2);
     border-radius: var(--card-radius);
     padding: var(--space);
-    background: var(--app-bg-subtle);
     display: grid;
     align-content: start;
+
+    background: var(--ui-bg);
+    /* border: var(--border-subtle);
+    background: var(--app-bg-subtle);
+    box-shadow: var(--shadow-2); */
   }
 
   .extra-feature__header {

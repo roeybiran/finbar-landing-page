@@ -1,0 +1,36 @@
+.carousel {
+  --carousel-gap: var(--space);
+  --_carousel-item-size: min(
+    90%,
+    var(--carousel-item-size, var(--size-content-3))
+  );
+  --carousel-edge-space: max(
+    var(--carousel-gap),
+    calc((100vw - var(--_carousel-item-size)) / 2)
+  );
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--_carousel-item-size);
+  gap: var(--carousel-gap);
+  list-style: none;
+  margin-block: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-inline: var(--carousel-edge-space);
+  padding-block: 0;
+  /* padding-block: var(--space); */
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel > * {
+  min-inline-size: 0;
+  min-block-size: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}

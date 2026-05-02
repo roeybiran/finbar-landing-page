@@ -12,7 +12,6 @@ type ImageProps = Partial<
 
 interface Props extends Omit<HTMLAttributes<"div">, "class"> {
   image: ImageMetadata;
-  darkImage?: ImageMetadata | undefined;
   alt?: string;
   class?: string;
   imageProps?: ImageProps;
@@ -20,7 +19,6 @@ interface Props extends Omit<HTMLAttributes<"div">, "class"> {
 
 const {
   image,
-  darkImage,
   alt = "",
   class: imageClass,
   imageProps = {},
@@ -34,14 +32,6 @@ const imageComponentProps = {
   alt,
   ...imageElementProps,
 } as ComponentProps<typeof Image>;
-
-const darkImageComponentProps = darkImage
-  ? ({
-      src: darkImage,
-      alt,
-      ...imageElementProps,
-    } as ComponentProps<typeof Image>)
-  : undefined;
 ---
 
 <div
@@ -53,17 +43,6 @@ const darkImageComponentProps = darkImage
   {...attributes}
 >
   <Image {...imageComponentProps} class={imageClass} />
-  {
-    darkImageComponentProps && (
-      <Image
-        {...darkImageComponentProps}
-        class:list={[
-          imageClass,
-          typeof imageClass === "string" && `${imageClass}--dark`,
-        ]}
-      />
-    )
-  }
 </div>
 
 <style>
@@ -79,17 +58,4 @@ const darkImageComponentProps = darkImage
     min-block-size: 0;
   }
 
-  img + img {
-    display: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    img:first-child:not(:last-child) {
-      display: none;
-    }
-
-    img + img {
-      display: block;
-    }
-  }
 </style>
