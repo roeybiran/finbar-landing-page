@@ -128,16 +128,18 @@ export async function getAppcastItems(slug: string): Promise<AppcastItem[]> {
     trimValues: true,
   }).parse(xmlContent) as ParsedAppcast;
 
-  return appcast.rss.channel.item.flatMap((item) => {
+  const appcastItems: AppcastItem[] = [];
+
+  for (const item of appcast.rss.channel.item) {
     const version = item["sparkle:shortVersionString"]?.trim();
 
     if (!version) {
-      return [];
+      continue;
     }
 
     const description = item.description?.__cdata?.trim();
 
-    return [{
+    appcastItems.push({
       ...(item.pubDate ? { date: item.pubDate.trim() } : {}),
       ...(description ? { description } : {}),
       ...(item.enclosure?.url ? { link: item.enclosure.url } : {}),
@@ -145,8 +147,10 @@ export async function getAppcastItems(slug: string): Promise<AppcastItem[]> {
         ? { minimumSystemVersion: item["sparkle:minimumSystemVersion"].trim() }
         : {}),
       version,
-    }];
-  });
+    });
+  }
+
+  return appcastItems;
 }
 
 export async function getAppDownloads(slug: string) {

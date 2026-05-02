@@ -22,12 +22,15 @@ troubleshooting: syphon/troubleshooting
 privacy: syphon/privacy
 contactEmail: contact@syphonapp.com
 extraFeatures:
+  - title: 100% Native Mac App
+    content: Syphon is built with AppKit, Apple's battle-tested UI framework — so it's very fast, efficient, and light on system resources.
+    image: ../finbar/media/feature-native.svg
   - title: One Keystroke Activation
     content: >-
       While in Syphon's search mode, simply hold the last key you pressed to
       instantly select the top search result. Surely among the fastest ways to
       switch to an app or window on the Mac!
-    image: ./media/feature-one-keystroke-activation.svg
+    image: ./media/feature-one-key-activation.svg
   - title: Adaptive
     content: >-
       Syphon learns from your habits and gets smarter with use. If you're a
@@ -44,4 +47,4 @@ extraFeatures:
     content: >-
       App icons grow with the available space, making results easier to
       recognize at a glance.
-    image: ./media/feature-dynamic-icons.svg
+    image: ./media/feature-dynamic-icon-sizes.svg

@@ -1,88 +1,15 @@
 ---
 export const prerender = true;
 
-import { marked } from "marked";
 import Fallback from "../components/Fallback.astro";
 import HelpLayout from "../layouts/HelpLayout.astro";
 import { getCurrentAppEntry } from "../utils/app";
-import { getAppcastItems } from "../utils/s3";
-
-const releaseNoteDateFormatter = new Intl.DateTimeFormat("en-US", {
-  day: "numeric",
-  month: "short",
-  timeZone: "UTC",
-  year: "numeric",
-});
+import { getReleaseNotes } from "../utils/release-notes";
 
 const appEntry = await getCurrentAppEntry();
 const app = appEntry.data;
 const currentURL = new URL("/release-notes", app.siteUrl).toString();
-const appcastItems = await getAppcastItems(appEntry.id);
-const [latestRelease] = appcastItems;
-const appcastItemByVersion = new Map(
-  appcastItems.map((item) => [item.version, item]),
-);
-const releaseNotesRenderer = new marked.Renderer();
-const renderHeading = releaseNotesRenderer.heading.bind(releaseNotesRenderer);
-releaseNotesRenderer.heading = function (token) {
-  if (token.depth !== 3) {
-    return renderHeading(token);
-  }
-
-  const labelClassByHeading: Record<string, string> = {
-    added: "release-notes__label--new",
-    changed: "release-notes__label--change",
-    fixed: "release-notes__label--fix",
-    new: "release-notes__label--new",
-    notes: "release-notes__label--note",
-    "known issues": "release-notes__label--issue",
-  };
-  const labelClassName =
-    labelClassByHeading[token.text.trim().toLowerCase()] ??
-    "release-notes__label--note";
-
-  return `<h3 class="release-notes__label ${labelClassName}">${this.parser.parseInline(token.tokens)}</h3>`;
-};
-const releaseSections = (latestRelease?.description ?? "")
-  .split(/^##\s+/m)
-  .flatMap((section) => {
-    const [version = "", ...bodyLines] = section.trim().split("\n");
-
-    if (!/^\d/.test(version)) {
-      return [];
-    }
-
-    const appcastItem = appcastItemByVersion.get(version);
-    const dateLineIndex = bodyLines.findIndex((line) =>
-      line.trim().toLowerCase().startsWith("date:"),
-    );
-    const dateText =
-      dateLineIndex >= 0
-        ? bodyLines[dateLineIndex]!.replace(/^date:\s*/i, "").trim()
-        : appcastItem?.date;
-    const releaseDate = dateText
-      ? new Date(`${dateText}T00:00:00Z`)
-      : undefined;
-    const date =
-      releaseDate && !Number.isNaN(releaseDate.valueOf())
-        ? releaseDate.toISOString().slice(0, 10)
-        : undefined;
-
-    if (dateLineIndex >= 0) {
-      bodyLines.splice(dateLineIndex, 1);
-    }
-
-    return [
-      {
-        ...(date && releaseDate
-          ? { date, dateLabel: releaseNoteDateFormatter.format(releaseDate) }
-          : {}),
-        ...(appcastItem?.link ? { link: appcastItem.link } : {}),
-        markdown: bodyLines.join("\n").trim(),
-        version,
-      },
-    ];
-  });
+const releaseSections = await getReleaseNotes(appEntry.id);
 ---
 
 <HelpLayout
@@ -103,23 +30,13 @@ const releaseSections = (latestRelease?.description ?? "")
                   {section.dateLabel}
                 </time>
               ) : null}
-              {section.link ? (
-                <a
-                  class="release-notes__download"
-                  href={`/download?version=${encodeURIComponent(section.version)}`}
-                >
+              {section.downloadURL ? (
+                <a class="release-notes__download" href={section.downloadURL}>
                   Download
                 </a>
               ) : null}
             </div>
-            <div
-              class="release-notes__entries"
-              set:html={String(
-                marked.parse(section.markdown, {
-                  renderer: releaseNotesRenderer,
-                }),
-              )}
-            />
+            <div class="release-notes__entries" set:html={section.html} />
           </section>
         );
       })
