@@ -1,4 +1,4 @@
-import { getCurrentAppEntry } from "../utils/app";
+import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
 
 export async function GET({ request }: { request: Request }) {
   const appEntry = await getCurrentAppEntry();

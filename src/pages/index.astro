@@ -10,15 +10,21 @@ import { Image } from "astro:assets";
 import Splash from "../components/Splash.astro";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
-import { renderMarkdown } from "../utils/render-markdown";
-import { getLatestAppDownload } from "../utils/s3";
+import { getAppDocumentEntry } from "../utils/getAppDocumentEntry";
+import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
+import { renderMarkdown } from "../utils/renderMarkdown";
+import { getDownloadLinks } from "../utils/s3/getDownloadLinks";
 
 const appEntry = await getCurrentAppEntry();
 const overviewEntry = await getAppDocumentEntry(appEntry.data.overview);
 const app = appEntry.data;
 const { Content } = await render(overviewEntry);
-const latestDownload = await getLatestAppDownload(appEntry.id);
+const [latestDownload] = await getDownloadLinks(appEntry.id);
+
+if (!latestDownload) {
+  throw new Error(`No latest DMG found for ${appEntry.id}`);
+}
+
 const buyLink = "/purchase";
 const downloadLink = "/download";
 const introHTML = await renderMarkdown(app.intro);

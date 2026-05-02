@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
-import { getCurrentAppEntry } from "../utils/app";
-import { getTextFile } from "../utils/s3";
+import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
+import { getTextFile } from "../utils/s3/getTextFile";
 
 export const GET: APIRoute = async () => {
   try {
