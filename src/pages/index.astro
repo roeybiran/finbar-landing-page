@@ -4,8 +4,10 @@ import CTAButton from "../components/CTAButton.astro";
 import DynamicImageContainer from "../components/DynamicImageContainer.astro";
 import ExtraFeature from "../components/ExtraFeature.astro";
 import Hero from "../components/Hero.astro";
+import HomeAnimations from "../components/HomeAnimations.astro";
 import Review from "../components/Review.astro";
 import { Image } from "astro:assets";
+import Splash from "../components/Splash.astro";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
@@ -99,6 +101,6 @@ const extraFeatures = await Promise.all(
     </section>
   </div>
 
-  <!-- <Splash image={app.appIcon} />
-  <HomeAnimations /> -->
+  <Splash image={app.appIcon} />
+  <HomeAnimations />
 </SiteLayout>
