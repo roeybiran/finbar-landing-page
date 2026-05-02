@@ -1,44 +1,52 @@
 ---
+import SiteLayout from "./SiteLayout.astro";
+
 interface Props {
   currentURL: string;
   heading: string;
+  pageDescription?: string;
   pageClass?: string | string[];
+  pageTitle: string;
 }
 
-const { currentURL, heading, pageClass } = Astro.props;
+const { currentURL, heading, pageClass, pageDescription, pageTitle } =
+  Astro.props;
 const pathname = new URL(currentURL).pathname;
 const links = [
   { href: "/help", label: "Help" },
   { href: "/release-notes", label: "Release Notes" },
-  { href: "/terms", label: "Terms" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
   { href: "/refunds", label: "Refunds" },
 ];
 ---
 
-<header>
-  <nav class="support-tabs" aria-label="Support">
-    {
-      links.map(({ href, label }) => (
-        <a
-          class="support-tabs__link"
-          href={href}
-          aria-current={pathname === href ? "page" : undefined}
-        >
-          {label}
-        </a>
-      ))
-    }
-  </nav>
-  <h1 class="help-page__title sr-only">{heading}</h1>
-</header>
+<SiteLayout pageTitle={pageTitle} pageDescription={pageDescription}>
+  <header class="support-header">
+    <nav class="support-tabs" aria-label="Support">
+      {
+        links.map(({ href, label }) => (
+          <a
+            class="support-tabs__link"
+            href={href}
+            aria-current={pathname === href ? "page" : undefined}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </header>
 
-<div class:list={["page-support", pageClass]}>
-  <slot />
-</div>
+  <h1 class="help-page__title | sr-only">{heading}</h1>
 
-<style>
-  header {
+  <div class:list={["page-support", pageClass]}>
+    <slot />
+  </div>
+</SiteLayout>
+
+<style is:global>
+  .support-header {
     padding: var(--size-1) var(--space);
     border-block-end: var(--border);
   }
@@ -48,15 +56,39 @@ const links = [
     margin-inline: auto;
   }
 
+  .help-page__title {
+    font-size: var(--font-size-5);
+    padding: var(--space);
+  }
+
   .page-support--legal {
     max-inline-size: var(--size-content-3);
+  }
+
+  .page-support__content > * + * {
+    margin-block-start: var(--space);
+  }
+
+  .page-support__content > h2 + p {
+    margin-block-start: 0;
+  }
+
+  .page-support__content > h2 {
+    margin-block-start: var(--size-5);
+    padding-block-start: var(--size-1);
+    font-size: var(--font-size-1);
+    font-weight: var(--bold);
+  }
+
+  .page-support__content > h2:first-child {
+    margin-block-start: unset;
   }
 
   .support-tabs {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: var(--space);
+    gap: var(--size-1) var(--space);
     text-align: center;
   }
 

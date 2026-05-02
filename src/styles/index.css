@@ -84,6 +84,7 @@
   display: grid;
   place-content: center;
   gap: var(--space);
+  margin-inline: calc(var(--space) * -1);
 
   > * {
     min-block-size: 0;

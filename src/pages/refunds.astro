@@ -1,19 +1,24 @@
 ---
-import LegalLayout from "../layouts/LegalLayout.astro";
-import { getAppDocumentEntry, getCurrentAppEntry } from "../utils/app";
-import { renderMarkdown } from "../utils/render-markdown";
+import HelpLayout from "../layouts/HelpLayout.astro";
+import { getCurrentAppEntry } from "../utils/app";
 
 const appEntry = await getCurrentAppEntry();
-const refundPolicyEntry = await getAppDocumentEntry("legal/refunds");
 const app = appEntry.data;
-const refundsHTML = await renderMarkdown(refundPolicyEntry.body);
 ---
 
-<LegalLayout
+<HelpLayout
+  currentURL={Astro.request.url}
   pageTitle="Refunds"
   pageDescription={`Refund policy for ${app.name}.`}
-  heading={`${app.name} Refunds`}
-  pageClass="page-support--refunds"
+  heading="Refunds"
+  pageClass={["page-support--legal", "page-support--refunds"]}
 >
-  <Fragment set:html={refundsHTML} />
-</LegalLayout>
+  <div class="page-support__content">
+    <p>
+      If you'd like to receive a refund, <a href="/help#contact-us"
+        >contact us</a
+      > and include the email address used for the purchase, your receipt or order
+      details, and a short description of the issue.
+    </p>
+  </div>
+</HelpLayout>

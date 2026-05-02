@@ -46,11 +46,13 @@ const extraFeatures = await Promise.all(
           <header class="section__header | center">
             <h2 class="section__title sr-only">What People are Saying</h2>
           </header>
-          <div class="reviews__list | carousel">
+          <ul class="reviews__list | carousel">
             {app.reviews.map((review) => (
-              <Review {...review} />
+              <li>
+                <Review {...review} />
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )
     }

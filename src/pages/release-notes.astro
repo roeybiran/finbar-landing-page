@@ -4,7 +4,6 @@ export const prerender = true;
 import { marked } from "marked";
 import Fallback from "../components/Fallback.astro";
 import HelpLayout from "../layouts/HelpLayout.astro";
-import SiteLayout from "../layouts/SiteLayout.astro";
 import { getCurrentAppEntry } from "../utils/app";
 import { getAppcastItems } from "../utils/s3";
 
@@ -38,9 +37,9 @@ releaseNotesRenderer.heading = function (token) {
     notes: "release-notes__label--note",
     "known issues": "release-notes__label--issue",
   };
-  const labelClassName = labelClassByHeading[
-    token.text.trim().toLowerCase()
-  ] ?? "release-notes__label--note";
+  const labelClassName =
+    labelClassByHeading[token.text.trim().toLowerCase()] ??
+    "release-notes__label--note";
 
   return `<h3 class="release-notes__label ${labelClassName}">${this.parser.parseInline(token.tokens)}</h3>`;
 };
@@ -57,79 +56,80 @@ const releaseSections = (latestRelease?.description ?? "")
     const dateLineIndex = bodyLines.findIndex((line) =>
       line.trim().toLowerCase().startsWith("date:"),
     );
-    const dateText = dateLineIndex >= 0
-      ? bodyLines[dateLineIndex]!.replace(/^date:\s*/i, "").trim()
-      : appcastItem?.date;
-    const releaseDate = dateText ? new Date(`${dateText}T00:00:00Z`) : undefined;
-    const date = releaseDate && !Number.isNaN(releaseDate.valueOf())
-      ? releaseDate.toISOString().slice(0, 10)
+    const dateText =
+      dateLineIndex >= 0
+        ? bodyLines[dateLineIndex]!.replace(/^date:\s*/i, "").trim()
+        : appcastItem?.date;
+    const releaseDate = dateText
+      ? new Date(`${dateText}T00:00:00Z`)
       : undefined;
+    const date =
+      releaseDate && !Number.isNaN(releaseDate.valueOf())
+        ? releaseDate.toISOString().slice(0, 10)
+        : undefined;
 
     if (dateLineIndex >= 0) {
       bodyLines.splice(dateLineIndex, 1);
     }
 
-    return [{
-      ...(date && releaseDate
-        ? { date, dateLabel: releaseNoteDateFormatter.format(releaseDate) }
-        : {}),
-      ...(appcastItem?.link ? { link: appcastItem.link } : {}),
-      markdown: bodyLines.join("\n").trim(),
-      version,
-    }];
+    return [
+      {
+        ...(date && releaseDate
+          ? { date, dateLabel: releaseNoteDateFormatter.format(releaseDate) }
+          : {}),
+        ...(appcastItem?.link ? { link: appcastItem.link } : {}),
+        markdown: bodyLines.join("\n").trim(),
+        version,
+      },
+    ];
   });
 ---
 
-<SiteLayout
+<HelpLayout
+  currentURL={currentURL}
+  heading="Release Notes"
+  pageClass="page-support--release-notes"
   pageTitle="Release Notes"
 >
-  <HelpLayout
-    currentURL={currentURL}
-    heading={`${app.name} Release Notes`}
-    pageClass="page-support--release-notes"
-  >
-    {
-      releaseSections.length ? (
-        releaseSections.map((section) => {
-          return (
-            <section class="release-notes__section">
-              <div class="release-notes__header">
-                <h2 class="release-notes__version">{section.version}</h2>
-                {
-                  section.date ? (
-                    <time class="release-notes__date" datetime={section.date}>
-                      {section.dateLabel}
-                    </time>
-                  ) : null
-                }
-                {
-                  section.link ? (
-                    <a
-                      class="release-notes__download"
-                      href={`/download?version=${encodeURIComponent(section.version)}`}
-                    >
-                      Download
-                    </a>
-                  ) : null
-                }
-              </div>
-              <div
-                class="release-notes__entries"
-                set:html={String(marked.parse(section.markdown, {
+  {
+    releaseSections.length ? (
+      releaseSections.map((section) => {
+        return (
+          <section class="release-notes__section">
+            <div class="release-notes__header">
+              <h2 class="release-notes__version">{section.version}</h2>
+              {section.date ? (
+                <time class="release-notes__date" datetime={section.date}>
+                  {section.dateLabel}
+                </time>
+              ) : null}
+              {section.link ? (
+                <a
+                  class="release-notes__download"
+                  href={`/download?version=${encodeURIComponent(section.version)}`}
+                >
+                  Download
+                </a>
+              ) : null}
+            </div>
+            <div
+              class="release-notes__entries"
+              set:html={String(
+                marked.parse(section.markdown, {
                   renderer: releaseNotesRenderer,
-                }))}
-              />
-            </section>
-          );
-        })
-      ) : (
-        <Fallback fallbackText="No release notes yet." />
-      )
-    }
-  </HelpLayout>
-</SiteLayout>
+                }),
+              )}
+            />
+          </section>
+        );
+      })
+    ) : (
+      <Fallback fallbackText="No release notes yet." />
+    )
+  }
+</HelpLayout>
 
-<style>
+<style is:global>
   .page-support--release-notes {
     max-inline-size: none;
   }

@@ -42,13 +42,12 @@ const year = new Date().getFullYear();
       </ul>
       <span class="site-footer__divider" aria-hidden="true"></span>
       <nav class="site-footer__legal" aria-label="Legal">
+        <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
         <a href="/refunds">Refunds</a>
-        <a href="/privacy">Privacy</a>
       </nav>
-      <span class="site-footer__divider" aria-hidden="true"></span>
-      <small class="site-footer__copyright">{copyrightName} © {year}</small>
     </div>
+    <small class="site-footer__copyright">{copyrightName} © {year}</small>
   </div>
 </footer>
 
@@ -61,9 +60,11 @@ const year = new Date().getFullYear();
   .site-footer__inner {
     padding-inline: var(--space);
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
+    gap: var(--size-2);
   }
 
   .site-footer__group {
@@ -128,12 +129,12 @@ const year = new Date().getFullYear();
   .site-footer__legal a:visited {
     color: inherit;
     font-size: var(--font-size-0);
-    text-decoration: underline;
+    text-decoration: none;
   }
 
   .site-footer__legal a:hover {
     color: var(--text-primary);
-    text-decoration: underline;
+    text-decoration: none;
   }
 
   .site-footer__copyright {

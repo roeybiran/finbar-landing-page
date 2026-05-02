@@ -52,7 +52,7 @@ const renderedMediaItems = await Promise.all(
     </div>
   </div>
   <div class="feature-media-container">
-    <div
+    <ul
       class:list={[
         "feature__media",
         renderedMediaItems.length > 1 && ["carousel", "carousel--feature"],
@@ -62,37 +62,45 @@ const renderedMediaItems = await Promise.all(
         renderedMediaItems.map((mediaItem) => {
           const width = getImageDimension(mediaItem, "width");
           const height = getImageDimension(mediaItem, "height");
+          const imageDimensions = {
+            ...(width !== undefined ? { width } : {}),
+            ...(height !== undefined ? { height } : {}),
+          };
 
           return (
-            <article class="feature__card">
-              <div class="feature__card-media">
-                {isVideo(mediaItem.src) ? (
-                  <Video
-                    class="feature__card-media-element"
-                    src={mediaItem.src as string}
-                    poster={mediaItem.poster}
-                    width={width}
-                    height={height}
-                  />
-                ) : (
-                  <Image
-                    class="feature__card-media-element"
-                    src={mediaItem.src as ImageMetadata}
-                    alt={mediaItem.alt ?? ""}
-                    width={width}
-                    height={height}
-                    loading="lazy"
+            <li class="feature__media-item">
+              <article class="feature__card">
+                <div class="feature__card-media">
+                  {isVideo(mediaItem.src) ? (
+                    <Video
+                      class="feature__card-media-element"
+                      src={mediaItem.src as string}
+                      poster={mediaItem.poster}
+                      width={width}
+                      height={height}
+                    />
+                  ) : (
+                    <Image
+                      class="feature__card-media-element"
+                      src={mediaItem.src as ImageMetadata}
+                      alt={mediaItem.alt ?? ""}
+                      {...imageDimensions}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+                {mediaItem.textHTML && (
+                  <div
+                    class="feature__card-body"
+                    set:html={mediaItem.textHTML}
                   />
                 )}
-              </div>
-              {mediaItem.textHTML && (
-                <div class="feature__card-body" set:html={mediaItem.textHTML} />
-              )}
-            </article>
+              </article>
+            </li>
           );
         })
       }
-    </div>
+    </ul>
   </div>
 </section>
 
@@ -118,6 +126,7 @@ const renderedMediaItems = await Promise.all(
 
   .feature-media-container {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
   }
 
@@ -158,6 +167,11 @@ const renderedMediaItems = await Promise.all(
   .feature__media {
     display: grid;
     position: relative;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
     > * {
       min-inline-size: 0;
@@ -168,6 +182,10 @@ const renderedMediaItems = await Promise.all(
   .feature__media:not(.carousel) {
     max-inline-size: var(--size-content-3);
     margin-inline: auto;
+  }
+
+  .feature__media-item {
+    display: grid;
   }
 
   .feature__card-media-element {
