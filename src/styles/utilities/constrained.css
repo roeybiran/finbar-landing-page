@@ -1,4 +1,0 @@
-.constrained {
-  max-width: var(--layout-max-inline-size);
-  margin-inline: auto;
-}

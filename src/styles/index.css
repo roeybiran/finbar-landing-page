@@ -5,7 +5,6 @@
 @import url(./utilities/cluster.css);
 @import url(./utilities/carousel.css);
 @import url(./utilities/stack.css);
-@import url(./utilities/constrained.css);
 
 .theme-gray {
   --theme-background: var(--gray-3);
@@ -72,14 +71,6 @@
   font-size: var(--font-size-3);
 }
 
-.overview .footnotes {
-  border-block-start: var(--border);
-  margin-block-start: var(--size-10);
-  padding-block-start: var(--size-2);
-  font-size: var(--font-size-0);
-  color: var(--text-secondary);
-}
-
 .section--reviews {
   display: grid;
   place-content: center;
@@ -98,13 +89,6 @@
 
 .section__title {
   text-align: center;
-}
-
-.feature-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, min(100%, var(--size-content-2)));
-  justify-content: center;
-  gap: var(--space);
 }
 
 .footer-cta__slogan {
@@ -133,10 +117,6 @@
   text-wrap: balance;
 }
 
-.footer-cta__slogan-word {
-  display: inline-block;
-}
-
 .footer-cta__actions {
   display: flex;
   flex-wrap: wrap;
@@ -157,12 +137,6 @@
   justify-content: center;
   flex-direction: column;
   gap: var(--page-gap);
-}
-
-.feature__mode-card header {
-  display: flex;
-  gap: var(--size-2);
-  align-items: center;
 }
 
 .extra-features__header {
