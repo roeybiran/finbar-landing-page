@@ -4,7 +4,6 @@ import { defineConfig } from "astro/config";
 import vercel from "@astrojs/vercel";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
-import { rehypeWrapMarkdownTables } from "./src/utils/rehype-wrap-markdown-tables.mjs";
 
 const APP_PORTS = {
   finbar: 4321,
@@ -33,7 +32,33 @@ export default defineConfig({
     enabled: false,
   },
   markdown: {
-    rehypePlugins: [rehypeWrapMarkdownTables],
+    rehypePlugins: [
+      () => (tree) => {
+        const nodes = [tree];
+
+        for (const node of nodes) {
+          if (!node || !Array.isArray(node.children)) {
+            continue;
+          }
+
+          node.children = node.children.flatMap((child) => {
+            if (child.type === "element" && child.tagName === "table") {
+              return [
+                {
+                  type: "element",
+                  tagName: "div",
+                  properties: { className: ["markdown-table-scroll"] },
+                  children: [child],
+                },
+              ];
+            }
+
+            nodes.push(child);
+            return [child];
+          });
+        }
+      },
+    ],
   },
   output: "server",
   server: {

@@ -1,10 +1,40 @@
 ---
 export const prerender = true;
 
+import { marked } from "marked";
 import Fallback from "../components/Fallback.astro";
 import HelpLayout from "../layouts/HelpLayout.astro";
 import { getCurrentAppEntry } from "../utils/app";
 import { getReleaseNotes } from "../utils/release-notes";
+
+const releaseNotesRenderer = new marked.Renderer();
+const renderHeading = releaseNotesRenderer.heading.bind(releaseNotesRenderer);
+const releaseNoteDateFormatter = new Intl.DateTimeFormat("en-US", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+  year: "numeric",
+});
+
+releaseNotesRenderer.heading = function (token) {
+  if (token.depth !== 3) {
+    return renderHeading(token);
+  }
+
+  const labelClassByHeading: Record<string, string> = {
+    added: "release-notes__label--new",
+    changed: "release-notes__label--change",
+    fixed: "release-notes__label--fix",
+    new: "release-notes__label--new",
+    notes: "release-notes__label--note",
+    "known issues": "release-notes__label--issue",
+  };
+  const labelClassName =
+    labelClassByHeading[token.text.trim().toLowerCase()] ??
+    "release-notes__label--note";
+
+  return `<h3 class="release-notes__label ${labelClassName}">${this.parser.parseInline(token.tokens)}</h3>`;
+};
 
 const appEntry = await getCurrentAppEntry();
 const app = appEntry.data;
@@ -25,18 +55,23 @@ const releaseSections = await getReleaseNotes(appEntry.id);
           <section class="release-notes__section">
             <div class="release-notes__header">
               <h2 class="release-notes__version">{section.version}</h2>
-              {section.date ? (
-                <time class="release-notes__date" datetime={section.date}>
-                  {section.dateLabel}
-                </time>
-              ) : null}
+              <time class="release-notes__date" datetime={section.date}>
+                {releaseNoteDateFormatter.format(new Date(section.date))}
+              </time>
               {section.downloadURL ? (
                 <a class="release-notes__download" href={section.downloadURL}>
                   Download
                 </a>
               ) : null}
             </div>
-            <div class="release-notes__entries" set:html={section.html} />
+            <div
+              class="release-notes__entries"
+              set:html={String(
+                marked.parse(section.description, {
+                  renderer: releaseNotesRenderer,
+                }),
+              )}
+            />
           </section>
         );
       })

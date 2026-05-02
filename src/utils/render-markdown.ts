@@ -3,7 +3,6 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import remarkSmartypants from "remark-smartypants";
 import { unified } from "unified";
-import { rehypeWrapMarkdownTables } from "./rehype-wrap-markdown-tables.mjs";
 
 export async function renderMarkdown(markdown: string) {
   return String(
@@ -11,7 +10,31 @@ export async function renderMarkdown(markdown: string) {
       .use(remarkParse)
       .use(remarkSmartypants)
       .use(remarkRehype)
-      .use(rehypeWrapMarkdownTables)
+      .use(() => (tree) => {
+        const nodes = [tree];
+
+        for (const node of nodes) {
+          if (!node || !Array.isArray(node.children)) {
+            continue;
+          }
+
+          node.children = node.children.flatMap((child) => {
+            if (child.type === "element" && child.tagName === "table") {
+              return [
+                {
+                  type: "element",
+                  tagName: "div",
+                  properties: { className: ["markdown-table-scroll"] },
+                  children: [child],
+                },
+              ];
+            }
+
+            nodes.push(child);
+            return [child];
+          });
+        }
+      })
       .use(rehypeStringify)
       .process(markdown),
   );
