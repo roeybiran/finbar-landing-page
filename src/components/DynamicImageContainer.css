@@ -1,0 +1,11 @@
+.dynamic-image-container {
+  display: grid;
+  overflow: clip;
+}
+
+.dynamic-image-container > img {
+  grid-area: 1 / 1;
+  display: block;
+  min-inline-size: 0;
+  min-block-size: 0;
+}

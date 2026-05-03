@@ -68,42 +68,51 @@
     defaults: { duration: 2, ease: "power4.out" },
   });
 
-  gsap.to("[data-js-splash]", {
-    opacity: 0,
-    delay: 1,
-    onComplete: () => {
-      heroTimeline
-        .to(siteHeader, {
-          yPercent: 0,
-          autoAlpha: 1,
-        })
-        .to([heroBG, heroOverlay], { autoAlpha: 1, y: 0, scale: 1 }, "<")
-        .to(
-          [heroImage, taglineWords, heroTechnicals, heroActions],
-          {
+  const startHeroIntro = () => {
+    gsap.to("[data-js-splash]", {
+      opacity: 0,
+      onComplete: () => {
+        heroTimeline
+          .to(siteHeader, {
+            yPercent: 0,
             autoAlpha: 1,
-            y: 0,
-            stagger: 0.1,
-          },
-          "<",
-        );
+          })
+          .to([heroBG, heroOverlay], { autoAlpha: 1, y: 0, scale: 1 }, "<")
+          .to(
+            [heroImage, taglineWords, heroTechnicals, heroActions],
+            {
+              autoAlpha: 1,
+              y: 0,
+              stagger: 0.1,
+            },
+            "<",
+          );
 
-      reviews.forEach((el) => {
-        gsap.to([...el.children, ...reviewWords], {
-          ...defaultTo,
-          scrollTrigger: el,
+        reviews.forEach((el) => {
+          gsap.to([...el.children, ...reviewWords], {
+            ...defaultTo,
+            scrollTrigger: el,
+          });
         });
-      });
 
-      generalElements.forEach((generalElement) => {
-        gsap.to(generalElement.children, {
-          ...defaultTo,
-          scrollTrigger: {
-            trigger: generalElement,
-            // start: "top center",
-          },
+        generalElements.forEach((generalElement) => {
+          gsap.to(generalElement.children, {
+            ...defaultTo,
+            scrollTrigger: {
+              trigger: generalElement,
+              // start: "top center",
+            },
+          });
         });
-      });
-    },
-  });
+      },
+    });
+  };
+
+  const heroImageElement = document.querySelector<HTMLImageElement>(heroImage);
+
+  if (!heroImageElement || heroImageElement.complete) {
+    startHeroIntro();
+  } else {
+    heroImageElement?.addEventListener("load", startHeroIntro, { once: true });
+  }
 </script>

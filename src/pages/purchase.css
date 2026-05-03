@@ -1,0 +1,9 @@
+.purchase {
+  padding: var(--space);
+}
+
+.gumroad-product-embed {
+  display: grid;
+  place-items: center;
+  padding: var(--space);
+}

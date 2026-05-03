@@ -1,4 +1,5 @@
 ---
+import "./purchase.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
 
@@ -24,15 +25,3 @@ const gumroadURL = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
     </div>
   </div>
 </SiteLayout>
-
-<style>
-  .purchase {
-    padding: var(--space);
-  }
-
-  .gumroad-product-embed {
-    display: grid;
-    place-items: center;
-    padding: var(--space);
-  }
-</style>

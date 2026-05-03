@@ -1,3 +1,32 @@
+.sr-only:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: var(--border-size-1);
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: var(--border-size-1);
+}
+
+.center {
+  margin-inline: auto;
+}
+
+.center.intrinsic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-space, var(--space));
+  justify-content: var(--cluster-justify, flex-start);
+  align-items: var(--cluster-align, center);
+  list-style: none;
+}
+
 .carousel {
   --carousel-gap: var(--space);
   --_carousel-item-size: min(
@@ -33,4 +62,12 @@
   min-block-size: 0;
   scroll-snap-align: center;
   scroll-snap-stop: always;
+}
+
+.stack > * {
+  margin-block: 0;
+}
+
+.stack > * + * {
+  margin-block-start: var(--space);
 }

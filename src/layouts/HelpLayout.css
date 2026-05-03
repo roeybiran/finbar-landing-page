@@ -1,0 +1,62 @@
+.support-header {
+  padding: var(--size-1) var(--space);
+  border-block-end: var(--border);
+}
+
+.page-support {
+  padding: var(--space);
+  margin-inline: auto;
+}
+
+.help-page__title {
+  font-size: var(--font-size-5);
+  padding: var(--space);
+}
+
+.page-support--legal {
+  max-inline-size: var(--size-content-3);
+}
+
+.page-support__content > * + * {
+  margin-block-start: var(--space);
+}
+
+.page-support__content > h2 + p {
+  margin-block-start: 0;
+}
+
+.page-support__content > h2 {
+  margin-block-start: var(--size-5);
+  padding-block-start: var(--size-1);
+  font-size: var(--font-size-1);
+  font-weight: var(--bold);
+}
+
+.page-support__content > h2:first-child {
+  margin-block-start: unset;
+}
+
+.support-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--size-1) var(--space);
+  text-align: center;
+}
+
+.support-tabs__link,
+.support-tabs__link:visited {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: var(--font-size-0);
+}
+
+.support-tabs__link[aria-current="page"] {
+  color: var(--text-primary);
+  font-weight: var(--bold);
+}
+
+.support-tabs__link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}

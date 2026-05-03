@@ -28,8 +28,7 @@ extraFeatures:
   - title: One Keystroke Activation
     content: >-
       While in Syphon's search mode, simply hold the last key you pressed to
-      instantly select the top search result. Surely among the fastest ways to
-      switch to an app or window on the Mac!
+      instantly select the top search result for an even more seamless activation experience.
     image: ./media/feature-one-key-activation.svg
   - title: Adaptive
     content: >-

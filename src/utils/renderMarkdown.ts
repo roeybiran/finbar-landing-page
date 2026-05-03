@@ -8,7 +8,7 @@ export async function renderMarkdown(markdown: string) {
   return String(
     await unified()
       .use(remarkParse)
-      .use(remarkSmartypants)
+      .use(remarkSmartypants, { dashes: true })
       .use(remarkRehype)
       .use(() => (tree) => {
         const nodes = [tree];
@@ -19,6 +19,10 @@ export async function renderMarkdown(markdown: string) {
           }
 
           node.children = node.children.flatMap((child) => {
+            if (child.type === "text" && typeof child.value === "string") {
+              child.value = child.value.replaceAll(" - ", " — ");
+            }
+
             if (child.type === "element" && child.tagName === "table") {
               return [
                 {

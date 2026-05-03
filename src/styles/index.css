@@ -1,10 +1,6 @@
 @import url(./_reset.css);
 @import url(./theme.css);
-@import url(./utilities/sr-only.css);
-@import url(./utilities/center.css);
-@import url(./utilities/cluster.css);
-@import url(./utilities/carousel.css);
-@import url(./utilities/stack.css);
+@import url(./utilities/util.css);
 
 .theme-gray {
   --theme-background: var(--gray-3);
@@ -65,6 +61,7 @@
   margin-inline: auto;
   font-size: var(--font-size-fluid-1);
   max-inline-size: var(--size-content-2);
+  text-align: center;
 }
 
 .overview h3 {

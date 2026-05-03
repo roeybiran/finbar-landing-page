@@ -1,8 +1,0 @@
-.cluster {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--cluster-space, var(--space));
-  justify-content: var(--cluster-justify, flex-start);
-  align-items: var(--cluster-align, center);
-  list-style: none;
-}

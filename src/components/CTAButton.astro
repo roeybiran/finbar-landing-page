@@ -1,4 +1,5 @@
 ---
+import "./CTAButton.css";
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"a"> {
@@ -19,39 +20,3 @@ const { variant = "primary", class: className, ...attributes } = Astro.props;
 >
   <slot />
 </a>
-
-<style>
-  .cta-button {
-    font-size: var(--font-size-fluid-1);
-    white-space: nowrap;
-    padding: var(--size-1) var(--space);
-    border: var(--border);
-    border-radius: var(--radius-round);
-    border-color: var(--apl-blue);
-    background: var(--apl-blue);
-    text-decoration: none;
-  }
-
-  .cta-button,
-  .cta-button:visited {
-    color: white;
-  }
-
-  .cta-button:hover {
-    text-decoration: none;
-    background-color: var(--apl-blue-hover);
-  }
-
-  .cta-button--secondary {
-    background: transparent;
-  }
-
-  .cta-button--secondary,
-  .cta-button--secondary:visited {
-    color: var(--apl-blue);
-  }
-
-  .cta-button--secondary:hover {
-    background-color: var(--blue-3);
-  }
-</style>

@@ -22,7 +22,8 @@ import featureWindowSwitchingVideo from "./media/feature-window-switching.mp4";
 
 <Feature
   title="App Switching"
-  theme="blue"
+  subtitle="App switching at its finest."
+  body={`Syphon is optimized for a fast, responsive switching experience - across all of your running apps, ordered by the most recently activated.`}
   mediaItems={[
     {
       src: featureAppSwitchingVideo,
@@ -31,13 +32,12 @@ import featureWindowSwitchingVideo from "./media/feature-window-switching.mp4";
       height: 810,
     },
   ]}
->
-    See running apps ordered by the most recently activated, updated as you activated and deactivate apps.
-</Feature>
+/>
 
 <Feature
   title="Window Switching"
-  theme="green"
+  subtitle="Windows aren't left out."
+  body={`Windows are listed by their focus date - with the most recently focused one on top.`}
   mediaItems={[
     {
       src: featureWindowSwitchingVideo,
@@ -46,13 +46,12 @@ import featureWindowSwitchingVideo from "./media/feature-window-switching.mp4";
       height: 810,
     },
   ]}
->
-    Windows are listed by their focus date - with the most recently focused one on top.
-</Feature>
+/>
 
 <Feature
   title="Fuzzy Searching"
-  theme="cyan"
+  subtitle="Seek and you shall find."
+  body={`Simply start typing to enter Syphon's search mode, which lists all running apps, their windows, and even non-running apps.`}
   mediaItems={[
     {
       src: featureFuzzySearchVideo,
@@ -61,61 +60,12 @@ import featureWindowSwitchingVideo from "./media/feature-window-switching.mp4";
       height: 810,
     },
   ]}
->
-    Simply start typing to enter Syphon's search mode, which lists all running
-    apps, their windows, and even non-running apps.
-</Feature>
-
-<Feature
-  title="Aliases"
-  theme="plum"
-  mediaItems={[
-    {
-      src: featureAliasesImage,
-      alt: "Aliases",
-      wantsBackground: true,
-    },
-  ]}
->
-    Aliases always appear on top and allow you to find and activate apps with an name of your choice.
-</Feature>
-
-<Feature
-  title="Grouping"
-  theme="yellow"
-  mediaItems={[
-    {
-      src: featureGroupingImage,
-      alt: "Grouping",
-      wantsBackground: true,
-    },
-  ]}
->
-    Keep the most important stuff front and center by optionally putting
-    hidden apps, minimized windows in distinct sections, optionally with a minimally obtrusive, compact appearance.
-</Feature>
-
-<Feature
-  title="App Launching"
-  theme="orange"
-  mediaItems={[
-    {
-      src: featureAppLaunchingVideo,
-      poster: featureAppLaunchingPoster,
-      width: 1440,
-      height: 810,
-    },
-  ]}
->
-    Ever opened the Mac's app switcher to activate an app, only to realize it's
-    not running? Syphon solves this by searching both installed and running
-    apps. Selecting a non-running app it will launch it, allowing you to stay
-    in the flow.
-</Feature>
+/>
 
 <Feature
   title="Actions"
-  theme="red"
+  subtitle="More than just switching."
+  body={`Quit, hide or unhide apps; close, minimize or un-minimize windows - all through Syphon using familiar hotkeys, without disrupting its core feature: fuzzy search.`}
   mediaItems={[
     {
       src: featureActionsAppsVideo,
@@ -132,29 +82,25 @@ import featureWindowSwitchingVideo from "./media/feature-window-switching.mp4";
       height: 2160,
     },
   ]}
->
-    Quit, hide or unhide apps; close, minimize or un-minimize windows - all
-    through Syphon using familiar hotkeys, without disrupting its core feature:
-    fuzzy search.
-</Feature>
+/>
 
 <Feature
-  title="Rules"
-  theme="iris"
+  title="App Launching"
+  subtitle="It's an app launcher, too."
+  body={`Ever opened the Mac's app switcher to activate an app, only to realize it's not running? Syphon solves this by searching both installed and running apps. Selecting a non-running app it will launch it, allowing you to stay in the flow.`}
   mediaItems={[
     {
-      src: featureRulesImage,
-      alt: "Rules",
-      wantsBackground: true,
+      src: featureAppLaunchingVideo,
+      poster: featureAppLaunchingPoster,
+      width: 1440,
+      height: 810,
     },
   ]}
->
-    Take control of your app switcher with rules that allow your completely omit apps, or constantly make them less promiment.
-</Feature>
+/>
 
 <Feature
   title="Real Time Updates"
-  theme="gray"
+  body={`Syphon shows you workspace events as they happen, allowing you to stay on top without ever leaving the switcher.`}
   mediaItems={[
     {
       src: featureReactiveNotificationsVideo,
@@ -193,6 +139,40 @@ import featureWindowSwitchingVideo from "./media/feature-window-switching.mp4";
       height: 1000,
     },
   ]}
->
-    Syphon shows you workspace events as they happen, allowing you to stay on top without ever leaving the switcher.
-</Feature>
+/>
+
+<Feature
+  title="Aliases"
+  body={`Aliases always appear on top and allow you to find and activate apps with an name of your choice.`}
+  mediaItems={[
+    {
+      src: featureAliasesImage,
+      alt: "Aliases",
+      wantsBackground: true,
+    },
+  ]}
+/>
+
+<Feature
+  title="Grouping"
+  body={`Keep the most important stuff front and center by optionally putting hidden apps, minimized windows in distinct sections, optionally with a minimally obtrusive, compact appearance.`}
+  mediaItems={[
+    {
+      src: featureGroupingImage,
+      alt: "Grouping",
+      wantsBackground: true,
+    },
+  ]}
+/>
+
+<Feature
+  title="Rules"
+  body={`Take control of your app switcher with rules that allow your completely omit apps, or constantly make them less promiment.`}
+  mediaItems={[
+    {
+      src: featureRulesImage,
+      alt: "Rules",
+      wantsBackground: true,
+    },
+  ]}
+/>
