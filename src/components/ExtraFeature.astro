@@ -12,7 +12,7 @@ interface Props {
 const { image, title, contentHTML } = Astro.props;
 ---
 
-<article class="extra-feature">
+<article class="extra-feature" data-js-animate-item>
   <header class="extra-feature__header">
     <Image class="extra-feature__icon" src={image} alt="" />
     <span class="extra-feature__title">{title}</span>

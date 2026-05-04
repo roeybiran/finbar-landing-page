@@ -31,8 +31,12 @@ const { buyLink, downloadLink, heroImage, minimumSystemVersion, tagline } =
       {tagline}
     </h1>
     <div class="hero__actions" data-js-hero-actions>
-      <CTAButton href={downloadLink}>Download</CTAButton>
-      <CTAButton href={buyLink} variant="secondary" data-js-buy=""
+      <CTAButton href={downloadLink} data-js-hero-action>Download</CTAButton>
+      <CTAButton
+        href={buyLink}
+        variant="secondary"
+        data-js-buy=""
+        data-js-hero-action
         >Buy</CTAButton
       >
     </div>

@@ -8,17 +8,22 @@
   const siteHeader = "[data-js-site-header]";
   const tagline = "[data-js-hero-tagline]";
   const heroTechnicals = "[data-js-hero-technicals]";
-  const heroActions = "[data-js-hero-actions] *";
+  const heroActions = "[data-js-hero-action]";
   const heroImage = "[data-js-hero-image]";
 
   const generalElements = document.querySelectorAll("[data-js-animate]");
+  const features = document.querySelectorAll("[data-js-feature]");
+  const footerCTA = document.querySelector("[data-js-footer-cta]");
+  const footerIcon = document.querySelector("[data-js-footer-icon]");
+  const footerSlogan = document.querySelector("[data-js-split]");
+  const footerActions = document.querySelector("[data-js-footer-actions]");
+  const reviewsSection = document.querySelector("[data-js-reviews]");
   const reviews = document.querySelectorAll("[data-js-review]");
 
   const { words: taglineWords } = SplitText.create(tagline, { type: "words" });
-  // Reserved for footer word-level animation if we bring it back.
-  // const { words: footerWords } = SplitText.create("[data-js-split]", {
-  //   type: "words",
-  // });
+  const { words: footerWords } = footerSlogan
+    ? SplitText.create(footerSlogan, { type: "words" })
+    : { words: [] };
 
   [
     siteHeader,
@@ -31,30 +36,44 @@
   });
 
   generalElements.forEach((el) => {
-    gsap.set(el.children, { y: 12, autoAlpha: 0 });
+    const items = el.querySelectorAll("[data-js-animate-item]");
+    gsap.set(items.length > 0 ? items : el, { y: 12, autoAlpha: 0 });
   });
+
+  features.forEach((feature) => {
+    const title = feature.querySelector("[data-js-feature-title]");
+    const subtitle = feature.querySelector("[data-js-feature-subtitle]");
+    const body = feature.querySelector("[data-js-feature-body]");
+    const mediaItems = feature.querySelectorAll("[data-js-feature-media-item]");
+
+    gsap.set([title, subtitle, body, ...mediaItems].filter(Boolean), {
+      y: 12,
+      autoAlpha: 0,
+    });
+  });
+
+  if (footerCTA) {
+    gsap.set([footerIcon, ...footerWords, footerActions].filter(Boolean), {
+      y: 12,
+      autoAlpha: 0,
+    });
+  }
 
   gsap.set(siteHeader, { yPercent: -100 });
   gsap.set([heroImage, taglineWords, heroTechnicals, heroActions], {
     y: 24,
   });
 
-  const { words: reviewWords } =
-    reviews.length > 0
-      ? SplitText.create("[data-js-review-text]", {
-          type: "words",
-        })
-      : { words: [] };
-
-  if (reviewWords.length > 0) {
-    gsap.set(reviewWords, { y: 12, autoAlpha: 0 });
+  if (reviews.length > 0) {
+    gsap.set(reviews, { y: 16, autoAlpha: 0 });
   }
 
   const defaultTo = {
     y: 0,
     yPercent: 0,
     autoAlpha: 1,
-    duration: 1,
+    duration: 0.85,
+    ease: "power3.out",
     stagger: 0.1,
     scale: 1,
   };
@@ -77,27 +96,85 @@
             {
               autoAlpha: 1,
               y: 0,
-              stagger: 0.1,
+              stagger: 0.08,
             },
             "<",
           );
 
-        reviews.forEach((el) => {
-          gsap.to([...el.children, ...reviewWords], {
+        if (reviews.length > 0) {
+          gsap.to(reviews, {
             ...defaultTo,
-            scrollTrigger: el,
+            stagger: 0.12,
+            scrollTrigger: {
+              trigger: reviewsSection ?? reviews[0],
+              start: "top 85%",
+            },
           });
-        });
+        }
 
         generalElements.forEach((generalElement) => {
-          gsap.to(generalElement.children, {
+          const items = generalElement.querySelectorAll(
+            "[data-js-animate-item]",
+          );
+
+          gsap.to(items.length > 0 ? items : generalElement, {
             ...defaultTo,
             scrollTrigger: {
               trigger: generalElement,
-              // start: "top center",
+              start: "top 85%",
             },
           });
         });
+
+        features.forEach((feature) => {
+          const title = feature.querySelector("[data-js-feature-title]");
+          const subtitle = feature.querySelector("[data-js-feature-subtitle]");
+          const body = feature.querySelector("[data-js-feature-body]");
+          const mediaItems = feature.querySelectorAll(
+            "[data-js-feature-media-item]",
+          );
+
+          gsap
+            .timeline({
+              defaults: { duration: 0.85, ease: "power3.out" },
+              scrollTrigger: {
+                trigger: title ?? feature,
+                start: "top 85%",
+              },
+            })
+            .to([title, subtitle, body].filter(Boolean), {
+              autoAlpha: 1,
+              y: 0,
+              stagger: 0.1,
+            })
+            .to(mediaItems, {
+              autoAlpha: 1,
+              y: 0,
+              stagger: 0.1,
+            }, ">-0.35");
+        });
+
+        if (footerCTA) {
+          gsap
+            .timeline({
+              defaults: { duration: 0.85, ease: "power3.out" },
+              scrollTrigger: {
+                trigger: footerSlogan ?? footerCTA,
+                start: "top 85%",
+              },
+            })
+            .to(footerIcon, { autoAlpha: 1, y: 0 })
+            .to(
+              footerWords,
+              {
+                autoAlpha: 1,
+                y: 0,
+                stagger: 0.06,
+              },
+              "<0.08",
+            )
+            .to(footerActions, { autoAlpha: 1, y: 0 }, ">-0.2");
+        }
       },
     });
   };

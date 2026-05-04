@@ -45,12 +45,12 @@ const extraFeatures = await Promise.all(
     minimumSystemVersion={latestDownload.minimumSystemVersion}
   />
 
-  <div class="page__content" data-js-animate>
-    <section class="section intro" set:html={introHTML} />
+  <div class="page__content">
+    <section class="section intro" data-js-animate set:html={introHTML} />
 
     {
       app.reviews && (
-        <section class="section section--reviews">
+        <section class="section section--reviews" data-js-reviews>
           <header class="section__header | center">
             <h2 class="section__title sr-only">What People are Saying</h2>
           </header>
@@ -90,8 +90,8 @@ const extraFeatures = await Promise.all(
       )
     }
 
-    <section class="section footer-cta" data-js-animate>
-      <div>
+    <section class="section footer-cta" data-js-footer-cta>
+      <div data-js-footer-icon>
         <DynamicImageContainer
           image={app.appIcon}
           class="footer-cta__icon"
@@ -101,7 +101,7 @@ const extraFeatures = await Promise.all(
       <p class="footer-cta__slogan" data-js-split>
         {app.footerSlogan}
       </p>
-      <div class="footer-cta__actions">
+      <div class="footer-cta__actions" data-js-footer-actions>
         <CTAButton href={downloadLink}>Try Now</CTAButton>
       </div>
     </section>

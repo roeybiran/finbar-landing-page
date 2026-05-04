@@ -44,15 +44,21 @@ const bodyHTML = body ? await renderMarkdown(body) : undefined;
 const subtitleHTML = subtitle ? await renderMarkdown(subtitle) : undefined;
 ---
 
-<section class="section feature" data-js-animate>
+<section class="section feature" data-js-feature>
   <div class="feature-texts-container">
-    <h3 class="feature__title">
+    <h3 class="feature__title" data-js-feature-title>
       {title}
     </h3>
     {subtitleHTML && (
-      <div class="feature__subtitle" set:html={subtitleHTML} />
+      <div
+        class="feature__subtitle"
+        data-js-feature-subtitle
+        set:html={subtitleHTML}
+      />
     )}
-    {bodyHTML && <div class="feature__body" set:html={bodyHTML} />}
+    {bodyHTML && (
+      <div class="feature__body" data-js-feature-body set:html={bodyHTML} />
+    )}
   </div>
   <div class="feature-media-container">
     <ul
@@ -71,7 +77,7 @@ const subtitleHTML = subtitle ? await renderMarkdown(subtitle) : undefined;
           };
 
           return (
-            <li class="feature__media-item">
+            <li class="feature__media-item" data-js-feature-media-item>
               <article class="feature__card">
                 <div class="feature__card-media">
                   {isVideo(mediaItem.src) ? (

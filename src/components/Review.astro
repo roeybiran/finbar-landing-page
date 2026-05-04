@@ -14,16 +14,15 @@ interface Props {
 const { text, reviewer, url, platform, avatar } = Astro.props;
 ---
 
-<article class="review">
+<article class="review" data-js-review>
   <a
     class="review__link"
     href={url}
     target="_blank"
     rel="noopener noreferrer"
-    data-js-review
   >
     <blockquote class="review__quote">
-      <p class="review__text" data-js-review-text>{text}</p>
+      <p class="review__text">{text}</p>
     </blockquote>
     <footer class="review__cite">
       {avatar && <Image class="review__avatar" src={avatar} alt="" />}
