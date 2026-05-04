@@ -7,11 +7,9 @@
 
   const siteHeader = "[data-js-site-header]";
   const tagline = "[data-js-hero-tagline]";
-  const heroBG = "[data-js-hero-bg]";
   const heroTechnicals = "[data-js-hero-technicals]";
   const heroActions = "[data-js-hero-actions] *";
   const heroImage = "[data-js-hero-image]";
-  const heroOverlay = "[data-js-hero-overlay]";
 
   const generalElements = document.querySelectorAll("[data-js-animate]");
   const reviews = document.querySelectorAll("[data-js-review]");
@@ -25,11 +23,9 @@
   [
     siteHeader,
     taglineWords,
-    heroBG,
     heroTechnicals,
     heroActions,
     heroImage,
-    heroOverlay,
   ].forEach((el) => {
     gsap.set(el, { autoAlpha: 0 });
   });
@@ -39,7 +35,6 @@
   });
 
   gsap.set(siteHeader, { yPercent: -100 });
-  gsap.set(heroBG, { scale: 1.1 });
   gsap.set([heroImage, taglineWords, heroTechnicals, heroActions], {
     y: 24,
   });
@@ -77,7 +72,6 @@
             yPercent: 0,
             autoAlpha: 1,
           })
-          .to([heroBG, heroOverlay], { autoAlpha: 1, y: 0, scale: 1 }, "<")
           .to(
             [heroImage, taglineWords, heroTechnicals, heroActions],
             {
