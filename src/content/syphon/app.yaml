@@ -49,11 +49,11 @@ extraFeatures:
     image: ./media/feature-dynamic-icon-sizes.svg
   - title: Drag and Drop
     content: >-
-      Drag apps and windows from Syphon into workflows that accept them.
+      Drag items onto Syphon to open them with the given app.
   - title: Dockless Applications
     content: >-
-      Show and switch to background utilities and dockless apps without
-      breaking your flow.
+      Switch to apps usually omitted from the Dock if they have at least one window.
   - title: Floating Windows
     content: >-
-      Keep floating and auxiliary windows reachable from the same fast switcher.
+      Switch to windows that don't participate in Mission Control and the Mac's standard window switching mechanism.
+
