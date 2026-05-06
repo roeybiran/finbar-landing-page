@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
-import { getBinaryFileResponse } from "../utils/s3/getBinaryFileResponse";
+import { getPublicFileURL } from "../utils/s3/getPublicFileURL";
 
 export const GET: APIRoute = async ({ params }) => {
   try {
@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ params }) => {
 
     const appEntry = await getCurrentAppEntry();
 
-    return await getBinaryFileResponse(appEntry.id, `${params.delta}.delta`);
+    return Response.redirect(getPublicFileURL(appEntry.id, `${params.delta}.delta`), 302);
   } catch {
     return new Response("Not found", { status: 404 });
   }

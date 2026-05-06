@@ -47,3 +47,13 @@ extraFeatures:
       App icons grow with the available space, making results easier to
       recognize at a glance.
     image: ./media/feature-dynamic-icon-sizes.svg
+  - title: Drag and Drop
+    content: >-
+      Drag apps and windows from Syphon into workflows that accept them.
+  - title: Dockless Applications
+    content: >-
+      Show and switch to background utilities and dockless apps without
+      breaking your flow.
+  - title: Floating Windows
+    content: >-
+      Keep floating and auxiliary windows reachable from the same fast switcher.

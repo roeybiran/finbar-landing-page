@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
 import { getDownloadLinks } from "../utils/s3/getDownloadLinks";
-import { getBinaryFileResponse } from "../utils/s3/getBinaryFileResponse";
+import { getPublicFileURL } from "../utils/s3/getPublicFileURL";
 
 export const GET: APIRoute = async ({ url }) => {
   try {
@@ -16,11 +16,7 @@ export const GET: APIRoute = async ({ url }) => {
         throw new Error(`No DMG found for version ${version}`);
       }
 
-      return await getBinaryFileResponse(
-        appEntry.id,
-        download.filename,
-        `${appEntry.data.downloadName} ${version}.dmg`,
-      );
+      return Response.redirect(getPublicFileURL(appEntry.id, download.filename), 302);
     }
 
     const [latestDownload] = downloads;
@@ -29,11 +25,7 @@ export const GET: APIRoute = async ({ url }) => {
       throw new Error(`No latest DMG found for ${appEntry.id}`);
     }
 
-    return await getBinaryFileResponse(
-      appEntry.id,
-      latestDownload.filename,
-      `${appEntry.data.downloadName}.dmg`,
-    );
+    return Response.redirect(getPublicFileURL(appEntry.id, latestDownload.filename), 302);
   } catch {
     return new Response("Not found", { status: 404 });
   }

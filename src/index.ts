@@ -23,7 +23,7 @@ export function createAppSchema(
   const appExtraFeatureSchema = z.object({
     title: z.string(),
     content: z.string(),
-    image: image(),
+    image: image().optional(),
   });
 
   const appReviewSchema = z.object({
