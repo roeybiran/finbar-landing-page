@@ -27,8 +27,8 @@ extraFeatures:
     image: ../finbar/media/feature-native.svg
   - title: One Keystroke Activation
     content: >-
-      While in Syphon's search mode, simply hold the last key you pressed to
-      instantly select the top search result for an even more seamless activation experience.
+      Save a keypress with Hold-to-Activate: launch Syphon, type your search,
+      then keep holding the final key to activate the first result.
     image: ./media/feature-one-key-activation.svg
   - title: Adaptive
     content: >-
@@ -39,8 +39,8 @@ extraFeatures:
     image: ./media/feature-adaptive.svg
   - title: Vertical Design
     content: >-
-      Results stay vertically anchored, so the layout remains familiar as you
-      move through your search.
+      Syphon's vertical layout keeps results easy to scan with minimal eye
+      movement.
     image: ./media/feature-vertical-design.svg
   - title: Dynamic Icons
     content: >-
@@ -50,10 +50,17 @@ extraFeatures:
   - title: Drag and Drop
     content: >-
       Drag items onto Syphon to open them with the given app.
+  - title: Outline Structure
+    content: >-
+      Syphon presents apps, windows, and related items as a clear outline, so
+      navigation stays predictable as your workspace changes.
   - title: Dockless Applications
     content: >-
       Switch to apps usually omitted from the Dock if they have at least one window.
   - title: Floating Windows
     content: >-
       Switch to windows that don't participate in Mission Control and the Mac's standard window switching mechanism.
+  - title: Recent Documents
+    content: >-
+      See an app's recent documents when opening the window switcher
 

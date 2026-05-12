@@ -43,6 +43,10 @@ extraFeatures:
   - title: Global Hot Key
     content: Summon Finbar from anywhere.
     image: ./media/feature-global-hot-key.svg
+  - title: Reveal Menu Items
+    content: >-
+      Finbar support "revealing" menu items - that is, selecting them without
+      clicking on them. Great for viewing items in contexs or when dealing with dynamic menus.
 reviews:
   - text: A must-have app for power users.
     reviewer: Michael
