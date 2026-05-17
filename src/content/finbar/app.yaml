@@ -3,7 +3,7 @@ tagline: Supercharged Menu Bar Search
 footerSlogan: Unleash the menu bar
 intro: >-
   **Finbar** reimagines the Mac's built-in menu bar search with great
-  features such as fuzzy filtering, recents, and rule-based filtering system,
+  features such as fuzzy filtering, recents, and a rule-based filtering system,
   without sacrificing an ounce of speed. With Finbar, you'll unlock the menu
   bar's true potential as a native, ubiquitous command palette.
 releaseDate: 2022-11-12
@@ -45,8 +45,7 @@ extraFeatures:
     image: ./media/feature-global-hot-key.svg
   - title: Reveal Menu Items
     content: >-
-      Finbar support "revealing" menu items - that is, selecting them without
-      clicking on them. Great for viewing items in contexs or when dealing with dynamic menus.
+      Highlight menu items in the live menu bar without clicking them — great for viewing items in context or when dealing with dynamic menus.
 reviews:
   - text: A must-have app for power users.
     reviewer: Michael
@@ -65,7 +64,7 @@ reviews:
     url: https://creativerly.com/meetings-made-for-remote-teams/#finbar-→
     platform: Creativerly
     avatar: ./media/review-creativerly.png
-  - text: ... offers several practical features compared Apple's help menu.
+  - text: ... offers several practical features compared to Apple's Help menu.
     reviewer: Nicolas
     url: https://www.macg.co/logiciels/2023/07/finbar-un-nouvel-utilitaire-qui-cherche-des-commandes-dans-les-menus-de-macos-138369
     platform: MacGeneration

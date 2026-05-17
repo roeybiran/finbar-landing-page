@@ -1,5 +1,5 @@
 name: Syphon
-tagline: Beautiful and Fast App Switcher 
+tagline: Beautiful and Fast App Switcher
 footerSlogan: Switch faster.
 intro: >-
   **Syphon** is a switcher for apps and windows designed for keyboard
@@ -63,4 +63,3 @@ extraFeatures:
   - title: Recent Documents
     content: >-
       See an app's recent documents when opening the window switcher
-
