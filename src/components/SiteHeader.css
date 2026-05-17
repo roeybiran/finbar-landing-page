@@ -1,11 +1,11 @@
 .site-header {
   z-index: var(--layer-important);
   block-size: var(--site-header-height);
-  box-shadow: var(--shadow-2), var(--inner-shadow-1);
   position: sticky;
   inset-block-start: 0;
   inset-inline: 0;
-  background: color-mix(var(--app-bg-subtle) 90%, transparent);
+  background: var(--gray-a1);
+  border-block-end: var(--border-subtle);
   backdrop-filter: blur(var(--space));
 }
 

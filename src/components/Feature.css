@@ -75,7 +75,6 @@
 }
 
 .feature__card {
-  /* aspect-ratio: var(--ratio-portrait); */
   display: grid;
   grid-template-rows: auto 1fr;
 
@@ -84,10 +83,6 @@
     min-inline-size: 0;
   }
 }
-
-/* .carousel--feature .feature__card {
-  overflow: clip;
-} */
 
 .feature__card-body {
   color: var(--text-secondary);

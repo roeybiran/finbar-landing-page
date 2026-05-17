@@ -6,10 +6,6 @@
 @import "@radix-ui/colors/plum.css";
 @import "@radix-ui/colors/yellow.css";
 @import "@radix-ui/colors/green.css";
-@import "@radix-ui/colors/red.css";
-@import "@radix-ui/colors/cyan.css";
-@import "@radix-ui/colors/orange.css";
-@import "@radix-ui/colors/iris.css";
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource-variable/inter/wght-italic.css";
 
@@ -41,41 +37,23 @@
   --ease: var(--ease-3);
   --bold: var(--font-weight-7);
   --border-width: var(--border-size-1);
-  --app-cover-max-inline-size: calc(
-    var(--size-lg) + var(--size-px-9) - var(--size-px-1) + var(--border-size-1)
-  );
   --app-features-max-inline-size: calc(
     var(--size-lg) - var(--size-4) - var(--size-px-5)
   );
   --app-icon-radius: calc(var(--radius-2) + var(--border-size-1));
   --border: var(--border-color) solid var(--border-width);
-  --border-dashed: var(--border-color) dashed var(--border-width);
   --border-subtle: var(--border-color-subtle) solid var(--border-width);
-  --border-subtle-alpha: var(--border-color-subtle-alpha) solid
-    var(--border-width);
   --card-radius: var(--radius-3);
-  --card-shadow: var(--shadow-2);
 
   --app-bg: var(--gray-1);
-  --app-bg-subtle: var(--gray-2);
   --border-color-subtle: var(--gray-6);
   --border-color: var(--gray-7);
   --border-color-hover: var(--gray-8);
   --link-visited: var(--plum-11);
   --link: var(--blue-12);
-  --layout-max-inline-size: var(--size-lg);
-  --outline-color: var(--blue-7);
-  --rating: var(--yellow-11);
   --text-primary: var(--gray-12);
   --text-secondary: var(--gray-11);
-  --ui-bg-active: var(--gray-5);
-  --ui-bg-hover: var(--gray-4);
   --ui-bg: var(--gray-3);
-
-  --border-color-subtle-alpha: var(--gray-a6);
-  --ui-bg-active-alpha: var(--gray-a5);
-  --ui-bg-alpha: var(--gray-a3);
-  --ui-bg-hover-alpha: var(--gray-a4);
 
   --site-header-height: var(--size-8);
 

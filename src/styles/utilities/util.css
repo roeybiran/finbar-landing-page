@@ -12,12 +12,6 @@
   margin-inline: auto;
 }
 
-.center.intrinsic {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 .cluster {
   display: flex;
   flex-wrap: wrap;
@@ -48,7 +42,6 @@
   overscroll-behavior-inline: contain;
   padding-inline: var(--carousel-edge-space);
   padding-block: 0;
-  /* padding-block: var(--space); */
   scroll-snap-type: inline mandatory;
   scrollbar-width: none;
 }

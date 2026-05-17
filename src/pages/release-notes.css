@@ -51,15 +51,6 @@
   font-size: var(--font-size-0);
 }
 
-.release-notes__entry > * + * {
-  margin-block-start: var(--size-1);
-}
-
-.release-notes__entry li > ul,
-.release-notes__entry li > ol {
-  margin-block-start: var(--size-2);
-}
-
 .release-notes__label {
   font-size: var(--font-size-0);
   line-height: var(--font-lineheight-1);

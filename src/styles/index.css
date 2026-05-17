@@ -2,70 +2,11 @@
 @import url(./theme.css);
 @import url(./utilities/util.css);
 
-.theme-gray {
-  --theme-background: var(--gray-3);
-  --theme-border: var(--gray-6);
-  --theme-text: var(--gray-11);
-}
-
-.theme-blue {
-  --theme-background: var(--blue-3);
-  --theme-border: var(--blue-6);
-  --theme-text: var(--blue-11);
-}
-
-.theme-plum,
-.theme-purple {
-  --theme-background: var(--plum-3);
-  --theme-border: var(--plum-6);
-  --theme-text: var(--plum-11);
-}
-
-.theme-cyan {
-  --theme-background: var(--cyan-3);
-  --theme-border: var(--cyan-6);
-  --theme-text: var(--cyan-11);
-}
-
-.theme-green {
-  --theme-background: var(--green-3);
-  --theme-border: var(--green-6);
-  --theme-text: var(--green-11);
-}
-
-.theme-yellow {
-  --theme-background: var(--yellow-3);
-  --theme-border: var(--yellow-6);
-  --theme-text: var(--yellow-11);
-}
-
-.theme-orange {
-  --theme-background: var(--orange-3);
-  --theme-border: var(--orange-6);
-  --theme-text: var(--orange-11);
-}
-
-.theme-red {
-  --theme-background: var(--red-3);
-  --theme-border: var(--red-6);
-  --theme-text: var(--red-11);
-}
-
-.theme-iris {
-  --theme-background: var(--iris-3);
-  --theme-border: var(--iris-6);
-  --theme-text: var(--iris-11);
-}
-
 .intro {
   margin-inline: auto;
   font-size: var(--font-size-fluid-1);
   max-inline-size: var(--size-content-2);
   text-align: center;
-}
-
-.overview h3 {
-  font-size: var(--font-size-3);
 }
 
 .section--reviews {
