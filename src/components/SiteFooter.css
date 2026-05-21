@@ -55,6 +55,23 @@
   text-decoration: underline;
 }
 
+.site-footer__apps {
+  row-gap: var(--size-1);
+}
+
+.site-footer__app-link,
+.site-footer__app-link:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2);
+}
+
+.site-footer__app-icon {
+  inline-size: var(--font-size-3);
+  block-size: var(--font-size-3);
+  border-radius: var(--app-icon-radius);
+}
+
 .site-footer__social {
   grid-template-columns: repeat(4, max-content);
   column-gap: var(--size-2);

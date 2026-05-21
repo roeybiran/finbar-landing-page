@@ -1,8 +1,10 @@
 ---
-import "../styles/index.css";
+import "../styles/global.css";
+import { getCollection } from "astro:content";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHead from "../components/SiteHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { appSlugs } from "../index";
 import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
 
 interface Props {
@@ -13,6 +15,7 @@ interface Props {
 }
 
 const appEntry = await getCurrentAppEntry();
+const appEntries = await getCollection("apps");
 const app = appEntry.data;
 
 const { mainClass, pageTitle, pageDescription, ogImage }: Props = Astro.props;
@@ -44,6 +47,13 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
       <slot />
     </main>
     <SiteFooter
+      apps={appEntries
+        .toSorted((a, b) => appSlugs.indexOf(a.id) - appSlugs.indexOf(b.id))
+        .map((entry) => ({
+          name: entry.data.name,
+          siteUrl: entry.data.siteUrl,
+          appIcon: entry.data.appIcon,
+        }))}
       copyrightName={`${app.name} App`}
       productName={app.name}
       xHandle={app.xHandle}

@@ -1,14 +1,21 @@
 ---
 import "./SiteFooter.css";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import XLogoIcon from "../assets/x-logo.svg";
 
 interface Props {
+  apps: {
+    name: string;
+    siteUrl: string;
+    appIcon: ImageMetadata;
+  }[];
   copyrightName: string;
   productName: string;
   xHandle?: string | undefined;
 }
 
-const { copyrightName, productName, xHandle }: Props = Astro.props;
+const { apps, copyrightName, productName, xHandle }: Props = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -16,15 +23,31 @@ const year = new Date().getFullYear();
   <div class="site-footer__inner">
     <div class="site-footer__columns">
       <section class="site-footer__column">
-        <h2 class="site-footer__heading">{productName}</h2>
-        <ul class="site-footer__list" role="list">
-          <li><a href="/">Overview</a></li>
+        <h2 class="site-footer__heading">Apps</h2>
+        <ul class="site-footer__list site-footer__apps" role="list">
+          {
+            apps.map((app) => (
+              <li>
+                <a class="site-footer__app-link" href={app.siteUrl}>
+                  <Image
+                    class="site-footer__app-icon"
+                    src={app.appIcon}
+                    alt=""
+                    width={20}
+                    height={20}
+                  />
+                  <span>{app.name}</span>
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </section>
 
       <section class="site-footer__column">
-        <h2 class="site-footer__heading">Support</h2>
+        <h2 class="site-footer__heading">{productName}</h2>
         <ul class="site-footer__list" role="list">
+          <li><a href="/">Overview</a></li>
           <li><a href="/help">Help</a></li>
           <li><a href="/release-notes">Release Notes</a></li>
           <li><a href="/privacy">Privacy</a></li>
