@@ -20,7 +20,6 @@ const tocHeadings = [
   ...helpHeadings.filter(({ depth }) => depth <= 3),
   { depth: 2, slug: "troubleshooting", text: "Troubleshooting" },
   ...troubleshootingHeadings.filter(({ depth }) => depth <= 3),
-  { depth: 2, slug: "contact-us", text: "Contact Us" },
 ];
 ---
 
@@ -62,19 +61,6 @@ const tocHeadings = [
     >
       <h2 class="help-page__section-title">Troubleshooting</h2>
       <TroubleshootingContent />
-    </section>
-
-    <section
-      id="contact-us"
-      class="help-page__section help-page__section--divided stack"
-    >
-      <h2 class="help-page__section-title">Contact Us</h2>
-      <p class="help-page__contact">
-        For any feature requests or bug reports, drop us a message at{" "}
-        <a class="help-page__contact-link" href={`mailto:${app.contactEmail}`}
-          >{app.contactEmail}</a
-        >. We'd love to hear from you!
-      </p>
     </section>
   </div>
 </HelpLayout>

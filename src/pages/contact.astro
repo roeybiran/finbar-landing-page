@@ -1,0 +1,23 @@
+---
+import HelpLayout from "../layouts/HelpLayout.astro";
+import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
+
+const appEntry = await getCurrentAppEntry();
+const app = appEntry.data;
+---
+
+<HelpLayout
+  currentURL={Astro.request.url}
+  pageTitle="Contact"
+  pageDescription={`Contact ${app.name} support.`}
+  heading="Contact"
+  pageClass={["page-support--legal", "page-support--contact"]}
+>
+  <div class="page-support__content">
+    <p>
+      For any feature requests or bug reports, drop us a message at{" "}
+      <a href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a>. We'd love
+      to hear from you!
+    </p>
+  </div>
+</HelpLayout>

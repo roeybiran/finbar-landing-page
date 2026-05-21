@@ -43,6 +43,10 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
     <main class:list={mainClass}>
       <slot />
     </main>
-    <SiteFooter copyrightName={`${app.name} App`} xHandle={app.xHandle} />
+    <SiteFooter
+      copyrightName={`${app.name} App`}
+      productName={app.name}
+      xHandle={app.xHandle}
+    />
   </body>
 </html>

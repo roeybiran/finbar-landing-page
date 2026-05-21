@@ -19,7 +19,8 @@
 .site-header__inner {
   display: flex;
   block-size: 100%;
-  inline-size: 100%;
+  inline-size: min(100%, var(--size-xl));
+  margin-inline: auto;
   justify-content: space-between;
   align-items: center;
   gap: var(--space);

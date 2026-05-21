@@ -5,49 +5,72 @@ import XLogoIcon from "../assets/x-logo.svg";
 
 interface Props {
   copyrightName: string;
-  xHandle: string;
+  productName: string;
+  xHandle?: string | undefined;
 }
 
-const { copyrightName, xHandle }: Props = Astro.props;
+const { copyrightName, productName, xHandle }: Props = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="site-footer__group">
-      <ul class="site-footer__links | cluster">
-        <li class="site-footer__link">
-          <a
-            class="site-footer__icon-link"
-            href={`https://x.com/${xHandle}`}
-            aria-label="X"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="sr-only">X</span>
-            <XLogoIcon aria-hidden="true" focusable="false" />
-          </a>
-        </li>
-        <li class="site-footer__link">
-          <a
-            class="site-footer__icon-link"
-            href="mailto:roeybiran@icloud.com"
-            aria-label="Email"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="sr-only">Email</span>
-            <EnvelopeIcon aria-hidden="true" focusable="false" />
-          </a>
-        </li>
-      </ul>
-      <span class="site-footer__divider" aria-hidden="true"></span>
-      <nav class="site-footer__legal" aria-label="Legal">
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/refunds">Refunds</a>
-      </nav>
+    <div class="site-footer__columns">
+      <section class="site-footer__column">
+        <h2 class="site-footer__heading">{productName}</h2>
+        <ul class="site-footer__list" role="list">
+          <li><a href="/">Overview</a></li>
+        </ul>
+      </section>
+
+      <section class="site-footer__column">
+        <h2 class="site-footer__heading">Support</h2>
+        <ul class="site-footer__list" role="list">
+          <li><a href="/help">Help</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/refunds">Refunds</a></li>
+        </ul>
+      </section>
+
+      <section class="site-footer__column">
+        <h2 class="site-footer__heading">Contact</h2>
+        <ul class="site-footer__social" aria-label="Contact" role="list">
+          {
+            xHandle && (
+              <li>
+                <a
+                  class="site-footer__icon-link"
+                  href={`https://x.com/${xHandle}`}
+                  aria-label="X"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="sr-only">X</span>
+                  <XLogoIcon aria-hidden="true" focusable="false" />
+                </a>
+              </li>
+            )
+          }
+          <li>
+            <a
+              class="site-footer__icon-link"
+              href="/contact"
+              aria-label="Contact"
+            >
+              <span class="sr-only">Contact</span>
+              <EnvelopeIcon aria-hidden="true" focusable="false" />
+            </a>
+          </li>
+        </ul>
+      </section>
     </div>
-    <small class="site-footer__copyright">{copyrightName} © {year}</small>
+
+    <div class="site-footer__bottom">
+      <small class="site-footer__copyright">
+        Copyright © {year} {copyrightName}. All rights reserved.
+      </small>
+    </div>
   </div>
 </footer>
