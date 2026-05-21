@@ -42,10 +42,14 @@
 
 .site-footer__list li {
   max-inline-size: none;
+  min-block-size: var(--size-5);
 }
 
 .site-footer__list a,
 .site-footer__list a:visited {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--size-5);
   color: var(--text-primary);
   font-size: var(--font-size-0);
   text-decoration: none;
