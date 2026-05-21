@@ -1,6 +1,5 @@
 ---
 import "./SiteFooter.css";
-import EnvelopeIcon from "../assets/envelope.svg";
 import XLogoIcon from "../assets/x-logo.svg";
 
 interface Props {
@@ -27,16 +26,17 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__heading">Support</h2>
         <ul class="site-footer__list" role="list">
           <li><a href="/help">Help</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="/release-notes">Release Notes</a></li>
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
           <li><a href="/refunds">Refunds</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </section>
 
       <section class="site-footer__column">
-        <h2 class="site-footer__heading">Contact</h2>
-        <ul class="site-footer__social" aria-label="Contact" role="list">
+        <h2 class="site-footer__heading">Social</h2>
+        <ul class="site-footer__social" aria-label="Social" role="list">
           {
             xHandle && (
               <li>
@@ -53,16 +53,6 @@ const year = new Date().getFullYear();
               </li>
             )
           }
-          <li>
-            <a
-              class="site-footer__icon-link"
-              href="/contact"
-              aria-label="Contact"
-            >
-              <span class="sr-only">Contact</span>
-              <EnvelopeIcon aria-hidden="true" focusable="false" />
-            </a>
-          </li>
         </ul>
       </section>
     </div>
