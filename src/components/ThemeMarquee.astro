@@ -13,18 +13,14 @@ interface Props {
 }
 
 const { items } = Astro.props;
-const repeatedItems = [...items, ...items];
 ---
 
 <div class="theme-marquee" data-js-feature-media-item>
   <div class="theme-marquee__viewport">
     <ul class="theme-marquee__track" aria-label="Finbar themes">
       {
-        repeatedItems.map((item, index) => (
-          <li
-            class="theme-marquee__item"
-            aria-hidden={index >= items.length ? "true" : undefined}
-          >
+        items.map((item) => (
+          <li class="theme-marquee__item">
             <figure class="theme-marquee__figure">
               <Image
                 class="theme-marquee__image"

@@ -1,7 +1,17 @@
 .theme-marquee {
-  --theme-marquee-edge-fade: var(--size-fluid-5);
+  --theme-marquee-duration: 45s;
+  --theme-marquee-edge-fade: min(var(--size-8), 12%);
   --theme-marquee-gap: 0;
   --theme-marquee-item-size: min(74vw, var(--size-content-2));
+  --theme-marquee-mask: linear-gradient(
+    to right,
+    transparent 0,
+    rgb(0 0 0 / 0.85) var(--size-3),
+    black var(--theme-marquee-edge-fade),
+    black calc(100% - var(--theme-marquee-edge-fade)),
+    rgb(0 0 0 / 0.85) calc(100% - var(--size-3)),
+    transparent 100%
+  );
   inline-size: 100%;
   max-inline-size: 100%;
   overflow: hidden;
@@ -10,32 +20,35 @@
 .theme-marquee__viewport {
   overflow: hidden;
   padding-block: var(--size-2);
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black var(--theme-marquee-edge-fade),
-    black calc(100% - var(--theme-marquee-edge-fade)),
-    transparent
-  );
+  -webkit-mask-image: var(--theme-marquee-mask);
+  mask-image: var(--theme-marquee-mask);
 }
 
 .theme-marquee__track {
   display: flex;
-  gap: var(--theme-marquee-gap);
-  inline-size: max-content;
+  inline-size: 100%;
+  block-size: calc(var(--theme-marquee-item-size) * 501 / 752);
   margin: 0;
   padding: 0;
+  overflow: hidden;
   list-style: none;
-  animation: theme-marquee-scroll 45s linear infinite;
 }
 
-.theme-marquee__track:hover {
+.theme-marquee__track:hover .theme-marquee__item {
   animation-play-state: paused;
 }
 
 .theme-marquee__item {
   flex: 0 0 var(--theme-marquee-item-size);
   max-inline-size: none;
+  offset: shape(
+    from calc(var(--theme-marquee-item-size) / -2) 50%,
+    hline by calc(sibling-count() * var(--theme-marquee-item-size))
+  );
+  animation: theme-marquee-scroll var(--theme-marquee-duration) linear infinite
+    calc(
+      -1 * sibling-index() * var(--theme-marquee-duration) / sibling-count()
+    );
 }
 
 .theme-marquee__figure {
@@ -50,16 +63,20 @@
 
 @keyframes theme-marquee-scroll {
   to {
-    transform: translateX(-50%);
+    offset-distance: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-marquee__track {
-    inline-size: auto;
     overflow-x: auto;
     scroll-snap-type: inline mandatory;
     scrollbar-width: none;
+    animation: none;
+  }
+
+  .theme-marquee__item {
+    offset: none;
     animation: none;
   }
 

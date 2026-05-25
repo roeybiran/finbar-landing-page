@@ -38,6 +38,7 @@
   gap: var(--carousel-gap);
   list-style: none;
   margin-block: 0;
+  overflow-y: clip;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   padding-inline: var(--carousel-edge-space);
