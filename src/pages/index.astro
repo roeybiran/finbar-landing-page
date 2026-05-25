@@ -9,6 +9,7 @@ import HomeAnimations from "../components/HomeAnimations.astro";
 import Review from "../components/Review.astro";
 import { Image } from "astro:assets";
 import Splash from "../components/Splash.astro";
+import ThemeMarquee from "../components/ThemeMarquee.astro";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry } from "../utils/getAppDocumentEntry";
@@ -69,7 +70,7 @@ const extraFeatures = await Promise.all(
     <h2 class="section__title sr-only">Features</h2>
 
     <div class="features">
-      <Content components={{ Feature, Image }} />
+      <Content components={{ Feature, Image, ThemeMarquee }} />
     </div>
 
     {

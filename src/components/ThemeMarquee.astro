@@ -1,0 +1,43 @@
+---
+import "./ThemeMarquee.css";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+type ThemeItem = {
+  src: ImageMetadata;
+  label: string;
+};
+
+interface Props {
+  items: ThemeItem[];
+}
+
+const { items } = Astro.props;
+const repeatedItems = [...items, ...items];
+---
+
+<div class="theme-marquee" data-js-feature-media-item>
+  <div class="theme-marquee__viewport">
+    <ul class="theme-marquee__track" aria-label="Finbar themes">
+      {
+        repeatedItems.map((item, index) => (
+          <li
+            class="theme-marquee__item"
+            aria-hidden={index >= items.length ? "true" : undefined}
+          >
+            <figure class="theme-marquee__figure">
+              <Image
+                class="theme-marquee__image"
+                src={item.src}
+                alt={`${item.label} theme`}
+                width={752}
+                height={501}
+                loading="lazy"
+              />
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

@@ -6,6 +6,14 @@ import featureRulesImage from "./media/feature-rules.png";
 import featureScriptsImage from "./media/feature-scripts.png";
 import featureSearchingListVideo from "./media/feature-searching-list.mp4";
 import featureSearchingOutlineVideo from "./media/feature-searching-outline.mp4";
+import themeCatppuccinImage from "./media/feature-themes-catppuccin.png";
+import themeDraculaImage from "./media/feature-themes-dracula.png";
+import themeGruvboxImage from "./media/feature-themes-gruvbox.png";
+import themeMonokaiImage from "./media/feature-themes-monokai.png";
+import themeSolarizedDarkImage from "./media/feature-themes-solarized-dark.png";
+import themeSolarizedLightImage from "./media/feature-themes-solarized-light.png";
+import themeSystemDarkImage from "./media/feature-themes-system-dark.png";
+import themeSystemLightImage from "./media/feature-themes-system-light.png";
 
 <Feature
   title="Recents"
@@ -54,6 +62,25 @@ import featureSearchingOutlineVideo from "./media/feature-searching-outline.mp4"
     },
   ]}
 />
+
+<Feature
+  title="Themes"
+  subtitle="Make it your own."
+  body={`Choose from a growing list of classic themes or create yours from scratch.`}
+>
+  <ThemeMarquee
+    items={[
+      { src: themeSystemLightImage, label: "System Light" },
+      { src: themeCatppuccinImage, label: "Catppuccin" },
+      { src: themeSystemDarkImage, label: "System Dark" },
+      { src: themeDraculaImage, label: "Dracula" },
+      { src: themeGruvboxImage, label: "Gruvbox" },
+      { src: themeSolarizedDarkImage, label: "Solarized Dark" },
+      { src: themeMonokaiImage, label: "Monokai" },
+      { src: themeSolarizedLightImage, label: "Solarized Light" },
+    ]}
+  />
+</Feature>
 
 <Feature
   title="Rules"

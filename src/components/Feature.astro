@@ -23,6 +23,7 @@ interface Props {
 }
 
 const { body, mediaItems = [], subtitle, title } = Astro.props;
+const hasCustomMedia = Astro.slots.has("default");
 
 const isVideo = (src: ImageMetadata | string) =>
   typeof src === "string" && /\.(mp4|webm|mov)(?:[?#].*)?$/i.test(src);
@@ -61,54 +62,58 @@ const subtitleHTML = subtitle ? await renderMarkdown(subtitle) : undefined;
     )}
   </div>
   <div class="feature-media-container">
-    <ul
-      class:list={[
-        "feature__media",
-        renderedMediaItems.length > 1 && ["carousel", "carousel--feature"],
-      ]}
-    >
-      {
-        renderedMediaItems.map((mediaItem) => {
-          const width = getImageDimension(mediaItem, "width");
-          const height = getImageDimension(mediaItem, "height");
-          const imageDimensions = {
-            ...(width !== undefined ? { width } : {}),
-            ...(height !== undefined ? { height } : {}),
-          };
+    {
+      hasCustomMedia ? (
+        <slot />
+      ) : (
+        <ul
+          class:list={[
+            "feature__media",
+            renderedMediaItems.length > 1 && ["carousel", "carousel--feature"],
+          ]}
+        >
+          {renderedMediaItems.map((mediaItem) => {
+            const width = getImageDimension(mediaItem, "width");
+            const height = getImageDimension(mediaItem, "height");
+            const imageDimensions = {
+              ...(width !== undefined ? { width } : {}),
+              ...(height !== undefined ? { height } : {}),
+            };
 
-          return (
-            <li class="feature__media-item" data-js-feature-media-item>
-              <article class="feature__card">
-                <div class="feature__card-media">
-                  {isVideo(mediaItem.src) ? (
-                    <Video
-                      class="feature__card-media-element"
-                      src={mediaItem.src as string}
-                      poster={mediaItem.poster}
-                      width={width}
-                      height={height}
-                    />
-                  ) : (
-                    <Image
-                      class="feature__card-media-element"
-                      src={mediaItem.src as ImageMetadata}
-                      alt={mediaItem.alt ?? ""}
-                      {...imageDimensions}
-                      loading="lazy"
+            return (
+              <li class="feature__media-item" data-js-feature-media-item>
+                <article class="feature__card">
+                  <div class="feature__card-media">
+                    {isVideo(mediaItem.src) ? (
+                      <Video
+                        class="feature__card-media-element"
+                        src={mediaItem.src as string}
+                        poster={mediaItem.poster}
+                        width={width}
+                        height={height}
+                      />
+                    ) : (
+                      <Image
+                        class="feature__card-media-element"
+                        src={mediaItem.src as ImageMetadata}
+                        alt={mediaItem.alt ?? ""}
+                        {...imageDimensions}
+                        loading="lazy"
+                      />
+                    )}
+                  </div>
+                  {mediaItem.textHTML && (
+                    <div
+                      class="feature__card-body"
+                      set:html={mediaItem.textHTML}
                     />
                   )}
-                </div>
-                {mediaItem.textHTML && (
-                  <div
-                    class="feature__card-body"
-                    set:html={mediaItem.textHTML}
-                  />
-                )}
-              </article>
-            </li>
-          );
-        })
-      }
-    </ul>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
   </div>
 </section>
