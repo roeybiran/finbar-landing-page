@@ -5,6 +5,7 @@ import CTAButton from "./CTAButton.astro";
 import { Image } from "astro:assets";
 
 interface Props {
+  badges?: { url: string; image: string; alt: string }[];
   buyLink: string;
   downloadLink: string;
   heroImage: ImageMetadata;
@@ -12,8 +13,14 @@ interface Props {
   tagline: string;
 }
 
-const { buyLink, downloadLink, heroImage, minimumSystemVersion, tagline } =
-  Astro.props;
+const {
+  badges = [],
+  buyLink,
+  downloadLink,
+  heroImage,
+  minimumSystemVersion,
+  tagline,
+} = Astro.props;
 ---
 
 <header class="hero">
@@ -45,6 +52,19 @@ const { buyLink, downloadLink, heroImage, minimumSystemVersion, tagline } =
         One-time purchase, for 2 Macs.
         {minimumSystemVersion && ` macOS ${minimumSystemVersion}+.`}
       </small>
+      {
+        badges.length > 0 && (
+          <ul class="hero__badges" role="list">
+            {badges.map((badge) => (
+              <li>
+                <a href={badge.url}>
+                  <img src={badge.image} height="58" alt={badge.alt} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
   </div>
 </header>

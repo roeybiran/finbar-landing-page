@@ -35,6 +35,12 @@ export function createAppSchema(
     rating: z.number().optional(),
   });
 
+  const appBadgeSchema = z.object({
+    url: z.url(),
+    image: z.url(),
+    alt: z.string(),
+  });
+
   return z.object({
     name: z.string(),
     tagline: z.string(),
@@ -56,6 +62,7 @@ export function createAppSchema(
     contactEmail: z.email(),
     extraFeatures: z.array(appExtraFeatureSchema).default([]),
     reviews: z.array(appReviewSchema).optional(),
+    badges: z.array(appBadgeSchema).default([]),
   });
 }
 

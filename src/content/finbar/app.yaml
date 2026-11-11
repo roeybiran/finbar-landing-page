@@ -69,3 +69,7 @@ reviews:
     url: https://www.macg.co/logiciels/2023/07/finbar-un-nouvel-utilitaire-qui-cherche-des-commandes-dans-les-menus-de-macos-138369
     platform: MacGeneration
     avatar: ./media/review-macgeneration.svg
+badges:
+  - url: https://macpip.com/apps/finbar?ref=badge
+    image: https://macpip.com/badge/finbar.svg
+    alt: Listed on MacPip

@@ -51,3 +51,19 @@
   font-size: var(--font-size-0);
   color: var(--text-secondary);
 }
+
+.hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--size-2);
+  margin-block-start: var(--size-2);
+  padding: 0;
+  list-style: none;
+
+  img {
+    display: block;
+    block-size: 58px;
+    inline-size: auto;
+  }
+}
