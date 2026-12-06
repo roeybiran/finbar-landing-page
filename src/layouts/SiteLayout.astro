@@ -1,11 +1,11 @@
 ---
 import "../styles/global.css";
-import { getCollection } from "astro:content";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHead from "../components/SiteHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { appSlugs } from "../index";
-import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
+import { pagePath } from "../utils/pagePath";
+import syphonIcon from "../assets/syphon-icon.png";
+import { getAppEntry } from "../utils/getAppEntry";
 
 interface Props {
   mainClass?: string | string[];
@@ -14,14 +14,17 @@ interface Props {
   ogImage?: string;
 }
 
-const appEntry = await getCurrentAppEntry();
-const appEntries = await getCollection("apps");
+const appEntry = await getAppEntry();
 const app = appEntry.data;
+const footerApps = [
+  { name: app.name, siteUrl: app.siteUrl, appIcon: app.appIcon },
+  { name: "Syphon", siteUrl: "https://syphonapp.com", appIcon: syphonIcon },
+];
 
 const { mainClass, pageTitle, pageDescription, ogImage }: Props = Astro.props;
 
 const currentURL = new URL(
-  `${Astro.url.pathname}${Astro.url.search}`,
+  `${pagePath(Astro.url)}${Astro.url.search}`,
   app.siteUrl,
 ).toString();
 
@@ -47,13 +50,7 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
       <slot />
     </main>
     <SiteFooter
-      apps={appEntries
-        .toSorted((a, b) => appSlugs.indexOf(a.id) - appSlugs.indexOf(b.id))
-        .map((entry) => ({
-          name: entry.data.name,
-          siteUrl: entry.data.siteUrl,
-          appIcon: entry.data.appIcon,
-        }))}
+      apps={footerApps}
       copyrightName={`${app.name} App`}
       productName={app.name}
       xHandle={app.xHandle}

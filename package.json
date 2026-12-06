@@ -1,22 +1,19 @@
 {
-  "name": "app-landing-page",
+  "name": "finbar-landing-page",
   "private": true,
   "type": "module",
   "scripts": {
-    "build:all": "npm run build:finbar && npm run build:syphon",
-    "build:finbar": "APP_SLUG=finbar astro build",
-    "build:syphon": "APP_SLUG=syphon astro build",
-    "dev": "npm run dev:all",
-    "dev:all": "concurrently \"npm:dev:finbar\" \"npm:dev:syphon\"",
-    "dev:finbar": "APP_SLUG=finbar astro dev",
-    "dev:syphon": "APP_SLUG=syphon astro dev",
-    "preview": "astro preview",
-    "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\""
+    "dev": "astro dev",
+    "fetch-release-data": "node scripts/fetch-release-data.mjs",
+    "prebuild": "npm run fetch-release-data",
+    "build": "astro build",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "upload-release": "node scripts/upload-release.mjs",
+    "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"worker/**/*.ts\" \"scripts/**/*.mjs\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\""
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",
-    "@astrojs/vercel": "^10.0.3",
-    "@aws-sdk/client-s3": "^3.1019.0",
     "@fontsource-variable/inter": "^5.2.8",
     "@radix-ui/colors": "^3.0.0",
     "astro": "^6.1.1",
@@ -33,18 +30,19 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "@eslint/css": "^1.0.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^25.5.0",
     "@typescript-eslint/parser": "^8.57.2",
     "astro-eslint-parser": "^1.4.0",
     "browserslist-config-baseline": "^0.5.0",
-    "concurrently": "^9.2.1",
     "eslint": "^10.1.0",
     "eslint-plugin-astro": "^1.6.0",
     "globals": "^17.4.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.57.2"
+    "typescript-eslint": "^8.57.2",
+    "wrangler": "^4.171.0"
   },
   "browserlist": [
     "extends browserslist-config-baseline"

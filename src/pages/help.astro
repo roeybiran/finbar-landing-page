@@ -3,9 +3,9 @@ import "./help.css";
 import { render } from "astro:content";
 import HelpLayout from "../layouts/HelpLayout.astro";
 import { getAppDocumentEntry } from "../utils/getAppDocumentEntry";
-import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
+import { getAppEntry } from "../utils/getAppEntry";
 
-const appEntry = await getCurrentAppEntry();
+const appEntry = await getAppEntry();
 const app = appEntry.data;
 const helpEntry = await getAppDocumentEntry(appEntry.data.help);
 const troubleshootingEntry = await getAppDocumentEntry(
@@ -24,7 +24,7 @@ const tocHeadings = [
 ---
 
 <HelpLayout
-  currentURL={Astro.request.url}
+  currentURL={Astro.url.href}
   heading={`${app.name} Help`}
   pageClass="page-support--help"
   pageTitle="Help"

@@ -1,21 +1,5 @@
 import type { SchemaContext } from "astro:content";
 
-export const appSlugs = ["finbar", "syphon"] as const;
-
-export type AppSlug = (typeof appSlugs)[number];
-
-export function appIdFromEntry(entry: string) {
-  return entry.split("/")[0] as AppSlug;
-}
-
-export function toAppSlug(value: string) {
-  if (isAppSlug(value)) {
-    return value;
-  }
-
-  throw new Error(`Invalid app slug: ${value}`);
-}
-
 export function createAppSchema(
   z: typeof import("astro/zod").z,
   image: SchemaContext["image"]
@@ -64,8 +48,4 @@ export function createAppSchema(
     reviews: z.array(appReviewSchema).optional(),
     badges: z.array(appBadgeSchema).default([]),
   });
-}
-
-export function isAppSlug(value: string): value is AppSlug {
-  return appSlugs.includes(value as AppSlug);
 }

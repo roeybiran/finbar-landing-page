@@ -1,4 +1,5 @@
 ---
+import { pagePath } from "../utils/pagePath";
 import "./HelpLayout.css";
 import SiteLayout from "./SiteLayout.astro";
 
@@ -12,7 +13,7 @@ interface Props {
 
 const { currentURL, heading, pageClass, pageDescription, pageTitle } =
   Astro.props;
-const pathname = new URL(currentURL).pathname;
+const pathname = pagePath(new URL(currentURL));
 const links = [
   { href: "/help", label: "Help" },
   { href: "/release-notes", label: "Release Notes" },

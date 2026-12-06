@@ -1,9 +1,9 @@
 node_modules
 .codex-artifacts
 .astro
-.astro-*
 dist
-.vercel
 .env.local
 .env.*.local
 .DS_Store
+.release-data/
+.wrangler/

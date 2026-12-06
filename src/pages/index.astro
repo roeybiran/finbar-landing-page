@@ -13,19 +13,15 @@ import ThemeMarquee from "../components/ThemeMarquee.astro";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry } from "../utils/getAppDocumentEntry";
-import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
+import { getAppEntry } from "../utils/getAppEntry";
 import { renderMarkdown } from "../utils/renderMarkdown";
-import { getDownloadLinks } from "../utils/s3/getDownloadLinks";
+import { getLatestDownload } from "../release/releaseData";
 
-const appEntry = await getCurrentAppEntry();
+const appEntry = await getAppEntry();
 const overviewEntry = await getAppDocumentEntry(appEntry.data.overview);
 const app = appEntry.data;
 const { Content } = await render(overviewEntry);
-const [latestDownload] = await getDownloadLinks(appEntry.id);
-
-if (!latestDownload) {
-  throw new Error(`No latest DMG found for ${appEntry.id}`);
-}
+const latestDownload = getLatestDownload();
 
 const buyLink = "/purchase";
 const downloadLink = "/download";

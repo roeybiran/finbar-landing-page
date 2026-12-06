@@ -1,13 +1,13 @@
 ---
 import HelpLayout from "../layouts/HelpLayout.astro";
-import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
+import { getAppEntry } from "../utils/getAppEntry";
 
-const appEntry = await getCurrentAppEntry();
+const appEntry = await getAppEntry();
 const app = appEntry.data;
 ---
 
 <HelpLayout
-  currentURL={Astro.request.url}
+  currentURL={Astro.url.href}
   pageTitle="Terms"
   pageDescription={`Terms for using ${app.name}.`}
   heading="Terms"

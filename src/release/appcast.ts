@@ -1,10 +1,17 @@
+// Parses a Sparkle appcast. Shared by the pages (at build time) and the
+// Worker (at request time, for /download).
 import { XMLParser } from "fast-xml-parser";
-import { getTextFile } from "./getTextFile";
 
 export type AppcastItem = {
   date?: string;
   description?: string;
   link?: string;
+  minimumSystemVersion?: string;
+  version: string;
+};
+
+export type AppDownload = {
+  filename: string;
   minimumSystemVersion?: string;
   version: string;
 };
@@ -25,13 +32,7 @@ type ParsedAppcast = {
   };
 };
 
-export async function getAppcastItems(slug: string): Promise<AppcastItem[]> {
-  const xmlContent = await getTextFile(slug, "appcast.xml");
-
-  if (!xmlContent) {
-    throw new Error(`No appcast.xml found for ${slug}`);
-  }
-
+export function parseAppcast(xml: string): AppcastItem[] {
   const appcast = new XMLParser({
     attributeNamePrefix: "",
     isArray: (_name, jpath) => jpath === "rss.channel.item",
@@ -40,20 +41,18 @@ export async function getAppcastItems(slug: string): Promise<AppcastItem[]> {
     parseAttributeValue: false,
     parseTagValue: false,
     trimValues: true,
-  }).parse(xmlContent) as ParsedAppcast;
+  }).parse(xml) as ParsedAppcast;
 
-  const appcastItems: AppcastItem[] = [];
-
-  for (const item of appcast.rss.channel.item) {
+  return appcast.rss.channel.item.flatMap((item) => {
     const version = item["sparkle:shortVersionString"]?.trim();
 
     if (!version) {
-      continue;
+      return [];
     }
 
     const description = item.description?.__cdata?.trim();
 
-    appcastItems.push({
+    return [{
       ...(item.pubDate ? { date: item.pubDate.trim() } : {}),
       ...(description ? { description } : {}),
       ...(item.enclosure?.url ? { link: item.enclosure.url } : {}),
@@ -61,8 +60,29 @@ export async function getAppcastItems(slug: string): Promise<AppcastItem[]> {
         ? { minimumSystemVersion: item["sparkle:minimumSystemVersion"].trim() }
         : {}),
       version,
-    });
-  }
+    }];
+  });
+}
 
-  return appcastItems;
+// The DMG of every appcast item, newest first.
+export function getDownloads(items: AppcastItem[]): AppDownload[] {
+  return items.flatMap((item) => {
+    if (!item.link) {
+      return [];
+    }
+
+    const filename = decodeURIComponent(new URL(item.link).pathname)
+      .split("/")
+      .pop();
+
+    return filename
+      ? [{
+          filename,
+          ...(item.minimumSystemVersion
+            ? { minimumSystemVersion: item.minimumSystemVersion }
+            : {}),
+          version: item.version,
+        }]
+      : [];
+  });
 }

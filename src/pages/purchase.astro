@@ -1,9 +1,9 @@
 ---
 import "./purchase.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
+import { getAppEntry } from "../utils/getAppEntry";
 
-const appEntry = await getCurrentAppEntry();
+const appEntry = await getAppEntry();
 const app = appEntry.data;
 const gumroadURL = `https://roeybiran.gumroad.com/l/${app.gumroadId}`;
 ---

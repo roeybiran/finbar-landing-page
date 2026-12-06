@@ -1,0 +1,16 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "finbar-landing-page",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"run_worker_first": ["/appcast.xml", "/download", "/*.dmg", "/*.delta"]
+	},
+	"r2_buckets": [{ "binding": "RELEASES", "bucket_name": "finbar-releases" }],
+	"observability": {
+		"enabled": true
+	}
+}

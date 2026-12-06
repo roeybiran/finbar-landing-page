@@ -2,15 +2,15 @@
 import { render } from "astro:content";
 import HelpLayout from "../layouts/HelpLayout.astro";
 import { getAppDocumentEntry } from "../utils/getAppDocumentEntry";
-import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
+import { getAppEntry } from "../utils/getAppEntry";
 
-const appEntry = await getCurrentAppEntry();
+const appEntry = await getAppEntry();
 const privacyEntry = await getAppDocumentEntry(appEntry.data.privacy);
 const { Content } = await render(privacyEntry);
 ---
 
 <HelpLayout
-  currentURL={Astro.request.url}
+  currentURL={Astro.url.href}
   pageTitle="Privacy"
   heading="Privacy"
   pageClass={["page-support--legal", "page-support--privacy"]}

@@ -1,13 +1,10 @@
 ---
-export const prerender = true;
-
 import "./release-notes.css";
 import { marked } from "marked";
 import Fallback from "../components/Fallback.astro";
 import HelpLayout from "../layouts/HelpLayout.astro";
-import { getCurrentAppEntry } from "../utils/getCurrentAppEntry";
-import { getAppcastItems } from "../utils/s3/getAppcastItems";
-import { getTextFile } from "../utils/s3/getTextFile";
+import { getAppEntry } from "../utils/getAppEntry";
+import { getAppcastItems, getReleaseNotesFile } from "../release/releaseData";
 
 type ReleaseNoteSection = {
   version: string;
@@ -50,23 +47,19 @@ releaseNotesRenderer.heading = function (token) {
   return `<h3 class="release-notes__label ${labelClassName}">${this.parser.parseInline(token.tokens)}</h3>`;
 };
 
-const appEntry = await getCurrentAppEntry();
+const appEntry = await getAppEntry();
 const app = appEntry.data;
 const currentURL = new URL("/release-notes", app.siteUrl).toString();
-const releaseNotesFile = await getTextFile(appEntry.id, "release-notes.json");
-const appcastItems = await getAppcastItems(appEntry.id).catch(() => []);
+const releaseNotesFile = getReleaseNotesFile();
+const appcastItems = getAppcastItems();
 const downloadableVersions = new Set(
   appcastItems.flatMap((item) => (item.link ? [item.version] : [])),
 );
 
-if (!releaseNotesFile) {
-  throw new Error(`No release-notes.json found for ${appEntry.id}`);
-}
-
 const releaseNotes = JSON.parse(releaseNotesFile) as unknown;
 
 if (!Array.isArray(releaseNotes)) {
-  throw new Error(`Invalid release-notes.json found for ${appEntry.id}`);
+  throw new Error("Invalid release-notes.json");
 }
 
 const releaseSections = releaseNotes.flatMap((entry: ReleaseNotesFileEntry) => {
