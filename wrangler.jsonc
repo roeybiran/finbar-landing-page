@@ -9,6 +9,7 @@
 		"not_found_handling": "404-page",
 		"run_worker_first": ["/appcast.xml", "/download", "/*.dmg", "/*.delta"]
 	},
+	"routes": [{ "pattern": "www.finbarapp.com", "custom_domain": true }],
 	"r2_buckets": [{ "binding": "RELEASES", "bucket_name": "finbar-releases" }],
 	"observability": {
 		"enabled": true
