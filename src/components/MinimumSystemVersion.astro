@@ -1,0 +1,9 @@
+---
+// " macOS 14+." for the latest release, rendered on each request from the
+// appcast in R2 (a server island in Hero.astro).
+import { getDownloadLinks } from "../release/r2";
+
+const [latest] = await getDownloadLinks();
+---
+
+{latest?.minimumSystemVersion && ` macOS ${latest.minimumSystemVersion}+.`}

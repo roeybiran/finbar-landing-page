@@ -1,89 +1,12 @@
 ---
 import "./release-notes.css";
-import { marked } from "marked";
-import Fallback from "../components/Fallback.astro";
+import ReleaseNotesList from "../components/ReleaseNotesList.astro";
 import HelpLayout from "../layouts/HelpLayout.astro";
 import { getAppEntry } from "../utils/getAppEntry";
-import { getAppcastItems, getReleaseNotesFile } from "../release/releaseData";
-
-type ReleaseNoteSection = {
-  version: string;
-  date: string;
-  description: string;
-  downloadURL?: string;
-};
-
-type ReleaseNotesFileEntry = {
-  body?: unknown;
-  date?: unknown;
-  version?: unknown;
-};
-
-const releaseNotesRenderer = new marked.Renderer();
-const renderHeading = releaseNotesRenderer.heading.bind(releaseNotesRenderer);
-const releaseNoteDateFormatter = new Intl.DateTimeFormat("en-US", {
-  day: "numeric",
-  month: "short",
-  timeZone: "UTC",
-  year: "numeric",
-});
-
-releaseNotesRenderer.heading = function (token) {
-  if (token.depth !== 3) {
-    return renderHeading(token);
-  }
-
-  const labelClassByHeading: Record<string, string> = {
-    changed: "release-notes__label--change",
-    fixed: "release-notes__label--fix",
-    new: "release-notes__label--new",
-    notes: "release-notes__label--note",
-    "known issues": "release-notes__label--issue",
-  };
-  const labelClassName =
-    labelClassByHeading[token.text.trim().toLowerCase()] ??
-    "release-notes__label--note";
-
-  return `<h3 class="release-notes__label ${labelClassName}">${this.parser.parseInline(token.tokens)}</h3>`;
-};
 
 const appEntry = await getAppEntry();
 const app = appEntry.data;
 const currentURL = new URL("/release-notes", app.siteUrl).toString();
-const releaseNotesFile = getReleaseNotesFile();
-const appcastItems = getAppcastItems();
-const downloadableVersions = new Set(
-  appcastItems.flatMap((item) => (item.link ? [item.version] : [])),
-);
-
-const releaseNotes = JSON.parse(releaseNotesFile) as unknown;
-
-if (!Array.isArray(releaseNotes)) {
-  throw new Error("Invalid release-notes.json");
-}
-
-const releaseSections = releaseNotes.flatMap((entry: ReleaseNotesFileEntry) => {
-  if (
-    typeof entry.body !== "string" ||
-    typeof entry.date !== "string" ||
-    typeof entry.version !== "string" ||
-    Number.isNaN(new Date(entry.date).valueOf())
-  ) {
-    return [];
-  }
-
-  const releaseSection: ReleaseNoteSection = {
-    date: entry.date,
-    description: entry.body,
-    version: entry.version,
-  };
-
-  if (downloadableVersions.has(entry.version)) {
-    releaseSection.downloadURL = `/download?version=${encodeURIComponent(entry.version)}`;
-  }
-
-  return [releaseSection];
-});
 ---
 
 <HelpLayout
@@ -92,35 +15,5 @@ const releaseSections = releaseNotes.flatMap((entry: ReleaseNotesFileEntry) => {
   pageClass="page-support--release-notes"
   pageTitle="Release Notes"
 >
-  {
-    releaseSections.length ? (
-      releaseSections.map((section) => {
-        return (
-          <section class="release-notes__section">
-            <div class="release-notes__header">
-              <h2 class="release-notes__version">{section.version}</h2>
-              <time class="release-notes__date" datetime={section.date}>
-                {releaseNoteDateFormatter.format(new Date(section.date))}
-              </time>
-              {section.downloadURL ? (
-                <a class="release-notes__download" href={section.downloadURL}>
-                  Download
-                </a>
-              ) : null}
-            </div>
-            <div
-              class="release-notes__entries"
-              set:html={String(
-                marked.parse(section.description, {
-                  renderer: releaseNotesRenderer,
-                }),
-              )}
-            />
-          </section>
-        );
-      })
-    ) : (
-      <Fallback fallbackText="No release notes yet." />
-    )
-  }
+  <ReleaseNotesList server:defer />
 </HelpLayout>

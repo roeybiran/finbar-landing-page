@@ -1,4 +1,5 @@
 // @ts-check
+import cloudflare from "@astrojs/cloudflare";
 import mdx from "@astrojs/mdx";
 import { defineConfig } from "astro/config";
 
@@ -45,4 +46,9 @@ export default defineConfig({
     },
   },
   integrations: [mdx()],
+  // Pages are prerendered unless they opt out with `prerender = false`; the
+  // ones that show release data, and the release file routes, read R2 on
+  // each request.
+  adapter: cloudflare({ imageService: "compile" }),
+  session: false,
 });

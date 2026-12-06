@@ -4,19 +4,20 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "fetch-release-data": "node scripts/fetch-release-data.mjs",
-    "prebuild": "npm run fetch-release-data",
     "build": "astro build",
-    "preview": "npm run build && wrangler dev",
+    "preview": "npm run build && astro preview",
     "deploy": "npm run build && wrangler deploy",
     "upload-release": "node scripts/upload-release.mjs",
-    "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"worker/**/*.ts\" \"scripts/**/*.mjs\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\""
+    "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"scripts/**/*.mjs\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\"",
+    "types": "wrangler types"
   },
   "dependencies": {
-    "@astrojs/mdx": "^5.0.3",
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
     "@fontsource-variable/inter": "^5.2.8",
     "@radix-ui/colors": "^3.0.0",
-    "astro": "^6.1.1",
+    "astro": "^7.4.14",
     "fast-xml-parser": "^5.7.2",
     "gsap": "^3.15.0",
     "lightningcss": "^1.32.0",
@@ -30,7 +31,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
-    "@cloudflare/workers-types": "^5.20261203.1",
     "@eslint/css": "^1.0.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^25.5.0",

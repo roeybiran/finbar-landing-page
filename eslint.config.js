@@ -12,6 +12,7 @@ const astroConfigs = astro.configs["flat/recommended"].map((config, index) =>
 export default defineConfig([
   {
     ignores: [
+      "worker-configuration.d.ts",
       "**/.astro/**",
       "**/.vercel/**",
       "**/dist/**",
