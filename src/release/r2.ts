@@ -1,6 +1,8 @@
 // The release files in the R2 bucket bound as RELEASES (see wrangler.jsonc):
 // the DMGs, deltas, appcast.xml and release-notes.json that
-// `npm run upload-release` publishes. Used by on-demand routes only.
+// `npm run upload-release` publishes. Prerendered pages read it at build time
+// (the binding is "remote", so builds reach the real bucket); the release file
+// routes read it on each request.
 import { env } from "cloudflare:workers";
 import { getDownloads, parseAppcast } from "./appcast";
 

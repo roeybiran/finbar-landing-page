@@ -1,8 +1,8 @@
 // Publishes a release made with distribute-macos-app: uploads the new DMG,
 // deltas and release notes from the release folder to the R2 bucket, then
 // appcast.xml and release-notes.json (last, so the appcast never points at a
-// file that isn't there yet). The site reads them on each request, so it
-// needs no redeploy.
+// file that isn't there yet), then rebuilds and deploys the site so the
+// release notes and home page pick up the new release.
 //
 //   npm run upload-release [-- path/to/releases]
 //
@@ -79,4 +79,8 @@ if (!newFiles.length && localAppcast === liveAppcast) {
 
 for (const file of [...newFiles, ...notes, "release-notes.json", "appcast.xml"]) {
   upload(file);
+}
+
+if (!dryRun) {
+  execFileSync("npm", ["run", "deploy"], { stdio: "inherit" });
 }

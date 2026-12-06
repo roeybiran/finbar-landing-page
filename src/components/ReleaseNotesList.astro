@@ -1,6 +1,6 @@
 ---
-// The release notes list, rendered on each request from release-notes.json
-// and the appcast in R2 (a server island in pages/release-notes.astro).
+// The release notes list, built from release-notes.json and the appcast in
+// R2. Read at build time: the site is redeployed after each release.
 import { marked } from "marked";
 import Fallback from "./Fallback.astro";
 import { getAppcastItems, getText } from "../release/r2";

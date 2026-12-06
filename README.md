@@ -1,13 +1,13 @@
 # Finbar landing page
 
 The site at [finbarapp.com](https://www.finbarapp.com): Astro on Cloudflare
-Workers. Pages are prerendered; release data is read from the
-`finbar-releases` R2 bucket (bound as `RELEASES`) on each request:
+Workers, with the `finbar-releases` R2 bucket bound as `RELEASES`
+(`src/release/r2.ts`).
 
-- `/appcast.xml`, `/*.dmg`, `/*.delta` and `/download` stream from R2
-  (`src/pages`, `src/release/r2.ts`).
-- The minimum macOS version in the hero and the release notes list are server
-  islands (`MinimumSystemVersion.astro`, `ReleaseNotesList.astro`).
+- Every page is prerendered. The release notes and the hero's minimum macOS
+  version are read from R2 at build time.
+- The Worker only serves `/appcast.xml`, `/*.dmg`, `/*.delta` and `/download`,
+  live from R2 (the routes with `prerender = false` in `src/pages`).
 
 ## Develop
 
@@ -33,4 +33,5 @@ npm run upload-release            # add -- --dry-run to preview
 ```
 
 It uploads the new DMG, deltas and release notes, then `release-notes.json` and
-`appcast.xml`. The site picks them up immediately; no redeploy needed.
+`appcast.xml`, then redeploys so the pages show the new release. Apps and
+Homebrew see it as soon as the appcast is uploaded.

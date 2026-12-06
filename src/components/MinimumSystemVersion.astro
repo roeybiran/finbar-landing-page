@@ -1,6 +1,6 @@
 ---
-// " macOS 14+." for the latest release, rendered on each request from the
-// appcast in R2 (a server island in Hero.astro).
+// " macOS 14+." for the latest release, from the appcast in R2. Read at build
+// time: the site is redeployed after each release.
 import { getDownloadLinks } from "../release/r2";
 
 const [latest] = await getDownloadLinks();
