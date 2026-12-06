@@ -1,6 +1,7 @@
 // @ts-check
 import cloudflare from "@astrojs/cloudflare";
 import mdx from "@astrojs/mdx";
+import sparkleReleases from "@roeybiran/sparkle-releases";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -45,7 +46,9 @@ export default defineConfig({
       transformer: "lightningcss",
     },
   },
-  integrations: [mdx()],
+  // Serves /appcast.xml, /*.dmg, /*.delta and /download from the R2 bucket
+  // bound as RELEASES.
+  integrations: [mdx(), sparkleReleases()],
   // Pages are prerendered unless they opt out with `prerender = false`; the
   // ones that show release data, and the release file routes, read R2 on
   // each request.

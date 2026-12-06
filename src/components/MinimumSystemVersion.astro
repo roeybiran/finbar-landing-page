@@ -1,9 +1,10 @@
 ---
-// " macOS 14+." for the latest release, from the appcast in R2. Read at build
-// time: the site is redeployed after each release.
-import { getDownloadLinks } from "../release/r2";
+// " macOS 14+." for the latest release, from the appcast in R2
+// (@roeybiran/sparkle-releases). Read at build time: the site is redeployed
+// after each release.
+import { getLatestRelease } from "@roeybiran/sparkle-releases/data";
 
-const [latest] = await getDownloadLinks();
+const latest = await getLatestRelease();
 ---
 
-{latest?.minimumSystemVersion && ` macOS ${latest.minimumSystemVersion}+.`}
+{latest.minimumSystemVersion && ` macOS ${latest.minimumSystemVersion}+.`}

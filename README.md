@@ -1,13 +1,13 @@
 # Finbar landing page
 
 The site at [finbarapp.com](https://www.finbarapp.com): Astro on Cloudflare
-Workers, with the `finbar-releases` R2 bucket bound as `RELEASES`
-(`src/release/r2.ts`).
+Workers, with the `finbar-releases` R2 bucket bound as `RELEASES`.
 
 - Every page is prerendered. The release notes and the hero's minimum macOS
   version are read from R2 at build time.
 - The Worker only serves `/appcast.xml`, `/*.dmg`, `/*.delta` and `/download`,
-  live from R2 (the routes with `prerender = false` in `src/pages`).
+  live from R2. These routes and the release data come from
+  [`@roeybiran/sparkle-releases`](https://github.com/roeybiran/sparkle-releases).
 
 ## Develop
 
@@ -29,7 +29,8 @@ After `Scripts/release.sh` in the Finbar repo has written the release to
 `~/Developer/finbar-releases`:
 
 ```sh
-npm run upload-release            # add -- --dry-run to preview
+npm run upload-release
+npx sparkle-releases upload ~/Developer/finbar-releases --dry-run   # preview
 ```
 
 It uploads the new DMG, deltas and release notes, then `release-notes.json` and

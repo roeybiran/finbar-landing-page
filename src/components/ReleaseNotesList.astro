@@ -1,22 +1,10 @@
 ---
-// The release notes list, built from release-notes.json and the appcast in
-// R2. Read at build time: the site is redeployed after each release.
+// The release notes list, from release-notes.json and the appcast in R2
+// (@roeybiran/sparkle-releases). Read at build time: the site is redeployed
+// after each release.
+import { getReleaseNotes } from "@roeybiran/sparkle-releases/data";
 import { marked } from "marked";
 import Fallback from "./Fallback.astro";
-import { getAppcastItems, getText } from "../release/r2";
-
-type ReleaseNoteSection = {
-  version: string;
-  date: string;
-  description: string;
-  downloadURL?: string;
-};
-
-type ReleaseNotesFileEntry = {
-  body?: unknown;
-  date?: unknown;
-  version?: unknown;
-};
 
 const releaseNotesRenderer = new marked.Renderer();
 const renderHeading = releaseNotesRenderer.heading.bind(releaseNotesRenderer);
@@ -46,40 +34,9 @@ releaseNotesRenderer.heading = function (token) {
   return `<h3 class="release-notes__label ${labelClassName}">${this.parser.parseInline(token.tokens)}</h3>`;
 };
 
-const releaseNotesFile = await getText("release-notes.json");
-const appcastItems = await getAppcastItems();
-const downloadableVersions = new Set(
-  appcastItems.flatMap((item) => (item.link ? [item.version] : [])),
-);
+const releaseSections = await getReleaseNotes();
+---
 
-const releaseNotes = JSON.parse(releaseNotesFile) as unknown;
-
-if (!Array.isArray(releaseNotes)) {
-  throw new Error("Invalid release-notes.json");
-}
-
-const releaseSections = releaseNotes.flatMap((entry: ReleaseNotesFileEntry) => {
-  if (
-    typeof entry.body !== "string" ||
-    typeof entry.date !== "string" ||
-    typeof entry.version !== "string" ||
-    Number.isNaN(new Date(entry.date).valueOf())
-  ) {
-    return [];
-  }
-
-  const releaseSection: ReleaseNoteSection = {
-    date: entry.date,
-    description: entry.body,
-    version: entry.version,
-  };
-
-  if (downloadableVersions.has(entry.version)) {
-    releaseSection.downloadURL = `/download?version=${encodeURIComponent(entry.version)}`;
-  }
-
-  return [releaseSection];
-});---
 
 {
   releaseSections.length ? (
@@ -100,7 +57,7 @@ const releaseSections = releaseNotes.flatMap((entry: ReleaseNotesFileEntry) => {
           <div
             class="release-notes__entries"
             set:html={String(
-              marked.parse(section.description, {
+              marked.parse(section.body, {
                 renderer: releaseNotesRenderer,
               }),
             )}

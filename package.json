@@ -7,8 +7,8 @@
     "build": "astro build",
     "preview": "npm run build && astro preview",
     "deploy": "npm run build && wrangler deploy",
-    "upload-release": "node scripts/upload-release.mjs",
-    "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"scripts/**/*.mjs\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\"",
+    "upload-release": "sparkle-releases upload ~/Developer/finbar-releases && npm run deploy",
+    "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\"",
     "types": "wrangler types"
   },
   "dependencies": {
@@ -17,8 +17,8 @@
     "@astrojs/mdx": "^8.1.6",
     "@fontsource-variable/inter": "^5.2.8",
     "@radix-ui/colors": "^3.0.0",
+    "@roeybiran/sparkle-releases": "file:../sparkle-releases",
     "astro": "^7.4.14",
-    "fast-xml-parser": "^5.7.2",
     "gsap": "^3.15.0",
     "lightningcss": "^1.32.0",
     "marked": "^17.0.5",
