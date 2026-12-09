@@ -12,9 +12,9 @@ Workers, with the `finbar-releases` R2 bucket bound as `RELEASES`.
 ## Develop
 
 ```sh
-npm run dev       # dev server; reads the real bucket (needs `wrangler login`)
+npm run dev       # dev server; reads the real bucket (needs `npx cf auth login`)
 npm run preview   # build, then run it locally on workerd
-npm run types     # regenerate worker-configuration.d.ts after editing wrangler.jsonc
+npm run types     # regenerate .cloudflare/types after editing cloudflare.config.ts
 ```
 
 ## Deploy
