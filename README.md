@@ -29,7 +29,6 @@ release as soon as the appcast is uploaded.
 
 Writing `appcast.xml` to the bucket also rebuilds this site, so the home page
 and the release notes show the new version a few minutes later. The bucket
-sends a message to the `finbar-releases-changed` queue, and the
-`finbar-release-rebuild` Worker in [`release-rebuild/`](release-rebuild/) starts a
-Workers Build through this site's deploy hook. Workers Builds deploys that
-Worker from this repo too, on pushes that change `release-rebuild/`.
+sends a message to the `finbar-releases-changed` queue, and the site's own Worker
+([`src/worker.ts`](src/worker.ts)) starts a Workers Build through the site's
+deploy hook, which is in the Worker's `DEPLOY_HOOK_URL` secret.

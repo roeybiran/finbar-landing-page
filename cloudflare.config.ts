@@ -1,17 +1,30 @@
-import { bindings, defineConfig } from "cf/config";
+import { bindings, defineConfig, triggers } from "cf/config";
 
 export default defineConfig({
 	worker: {
 		name: "finbar-landing-page",
 		compatibilityDate: "2026-12-01",
-		entrypoint: "@astrojs/cloudflare/entrypoints/server",
+		// Astro's handler plus the queue handler that rebuilds the site; see src/worker.ts.
+		entrypoint: "src/worker.ts",
 		observability: {
 			enabled: true,
 		},
 		domains: [
 			"www.finbarapp.com",
 		],
+		triggers: [
+			// The finbar-releases bucket sends a message here whenever appcast.xml is written.
+			triggers.queue({
+				name: "finbar-releases-changed",
+				maxBatchTimeout: 30,
+				maxRetries: 5,
+				retryDelay: 60,
+			}),
+		],
 		env: {
+			// This site's Workers Builds deploy hook URL. Anyone with it can start builds, so it's a
+			// secret, set in the dashboard (Workers & Pages → finbar-landing-page → Settings).
+			DEPLOY_HOOK_URL: bindings.secret(),
 			RELEASES: bindings.r2({
 				name: "finbar-releases",
 				dev: {
