@@ -19,6 +19,8 @@ npm run types     # regenerate .cloudflare/types after editing cloudflare.config
 
 ## Deploy
 
+Cloudflare Workers Builds deploys every push to `main`, and a preview for other branches. To deploy from this Mac:
+
 ```sh
 npm run deploy
 ```
