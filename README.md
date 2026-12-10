@@ -27,14 +27,13 @@ npm run deploy
 
 ## Publish a release
 
-After `Scripts/release.sh` in the Finbar repo has written the release to
-`~/Developer/finbar-releases`:
+Run `Scripts/release.sh` in the Finbar repo. It uploads the release to the
+`finbar-releases` bucket, with `appcast.xml` last. Apps and Homebrew see the
+release as soon as the appcast is uploaded.
 
-```sh
-npm run upload-release
-npx sparkle-releases upload ~/Developer/finbar-releases --dry-run   # preview
-```
-
-It uploads the new DMG, deltas and release notes, then `release-notes.json` and
-`appcast.xml`, then redeploys so the pages show the new release. Apps and
-Homebrew see it as soon as the appcast is uploaded.
+Writing `appcast.xml` to the bucket also rebuilds this site, so the home page
+and the release notes show the new version a few minutes later. The bucket
+sends a message to the `finbar-releases-changed` queue, and the
+`finbar-release-rebuild` Worker in [`release-rebuild/`](release-rebuild/) starts a
+Workers Build through this site's deploy hook. Workers Builds deploys that
+Worker from this repo too, on pushes that change `release-rebuild/`.

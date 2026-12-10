@@ -7,7 +7,6 @@
     "build": "cf build",
     "preview": "npm run build && astro preview",
     "deploy": "npm run build && cf deploy --prebuilt",
-    "upload-release": "sparkle-releases upload ~/Developer/finbar-releases && npm run deploy",
     "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\"",
     "types": "cf workers types"
   },

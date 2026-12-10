@@ -49,9 +49,8 @@ export default defineConfig({
   // Serves /appcast.xml, /*.dmg, /*.delta and /download from the R2 bucket
   // bound as RELEASES.
   integrations: [mdx(), sparkleReleases()],
-  // Pages are prerendered unless they opt out with `prerender = false`; the
-  // ones that show release data, and the release file routes, read R2 on
-  // each request.
+  // Pages are prerendered, so they read release data from R2 at build time.
+  // Only the release file routes above read R2 on each request.
   adapter: cloudflare({ imageService: "compile" }),
   session: false,
 });
