@@ -9,6 +9,8 @@ export default {
 
 	// One build reads the bucket's current state, so a batch of any size needs one call.
 	async queue(batch, env) {
+		// Previews have no queue or secret (see cloudflare.config.ts), so this only runs on the live site.
+		if (!env.DEPLOY_HOOK_URL) throw new Error("DEPLOY_HOOK_URL is not set");
 		const response = await fetch(env.DEPLOY_HOOK_URL, { method: "POST" });
 		if (!response.ok) {
 			// Throwing leaves the messages unacknowledged, so the queue retries them.

@@ -1,6 +1,8 @@
 import { bindings, defineConfig, triggers } from "cf/config";
 
-export default defineConfig({
+// Previews can't have triggers, and don't need to rebuild the site, so they leave out the queue
+// consumer and its deploy hook secret.
+export default defineConfig(({ isPreview }) => ({
 	worker: {
 		name: "finbar-landing-page",
 		compatibilityDate: "2026-12-01",
@@ -12,7 +14,7 @@ export default defineConfig({
 		domains: [
 			"www.finbarapp.com",
 		],
-		triggers: [
+		triggers: isPreview ? [] : [
 			// The finbar-releases bucket sends a message here whenever appcast.xml is written.
 			triggers.queue({
 				name: "finbar-releases-changed",
@@ -24,7 +26,7 @@ export default defineConfig({
 		env: {
 			// This site's Workers Builds deploy hook URL. Anyone with it can start builds, so it's a
 			// secret, set in the dashboard (Workers & Pages → finbar-landing-page → Settings).
-			DEPLOY_HOOK_URL: bindings.secret(),
+			DEPLOY_HOOK_URL: isPreview ? undefined : bindings.secret(),
 			RELEASES: bindings.r2({
 				name: "finbar-releases",
 				dev: {
@@ -33,4 +35,4 @@ export default defineConfig({
 			}),
 		},
 	},
-});
+}));
