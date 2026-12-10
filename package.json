@@ -6,7 +6,6 @@
     "dev": "astro dev",
     "build": "cf build",
     "preview": "npm run build && astro preview",
-    "deploy": "npm run build && cf deploy --prebuilt",
     "lint": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\"",
     "types": "cf workers types"
   },
