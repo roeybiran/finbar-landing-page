@@ -1,0 +1,302 @@
+---
+// Vector recreation of Finbar's search panel listing user scripts.
+// Colors follow the system appearance.
+
+const rows = [
+  { label: "Close Tabs to the Left", key: "1", selected: true },
+  { label: "Close Tabs to the Right", key: "2" },
+  { label: "Open as Private Tab", key: "3" },
+];
+
+const rowCenter = (index: number) => 209 + index * 56;
+const bolt = "M4.8 -13 -7.6 2h7.6L-3.2 13 8.8 -2.1H1.3z";
+---
+
+<svg
+  class="scripts-art"
+  viewBox="0 0 1440 433"
+  overflow="visible"
+  role="img"
+  aria-label="Finbar listing three Safari scripts: Close Tabs to the Left, Close Tabs to the Right and Open as Private Tab"
+>
+  <defs>
+    <filter id="scripts-art-shadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow class="scripts-art__shadow" dx="0" dy="8" stdDeviation="10" />
+    </filter>
+    <linearGradient id="scripts-art-safari" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fd0ff" />
+      <stop offset="1" stop-color="#0a5fe8" />
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#scripts-art-shadow)">
+    <rect class="scripts-art__panel" x="1" y="1" width="1438" height="431" rx="30" />
+  </g>
+
+  <!-- Search field row -->
+  <g transform="translate(63 52)">
+    <rect class="scripts-art__app-tile" x="-24" y="-24" width="48" height="48" rx="11" />
+    <circle r="19" fill="url(#scripts-art-safari)" />
+    <circle r="19" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="1 3.5" opacity="0.9" />
+    <g transform="rotate(45)">
+      <path d="M0 -15 4 0H-4z" fill="#ff3b30" />
+      <path d="M0 15 4 0H-4z" fill="#fff" />
+    </g>
+  </g>
+  <rect x="116" y="35" width="3" height="34" rx="1.5" class="scripts-art__accent" />
+  <text class="scripts-art__placeholder" x="124" y="62">Search</text>
+
+  <g transform="translate(1166 28)">
+    <rect class="scripts-art__segment" width="132" height="48" rx="9" />
+    <path class="scripts-art__segment-on" d="M9 0h57v48H9a9 9 0 0 1-9-9V9a9 9 0 0 1 9-9z" />
+    <g class="scripts-art__segment-icon scripts-art__segment-icon--on" transform="translate(33 24)">
+      <path d="M-8 -8h22M-8 0h22M-8 8h22" />
+      <circle cx="-15" cy="-8" r="1.8" />
+      <circle cx="-15" cy="0" r="1.8" />
+      <circle cx="-15" cy="8" r="1.8" />
+    </g>
+    <g class="scripts-art__segment-icon" transform="translate(99 24)">
+      <path d="M-10 -8h24M-4 0h18M2 8h12" />
+      <circle cx="-16" cy="-8" r="1.8" />
+      <circle cx="-10" cy="0" r="1.8" />
+      <circle cx="-4" cy="8" r="1.8" />
+    </g>
+  </g>
+
+  <g class="scripts-art__more" transform="translate(1349 52)">
+    <circle r="18.5" />
+    <circle cx="-8" r="2.2" class="scripts-art__more-dot" />
+    <circle r="2.2" class="scripts-art__more-dot" />
+    <circle cx="8" r="2.2" class="scripts-art__more-dot" />
+    <path d="M40 -3 46 3 52 -3" />
+  </g>
+
+  <line class="scripts-art__separator" x1="1" y1="101" x2="1439" y2="101" />
+
+  <text class="scripts-art__section" x="38" y="173">Scripts</text>
+
+  {
+    rows.map((row, index) => {
+      const cy = rowCenter(index);
+      return (
+        <g class:list={["scripts-art__row", row.selected && "scripts-art__row--selected"]}>
+          {row.selected && (
+            <rect class="scripts-art__accent" x="18" y={cy - 28} width="1404" height="55" rx="11" />
+          )}
+          {!row.selected && (
+            <line class="scripts-art__row-line" x1="18" x2="1422" y1={cy + 26} y2={cy + 26} />
+          )}
+          <rect class="scripts-art__script-icon" x="81.3" y={cy - 17.2} width="33.4" height="33.4" rx="6" />
+          <text class="scripts-art__script-glyph" x="99" y={cy + 8.5} text-anchor="middle">
+            {"{}"}
+          </text>
+          <text class="scripts-art__row-text" x="176" y={cy + 9}>
+            {row.label}
+          </text>
+          <rect class="scripts-art__badge" x="1266" y={cy - 20} width="140" height="39" rx="19.5" />
+          <path class="scripts-art__badge-text" transform={`translate(1313 ${cy - 1.5})`} d={bolt} />
+          <text class="scripts-art__badge-text" x="1328" y={cy + 9}>
+            ⌘{row.key}
+          </text>
+        </g>
+      );
+    })
+  }
+
+  <line class="scripts-art__separator" x1="1" y1="368" x2="1439" y2="368" />
+  <text class="scripts-art__footer" x="38" y="410">View  ›  Sort By › Kind</text>
+  <text class="scripts-art__footer scripts-art__footer--faint" x="1400" y="410" text-anchor="end">
+    1 Item
+  </text>
+</svg>
+
+<style>
+  .scripts-art {
+    --panel: #f7f7f7;
+    --panel-opacity: 0.84;
+    --panel-stroke: #cfcfcf;
+    --tile: #fff;
+    --separator: #b9b9bb;
+    --row-line: #c9c9c9;
+    --text: #202020;
+    --secondary: #717171;
+    --faint: #b4b4b4;
+    --segment: #eaeaea;
+    --segment-on: #0a99ff;
+    --segment-icon: #2b2b2b;
+    --accent: #0088ff;
+    --badge: #70bafb;
+    --badge-text: #1f7fea;
+    --badge-selected: #007ae5;
+    --shadow: rgb(0 0 0 / 0.16);
+    --selected-text: #d9edff;
+
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+      Helvetica, Arial, sans-serif;
+    /* AppKit renders this UI at 11-13pt: use SF's text optical size */
+    font-variation-settings: "opsz" 13;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .scripts-art {
+      --panel: #282828;
+      --panel-opacity: 0.8;
+      --panel-stroke: #505052;
+      --tile: #323232;
+      --separator: #404042;
+      --row-line: #404042;
+      --text: #e5e5e5;
+      --secondary: #aaa;
+      --faint: #b2b2b8;
+      --segment: #3f3f3f;
+      --segment-icon: #e5e5e5;
+      --accent: #0091ff;
+      --badge: #125da0;
+      --badge-text: #0091ff;
+      --badge-selected: #1a9cff;
+      --selected-text: #d9efff;
+      --shadow: rgb(0 0 0 / 0.55);
+    }
+  }
+
+  .scripts-art__shadow {
+    flood-color: var(--shadow);
+  }
+
+  .scripts-art__panel {
+    fill: var(--panel);
+    fill-opacity: var(--panel-opacity);
+    stroke: var(--panel-stroke);
+    stroke-width: 2;
+  }
+
+  .scripts-art__app-tile {
+    fill: var(--tile);
+  }
+
+  .scripts-art__accent {
+    fill: var(--accent);
+  }
+
+  .scripts-art__segment-on {
+    fill: var(--segment-on);
+  }
+
+  .scripts-art__placeholder {
+    fill: var(--faint);
+    font-size: 26px;
+    letter-spacing: -0.4px;
+  }
+
+  .scripts-art__segment {
+    fill: var(--segment);
+  }
+
+  .scripts-art__segment-icon {
+    fill: var(--segment-icon);
+    stroke: var(--segment-icon);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+
+    circle {
+      stroke: none;
+    }
+  }
+
+  .scripts-art__segment-icon--on {
+    fill: #fff;
+    stroke: #fff;
+  }
+
+  .scripts-art__more {
+    fill: none;
+    stroke: var(--secondary);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .scripts-art__more-dot {
+    fill: var(--secondary);
+    stroke: none;
+  }
+
+  .scripts-art__separator {
+    stroke: var(--separator);
+    stroke-width: 2;
+  }
+
+  .scripts-art__row-line {
+    stroke: var(--row-line);
+    stroke-width: 2;
+  }
+
+  .scripts-art__section {
+    fill: var(--secondary);
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .scripts-art__row-text {
+    fill: var(--text);
+    font-size: 26px;
+    letter-spacing: -0.2px;
+  }
+
+  .scripts-art__script-icon {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.6;
+  }
+
+  .scripts-art__script-glyph {
+    fill: var(--accent);
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 2px;
+  }
+
+  .scripts-art__badge {
+    fill: var(--badge);
+  }
+
+  .scripts-art__badge-text {
+    fill: var(--badge-text);
+    font-size: 25px;
+    font-weight: 500;
+  }
+
+  .scripts-art__row--selected {
+    .scripts-art__row-text {
+      fill: var(--selected-text);
+    }
+
+    .scripts-art__script-glyph,
+    .scripts-art__badge-text {
+      fill: #fff;
+    }
+
+    .scripts-art__script-icon {
+      stroke: #fff;
+    }
+
+    .scripts-art__badge {
+      fill: var(--badge-selected);
+    }
+  }
+
+  .scripts-art__footer {
+    fill: var(--secondary);
+    font-size: 26px;
+    letter-spacing: -0.2px;
+    white-space: pre;
+  }
+
+  .scripts-art__footer--faint {
+    fill: var(--faint);
+  }
+</style>

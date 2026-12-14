@@ -9,9 +9,10 @@ interface Props {
   url: string;
   platform: string;
   avatar?: ImageMetadata | undefined;
+  rating?: number | undefined;
 }
 
-const { text, reviewer, url, platform, avatar } = Astro.props;
+const { text, reviewer, url, platform, avatar, rating } = Astro.props;
 ---
 
 <article class="review" data-js-review>
@@ -22,10 +23,23 @@ const { text, reviewer, url, platform, avatar } = Astro.props;
     rel="noopener noreferrer"
   >
     <blockquote class="review__quote">
+      {rating && (
+        <p class="review__rating" aria-label={`${rating} out of 5 stars`}>
+          {"★".repeat(rating)}
+        </p>
+      )}
       <p class="review__text">{text}</p>
     </blockquote>
     <footer class="review__cite">
-      {avatar && <Image class="review__avatar" src={avatar} alt="" />}
+      {
+        avatar ? (
+          <Image class="review__avatar" src={avatar} alt="" />
+        ) : (
+          <span class="review__avatar review__avatar--monogram" aria-hidden="true">
+            {platform.charAt(0)}
+          </span>
+        )
+      }
       <div>
         <span class="review__reviewer">{reviewer}</span>
         <cite class="review__platform">{platform}</cite>
@@ -33,5 +47,3 @@ const { text, reviewer, url, platform, avatar } = Astro.props;
     </footer>
   </a>
 </article>
-
-<script></script>

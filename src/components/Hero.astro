@@ -3,67 +3,75 @@ import "./Hero.css";
 import type { ImageMetadata } from "astro";
 import CTAButton from "./CTAButton.astro";
 import MinimumSystemVersion from "./MinimumSystemVersion.astro";
-import { Image } from "astro:assets";
+import HeroDesktop from "./HeroDesktop.astro";
+import ThemedImage from "./ThemedImage.astro";
 
 interface Props {
-  badges?: { url: string; image: string; alt: string }[];
+  appIcon: ImageMetadata;
+  appIconDark?: ImageMetadata | undefined;
   buyLink: string;
   downloadLink: string;
-  heroImage: ImageMetadata;
+  productName: string;
   tagline: string;
+  version?: string | undefined;
 }
 
 const {
-  badges = [],
+  appIcon,
+  appIconDark,
   buyLink,
   downloadLink,
-  heroImage,
+  productName,
   tagline,
+  version,
 } = Astro.props;
 ---
 
 <header class="hero">
-  <figure class="hero-image-wrapper">
-    <Image
-      class="hero__image"
-      src={heroImage}
-      alt=""
-      loading="eager"
-      data-js-hero-image
-    />
-  </figure>
-  <div class="hero__content" data-js-hero-content="">
-    <h1 class="hero__tagline" data-js-hero-tagline="">
-      {tagline}
-    </h1>
-    <div class="hero__actions" data-js-hero-actions>
-      <CTAButton href={downloadLink} data-js-hero-action>Download</CTAButton>
-      <CTAButton
-        href={buyLink}
-        variant="secondary"
-        data-js-buy=""
-        data-js-hero-action
-        >Buy</CTAButton
-      >
+  <div class="hero__stage" data-js-hero-content>
+    <div class="hero__icon-wrap" data-js-hero-technicals>
+      <ThemedImage
+        class="hero__icon"
+        src={appIcon}
+        darkSrc={appIconDark}
+        alt=""
+        width={256}
+        height={256}
+        loading="eager"
+      />
+      {version && (
+        <span class="hero__version" aria-label={`Version ${version}`}>
+          <span>v{version}</span>
+        </span>
+      )}
     </div>
-    <div class="hero__technicals" data-js-hero-technicals>
-      <small class="hero__purchase-policy">
-        One-time purchase, for 2 Macs.
-        <MinimumSystemVersion />
+
+    <div class="hero__titles">
+      <p class="hero__wordmark" aria-hidden="true">{productName}</p>
+      <h1 class="hero__tagline" data-js-hero-tagline>
+        {tagline}
+      </h1>
+      <div class="hero__actions" data-js-hero-actions>
+        <CTAButton href={downloadLink} detail="Free trial" data-js-hero-action>
+          Download
+        </CTAButton>
+        <CTAButton
+          href={buyLink}
+          variant="secondary"
+          detail="One-time purchase"
+          data-js-buy=""
+          data-js-hero-action
+        >
+          Buy Now
+        </CTAButton>
+      </div>
+      <small class="hero__purchase-policy" data-js-hero-action>
+        Licensed for 2 Macs.<MinimumSystemVersion />
       </small>
-      {
-        badges.length > 0 && (
-          <ul class="hero__badges" role="list">
-            {badges.map((badge) => (
-              <li>
-                <a href={badge.url}>
-                  <img src={badge.image} height="58" alt={badge.alt} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
     </div>
+  </div>
+
+  <div class="hero-image-wrapper">
+    <HeroDesktop />
   </div>
 </header>

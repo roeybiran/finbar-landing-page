@@ -5,16 +5,15 @@ import CTAButton from "../components/CTAButton.astro";
 import DynamicImageContainer from "../components/DynamicImageContainer.astro";
 import ExtraFeature from "../components/ExtraFeature.astro";
 import Hero from "../components/Hero.astro";
-import HomeAnimations from "../components/HomeAnimations.astro";
 import Review from "../components/Review.astro";
 import { Image } from "astro:assets";
-import Splash from "../components/Splash.astro";
 import ThemeMarquee from "../components/ThemeMarquee.astro";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry } from "../utils/getAppDocumentEntry";
 import { getAppEntry } from "../utils/getAppEntry";
 import { renderMarkdown } from "../utils/renderMarkdown";
+import { getLatestRelease } from "@roeybiran/sparkle-releases/data";
 
 const appEntry = await getAppEntry();
 const overviewEntry = await getAppDocumentEntry(appEntry.data.overview);
@@ -23,6 +22,7 @@ const { Content } = await render(overviewEntry);
 
 const buyLink = "/purchase";
 const downloadLink = "/download";
+const latestRelease = await getLatestRelease();
 const introHTML = await renderMarkdown(app.intro);
 const extraFeatures = await Promise.all(
   (app.extraFeatures ?? []).map(async (feature) => ({
@@ -34,14 +34,16 @@ const extraFeatures = await Promise.all(
 
 <SiteLayout mainClass={["home", "home--landing"]}>
   <Hero
+    productName={app.name}
+    appIcon={app.appIcon}
+    appIconDark={app.appIconDark}
+    version={latestRelease.version}
     tagline={app.tagline}
-    heroImage={app.heroImage}
     downloadLink={downloadLink}
     buyLink={buyLink}
-    badges={app.badges}
   />
 
-  <div class="page__content">
+  <div class="page__content | sheet">
     <section class="section intro" data-js-animate set:html={introHTML} />
 
     {
@@ -71,7 +73,7 @@ const extraFeatures = await Promise.all(
       extraFeatures.length > 0 && (
         <section class="section extra-features">
           <header class="extra-features__header">
-            <h2 class="extra-features__title sr-only">Even More</h2>
+            <h2 class="extra-features__title">And there’s more…</h2>
           </header>
           <div class="extra-features__content" data-js-animate>
             {extraFeatures.map((feature) => (
@@ -90,6 +92,7 @@ const extraFeatures = await Promise.all(
       <div data-js-footer-icon>
         <DynamicImageContainer
           image={app.appIcon}
+          darkImage={app.appIconDark}
           class="footer-cta__icon"
           alt=""
         />
@@ -98,11 +101,11 @@ const extraFeatures = await Promise.all(
         {app.footerSlogan}
       </p>
       <div class="footer-cta__actions" data-js-footer-actions>
-        <CTAButton href={downloadLink}>Try Now</CTAButton>
+        <CTAButton href={downloadLink} detail="Free trial">Download</CTAButton>
+        <CTAButton href={buyLink} variant="secondary" detail="One-time purchase">
+          Buy Now
+        </CTAButton>
       </div>
     </section>
   </div>
-
-  <Splash image={app.appIcon} />
-  <HomeAnimations />
 </SiteLayout>

@@ -1,12 +1,34 @@
+/* Aqua-era glossy pill button */
 .cta-button {
-  font-size: var(--font-size-fluid-1);
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  min-inline-size: 9.5rem;
+  padding: 0.55em 1.6em;
+  border: 1px solid #1553a8;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      to bottom,
+      #8cc4ff 0%,
+      #4b98f2 48%,
+      #2a7be4 52%,
+      #3d8ff2 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 2px rgb(255 255 255 / 0.25),
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 3px 8px rgb(31 99 200 / 0.25);
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: bold;
+  line-height: 1.2;
   white-space: nowrap;
-  padding: var(--size-1) var(--space);
-  border: var(--border);
-  border-radius: var(--radius-round);
-  border-color: var(--apl-blue);
-  background: var(--apl-blue);
   text-decoration: none;
+  text-shadow: 0 -1px 0 rgb(0 40 110 / 0.45);
+  transition: filter 0.15s ease;
 }
 
 .cta-button,
@@ -16,18 +38,95 @@
 
 .cta-button:hover {
   text-decoration: none;
-  background-color: var(--apl-blue-hover);
+  filter: brightness(1.06) saturate(1.05);
 }
 
+.cta-button:active {
+  background: linear-gradient(
+    to bottom,
+    #2a6fcc 0%,
+    #3a86e6 50%,
+    #5aa4f8 100%
+  );
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.3),
+    0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.cta-button:focus-visible {
+  outline: 3px solid rgb(90 160 255 / 0.6);
+  outline-offset: 2px;
+}
+
+.cta-button__detail {
+  font-size: 0.72rem;
+  font-weight: normal;
+  opacity: 0.88;
+}
+
+/* Graphite / secondary */
 .cta-button--secondary {
-  background: transparent;
+  border-color: #9a9ea4;
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #f1f2f4 48%,
+    #e2e4e7 52%,
+    #f3f4f6 100%
+  );
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 3px 8px rgb(0 0 0 / 0.08);
+  text-shadow: var(--emboss);
 }
 
 .cta-button--secondary,
 .cta-button--secondary:visited {
-  color: var(--apl-blue);
+  color: #33373b;
 }
 
-.cta-button--secondary:hover {
-  background-color: var(--blue-3);
+.cta-button--secondary:active {
+  background: linear-gradient(to bottom, #cfd2d6, #e6e8eb);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.2),
+    0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  .cta-button {
+    border-color: #0d3d80;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -1px 2px rgb(255 255 255 / 0.2),
+      0 1px 2px rgb(0 0 0 / 0.6),
+      0 3px 10px rgb(31 99 200 / 0.3);
+  }
+
+  .cta-button--secondary {
+    border-color: #17181b;
+    background: linear-gradient(
+      to bottom,
+      #64686e 0%,
+      #4a4d52 48%,
+      #3c3f44 52%,
+      #4a4e53 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 1px 2px rgb(0 0 0 / 0.6),
+      0 3px 8px rgb(0 0 0 / 0.3);
+  }
+
+  .cta-button--secondary,
+  .cta-button--secondary:visited {
+    color: #f1f2f4;
+  }
+
+  .cta-button--secondary:active {
+    background: linear-gradient(to bottom, #2f3236, #44474c);
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.5),
+      0 1px 0 rgb(255 255 255 / 0.06);
+  }
 }

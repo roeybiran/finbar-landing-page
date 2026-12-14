@@ -1,0 +1,430 @@
+---
+// Vector recreation of Finbar's rule editor sheet. Colors follow the
+// system appearance, so it matches the page in light and dark mode.
+
+type Popup = { kind: "popup"; x: number; w: number; label: string };
+type Field = { kind: "field"; x: number; w: number; label: string };
+type Text = { kind: "text"; x: number; label: string };
+type Part = Popup | Field | Text;
+type Row = { parts: Part[]; minus: boolean };
+
+const rows: Row[] = [
+  {
+    parts: [
+      { kind: "popup", x: 158, w: 147, label: "Any" },
+      { kind: "text", x: 322, label: "of the following are true" },
+    ],
+    minus: false,
+  },
+  {
+    parts: [
+      { kind: "popup", x: 218, w: 388, label: "Menu Item’s title" },
+      { kind: "popup", x: 618, w: 137, label: "is" },
+      { kind: "field", x: 766, w: 322, label: "Apple" },
+    ],
+    minus: true,
+  },
+  {
+    parts: [
+      { kind: "popup", x: 218, w: 238, label: "All" },
+      { kind: "text", x: 472, label: "of the following are true" },
+    ],
+    minus: true,
+  },
+  {
+    parts: [
+      { kind: "popup", x: 278, w: 392, label: "Application’s bundle identifier" },
+      { kind: "popup", x: 682, w: 97, label: "is" },
+      { kind: "field", x: 790, w: 298, label: "com.apple.Safari" },
+    ],
+    minus: true,
+  },
+  {
+    parts: [
+      { kind: "popup", x: 278, w: 328, label: "Menu Item’s title" },
+      { kind: "popup", x: 618, w: 137, label: "is" },
+      { kind: "field", x: 766, w: 322, label: "History" },
+    ],
+    minus: true,
+  },
+  {
+    parts: [
+      { kind: "popup", x: 278, w: 328, label: "Menu Item’s title" },
+      { kind: "popup", x: 618, w: 137, label: "is" },
+      { kind: "field", x: 766, w: 322, label: "Bookmarks" },
+    ],
+    minus: true,
+  },
+];
+
+// Outline gear (SF Symbols "gearshape" style): 8 rounded teeth.
+const gear = (() => {
+  const teeth = 8, rOut = 19, rIn = 14.5, points: string[] = [];
+  for (let i = 0; i < teeth; i++) {
+    const a = (i / teeth) * Math.PI * 2;
+    const step = (Math.PI * 2) / teeth;
+    for (const [da, r] of [[-0.3, rIn], [-0.17, rOut], [0.17, rOut], [0.3, rIn]] as const) {
+      const t = a + da * step * 1.6;
+      points.push(`${(Math.cos(t) * r).toFixed(2)} ${(Math.sin(t) * r).toFixed(2)}`);
+    }
+  }
+  return `M${points.join("L")}Z`;
+})();
+
+const rowCenter = (index: number) => 462 + index * 64;
+
+const tabs = [
+  { x: 447, label: "General" },
+  { x: 579, label: "Appearance" },
+  { x: 711, label: "Rules", selected: true },
+  { x: 823, label: "Scripts" },
+  { x: 935, label: "License" },
+];
+---
+
+<svg
+  class="rules-art"
+  viewBox="0 0 1384 1290"
+  role="img"
+  aria-label="Finbar’s rule editor, excluding Safari’s History and Bookmarks menus from search"
+>
+  <defs>
+    <filter id="rules-art-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow class="rules-art__shadow" dx="0" dy="18" stdDeviation="26" />
+    </filter>
+    <filter id="rules-art-shadow-back" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow class="rules-art__shadow" dx="0" dy="8" stdDeviation="14" />
+    </filter>
+  </defs>
+
+  <!-- Settings window behind the sheet -->
+  <g filter="url(#rules-art-shadow-back)">
+    <rect class="rules-art__back" x="212" y="75" width="960" height="430" rx="40" />
+  </g>
+  <g class="rules-art__dots">
+    <circle cx="244" cy="107" r="13" />
+    <circle cx="290" cy="107" r="13" />
+    <circle cx="336" cy="107" r="13" />
+  </g>
+  <text class="rules-art__window-title" x="692" y="116" text-anchor="middle">Rules</text>
+  <rect class="rules-art__tab-selected" x="658" y="140" width="108" height="96" rx="12" />
+  {
+    tabs.map((tab) => (
+      <g
+        class:list={["rules-art__tab", tab.selected && "rules-art__tab--selected"]}
+        transform={`translate(${tab.x} 172)`}
+      >
+        {tab.label === "General" && (
+          <g>
+            <path d={gear} />
+            <circle r="6" />
+          </g>
+        )}
+        {tab.label === "Appearance" && (
+          <g>
+            <path d="M2 -17c12 0 21 7 21 15 0 6-5 8-10 7-4-1-6 1-6 4 0 4 4 6 0 8-3 1-6 1-8 1-12 0-21-7-21-17S-10-17 2-17z" />
+            <circle cx="-10" cy="-3" r="2.6" class="rules-art__fill" />
+            <circle cx="-3" cy="-10" r="2.6" class="rules-art__fill" />
+            <circle cx="7" cy="-9" r="2.6" class="rules-art__fill" />
+            <circle cx="-9" cy="7" r="2.6" class="rules-art__fill" />
+          </g>
+        )}
+        {tab.label === "Rules" && (
+          <g>
+            <path d="M-12 -18h22a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6h-22M-12 -18a6 6 0 0 0-6 6v4h6M-12 -18v38a6 6 0 0 0 12 0v-2h16" />
+            <path d="M-4 -8h14M-4 0h14M-4 8h8" />
+          </g>
+        )}
+        {tab.label === "Scripts" && (
+          <g>
+            <path d="M-8 -19c-6 0-7 3-7 8v5c0 4-2 6-5 6 3 0 5 2 5 6v5c0 5 1 8 7 8M8 -19c6 0 7 3 7 8v5c0 4 2 6 5 6-3 0-5 2-5 6v5c0 5-1 8-7 8" />
+          </g>
+        )}
+        {tab.label === "License" && (
+          <g>
+            <rect x="-15" y="-20" width="30" height="40" rx="5" />
+            <circle cx="0" cy="-7" r="6" />
+            <path d="M-8 7h16M-8 13h10" />
+          </g>
+        )}
+        <text y="48" text-anchor="middle">{tab.label}</text>
+      </g>
+    ))
+  }
+
+  <!-- The sheet -->
+  <g filter="url(#rules-art-shadow)">
+    <rect class="rules-art__sheet" x="112" y="252" width="1160" height="890" rx="48" />
+  </g>
+
+  <text class="rules-art__label" x="145" y="318">Rule Description</text>
+  <rect class="rules-art__focus" x="356" y="283" width="887" height="52" rx="14" />
+  <rect class="rules-art__field" x="359" y="286" width="881" height="46" rx="11" />
+  <rect class="rules-art__selection" x="368" y="294" width="76" height="31" rx="2" />
+  <text class="rules-art__label" x="372" y="318">Rule 1</text>
+
+  <line class="rules-art__separator" x1="145" y1="356.5" x2="1240" y2="356.5" />
+
+  <text class="rules-art__label" x="145" y="408">
+    Exclude a menu item (and any menu items contained inside) from search, if:
+  </text>
+
+  <rect class="rules-art__box" x="145.5" y="431.5" width="1094" height="547" />
+  {
+    rows.map((_, index) =>
+      index > 0 ? (
+        <line
+          class="rules-art__box-line"
+          x1="146"
+          x2="1239"
+          y1={rowCenter(index) - 32 + 0.5}
+          y2={rowCenter(index) - 32 + 0.5}
+        />
+      ) : null,
+    )
+  }
+  <line class="rules-art__box-line" x1="146" x2="1239" y1="813.5" y2="813.5" />
+
+  {
+    rows.map((row, index) => {
+      const cy = rowCenter(index);
+      const top = cy - 20;
+      return (
+        <g>
+          {row.parts.map((part) =>
+            part.kind === "popup" ? (
+              <g>
+                <rect class="rules-art__control" x={part.x} y={top} width={part.w} height="40" rx="9" />
+                <text class="rules-art__control-text" x={part.x + 20} y={cy + 8}>
+                  {part.label}
+                </text>
+                <path
+                  class="rules-art__stroke"
+                  transform={`translate(${part.x + part.w - 23} ${cy})`}
+                  d="M-6 -3 0 -9 6 -3M-6 3 0 9 6 3"
+                />
+              </g>
+            ) : part.kind === "field" ? (
+              <g>
+                <rect class="rules-art__field rules-art__field--small" x={part.x} y={top} width={part.w} height="40" rx="7" />
+                <text class="rules-art__control-text" x={part.x + 14} y={cy + 8}>
+                  {part.label}
+                </text>
+              </g>
+            ) : (
+              <text class="rules-art__control-text" x={part.x} y={cy + 7}>
+                {part.label}
+              </text>
+            ),
+          )}
+          {row.minus && (
+            <g>
+              <rect class="rules-art__control" x="1092" y={top} width="62" height="40" rx="9" />
+              <path class="rules-art__stroke" d={`M1113 ${cy}h20`} />
+            </g>
+          )}
+          <rect class="rules-art__control" x="1158" y={top} width="62" height="40" rx="9" />
+          <path class="rules-art__stroke" d={`M1179 ${cy}h20M1189 ${cy - 10}v20`} />
+        </g>
+      );
+    })
+  }
+
+  <line class="rules-art__separator" x1="113" y1="1013.5" x2="1271" y2="1013.5" />
+
+  <rect class="rules-art__button" x="952" y="1054" width="131" height="48" rx="11" />
+  <text class="rules-art__label" x="1017.5" y="1087" text-anchor="middle">Cancel</text>
+  <rect class="rules-art__accent" x="1100" y="1054" width="132" height="48" rx="11" />
+  <text class="rules-art__label rules-art__label--on-accent" x="1166" y="1087" text-anchor="middle">OK</text>
+</svg>
+
+<style>
+  .rules-art {
+    --back: #ccc;
+    --dots: #dcdcdc;
+    --title: #838383;
+    --tab: #afafaf;
+    --tab-label: #afafaf;
+    --tab-selected: #9daec9;
+    --tab-selected-bg: #d2d2d2;
+    --sheet: #fff;
+    --sheet-stroke: rgb(0 0 0 / 0.16);
+    --text: #232323;
+    --control-text: #484848;
+    --control: #ebebeb;
+    --button: #ececec;
+    --field: #fff;
+    --field-stroke: #dadada;
+    --box-stroke: #e7e7e7;
+    --separator: #e7e7e7;
+    --focus: #87aef6;
+    --selection: #b1d4f4;
+    --accent: #007aff;
+    --shadow: rgb(0 0 0 / 0.28);
+
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-inline-size: 38rem;
+    margin-inline: auto;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+      Helvetica, Arial, sans-serif;
+    /* AppKit renders this UI at 11-13pt: use SF's text optical size */
+    font-variation-settings: "opsz" 13;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .rules-art {
+      --back: #181818;
+      --dots: #414141;
+      --title: #4b4b4b;
+      --tab: #2f2f2f;
+      --tab-label: #2f2f2f;
+      --tab-selected: #1a2c47;
+      --tab-selected-bg: #1f1f1f;
+      --sheet: #1e1e1e;
+      --sheet-stroke: rgb(255 255 255 / 0.2);
+      --text: #e1e1e1;
+      --control-text: #e9eae9;
+      --control: #383838;
+      --button: #2f2f2f;
+      --field: #1e1e1e;
+      --field-stroke: #343434;
+      --box-stroke: #343434;
+      --separator: #343434;
+      --focus: #2b6994;
+      --selection: #42668d;
+      --shadow: rgb(0 0 0 / 0.7);
+    }
+  }
+
+  .rules-art__shadow {
+    flood-color: var(--shadow);
+  }
+
+  .rules-art__back {
+    fill: var(--back);
+  }
+
+  .rules-art__dots {
+    fill: var(--dots);
+  }
+
+  .rules-art__window-title {
+    fill: var(--title);
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .rules-art__tab-selected {
+    fill: var(--tab-selected-bg);
+  }
+
+  .rules-art__tab {
+    fill: none;
+    stroke: var(--tab);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    text {
+      fill: var(--tab-label);
+      stroke: none;
+      font-size: 22px;
+    }
+
+    .rules-art__fill {
+      fill: var(--tab);
+      stroke: none;
+    }
+
+    .rules-art__gear-teeth {
+      stroke-width: 7;
+      stroke-dasharray: 5.4 3.5;
+    }
+  }
+
+  .rules-art__tab--selected {
+    stroke: var(--tab-selected);
+
+    text {
+      fill: var(--tab-selected);
+    }
+  }
+
+  .rules-art__sheet {
+    fill: var(--sheet);
+    stroke: var(--sheet-stroke);
+    stroke-width: 1.5;
+  }
+
+  .rules-art__label {
+    fill: var(--text);
+    font-size: 26px;
+    letter-spacing: -0.4px;
+  }
+
+  .rules-art__label--on-accent {
+    fill: #fff;
+  }
+
+  .rules-art__control-text {
+    fill: var(--control-text);
+    font-size: 23px;
+    letter-spacing: -0.2px;
+  }
+
+  .rules-art__control {
+    fill: var(--control);
+  }
+
+  .rules-art__button {
+    fill: var(--button);
+  }
+
+  .rules-art__accent {
+    fill: var(--accent);
+  }
+
+  .rules-art__field {
+    fill: var(--field);
+  }
+
+  .rules-art__field--small {
+    stroke: var(--field-stroke);
+    stroke-width: 1.5;
+  }
+
+  .rules-art__focus {
+    fill: var(--focus);
+  }
+
+  .rules-art__selection {
+    fill: var(--selection);
+  }
+
+  .rules-art__separator {
+    stroke: var(--separator);
+    stroke-width: 2;
+  }
+
+  .rules-art__box {
+    fill: var(--field);
+    stroke: var(--box-stroke);
+    stroke-width: 2;
+  }
+
+  .rules-art__box-line {
+    stroke: var(--box-stroke);
+    stroke-width: 2;
+  }
+
+  .rules-art__stroke {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

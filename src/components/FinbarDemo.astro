@@ -1,0 +1,138 @@
+---
+// Vector re-creation of a Finbar screen recording. Plays its transcribed
+// timeline while on screen; follows the system light/dark appearance.
+import "./finbar-demo/finbar-demo.css";
+import { scenes } from "./finbar-demo/scenes";
+import {
+  latest,
+  renderDefs,
+  renderFinder,
+  renderNotes,
+  renderPanel,
+  renderWallpaper,
+} from "./finbar-demo/render";
+
+interface Props {
+  scene: keyof typeof scenes;
+}
+
+const scene = scenes[Astro.props.scene]!;
+const id = `fd-${scene.id}`;
+const at = scene.poster;
+const host =
+  scene.host.kind === "notes"
+    ? renderNotes(id, scene.host, latest(scene.host.states, at))
+    : renderFinder(id, scene.host, latest(scene.host.states, at));
+const frame = latest(scene.timeline.frames, at);
+const backdrop = renderWallpaper(id, scene.wallpaper) + host;
+---
+
+<svg
+  class="finbar-demo"
+  viewBox="0 0 1080 1080"
+  role="img"
+  aria-label={scene.label}
+  data-finbar-demo={scene.id}
+>
+  <Fragment set:html={renderDefs(id)} />
+  <g id={`${id}-scene`}>
+    <Fragment set:html={renderWallpaper(id, scene.wallpaper)} />
+    <g data-host set:html={host} />
+  </g>
+  <g data-panel class:list={[frame.h && "is-hidden"]} set:html={frame.h ? "" : renderPanel(id, scene, frame, backdrop)} />
+</svg>
+
+<script>
+  import { scenes } from "./finbar-demo/scenes";
+  import {
+    latest,
+    refine,
+    renderFinder,
+    renderNotes,
+    renderPanel,
+    renderWallpaper,
+  } from "./finbar-demo/render";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const LOOP_PAUSE = 1600;
+
+  for (const svg of document.querySelectorAll<SVGSVGElement>("[data-finbar-demo]")) {
+    const scene = scenes[svg.dataset.finbarDemo!];
+    if (!scene) continue;
+    const id = `fd-${scene.id}`;
+    const hostLayer = svg.querySelector<SVGGElement>("[data-host]")!;
+    const panelLayer = svg.querySelector<SVGGElement>("[data-panel]")!;
+    const { frames } = scene.timeline;
+    const hostStates = scene.host.states;
+    const cycle = scene.timeline.duration + LOOP_PAUSE;
+
+    let shownFrame: unknown = latest(frames, scene.poster);
+    let shownHost: unknown = latest(hostStates as { t: number }[], scene.poster);
+    let caretOn = true;
+    const wallpaper = renderWallpaper(id, scene.wallpaper);
+    let backdrop = wallpaper + hostLayer.innerHTML;
+    refine(svg);
+
+    const draw = (t: number) => {
+      const host = latest(hostStates as { t: number }[], t);
+      const hostChanged = host !== shownHost;
+      if (hostChanged) {
+        shownHost = host;
+        hostLayer.innerHTML =
+          scene.host.kind === "notes"
+            ? renderNotes(id, scene.host, host as never)
+            : renderFinder(id, scene.host, host as never);
+        refine(hostLayer);
+        backdrop = wallpaper + hostLayer.innerHTML;
+      }
+      const frame = latest(frames, t);
+      const blink = Math.floor(t / 530) % 2 === 0;
+      if (frame !== shownFrame || hostChanged || blink !== caretOn) {
+        const panelChanged = frame !== shownFrame || hostChanged;
+        shownFrame = frame;
+        caretOn = blink;
+        if (frame.h) {
+          panelLayer.classList.add("is-hidden");
+        } else if (panelChanged) {
+          panelLayer.innerHTML = renderPanel(id, scene, frame, backdrop, caretOn);
+          refine(panelLayer);
+          panelLayer.classList.remove("is-hidden");
+        } else {
+          panelLayer.querySelector("[data-caret]")?.classList.toggle("fd-caret--off", !caretOn);
+        }
+      }
+    };
+
+    let frozen = false;
+    let start = 0;
+    let raf = 0;
+    const tick = (now: number) => {
+      if (!start) start = now;
+      const t = (now - start) % cycle;
+      draw(t < scene.timeline.duration ? t : scene.timeline.duration);
+      raf = requestAnimationFrame(tick);
+    };
+
+    const play = () => {
+      if (raf || frozen || reduceMotion.matches) return;
+      start = 0;
+      raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    // Lets tests and the design lab freeze a moment of the timeline.
+    (svg as SVGSVGElement & { seek?: (t: number) => void }).seek = (t: number) => {
+      frozen = true;
+      stop();
+      draw(t);
+    };
+
+    new IntersectionObserver(
+      ([entry]) => (entry?.isIntersecting ? play() : stop()),
+      { threshold: 0.35 },
+    ).observe(svg);
+  }
+</script>

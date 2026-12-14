@@ -4,9 +4,13 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { renderMarkdown } from "../utils/renderMarkdown";
 import Video from "./Video.astro";
+import FinbarDemo from "./FinbarDemo.astro";
+import type { scenes } from "./finbar-demo/scenes";
 
 type MediaItem = {
-  src: ImageMetadata | string;
+  /** Vector re-creation of a screen recording, played in place of a video. */
+  demo?: keyof typeof scenes;
+  src?: ImageMetadata | string;
   alt?: string;
   poster?: ImageMetadata | string;
   text?: string;
@@ -25,7 +29,7 @@ interface Props {
 const { body, mediaItems = [], subtitle, title } = Astro.props;
 const hasCustomMedia = Astro.slots.has("default");
 
-const isVideo = (src: ImageMetadata | string) =>
+const isVideo = (src: ImageMetadata | string | undefined) =>
   typeof src === "string" && /\.(mp4|webm|mov)(?:[?#].*)?$/i.test(src);
 
 const getImageDimension = (
@@ -33,7 +37,7 @@ const getImageDimension = (
   dimension: "width" | "height",
 ) =>
   mediaItem[dimension] ??
-  (typeof mediaItem.src === "string" ? undefined : mediaItem.src[dimension]);
+  (typeof mediaItem.src === "object" ? mediaItem.src[dimension] : undefined);
 
 const renderedMediaItems = await Promise.all(
   mediaItems.map(async (mediaItem) => ({
@@ -82,9 +86,16 @@ const subtitleHTML = subtitle ? await renderMarkdown(subtitle) : undefined;
 
             return (
               <li class="feature__media-item" data-js-feature-media-item>
-                <article class="feature__card">
+                <article
+                  class:list={[
+                    "feature__card",
+                    !isVideo(mediaItem.src) && !mediaItem.demo && "feature__card--image",
+                  ]}
+                >
                   <div class="feature__card-media">
-                    {isVideo(mediaItem.src) ? (
+                    {mediaItem.demo ? (
+                      <FinbarDemo scene={mediaItem.demo} />
+                    ) : isVideo(mediaItem.src) ? (
                       <Video
                         class="feature__card-media-element"
                         src={mediaItem.src as string}

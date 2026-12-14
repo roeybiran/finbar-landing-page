@@ -1,9 +1,6 @@
 .feature {
   display: grid;
-  place-content: center;
-  gap: var(--space);
-
-  grid-template-rows: auto 1fr;
+  gap: 1.75rem;
 
   > * {
     min-block-size: 0;
@@ -13,35 +10,52 @@
 
 .feature-texts-container {
   display: grid;
-  max-inline-size: var(--size-content-3);
+  justify-items: center;
+  gap: 0.4rem;
+  max-inline-size: 38rem;
   margin-inline: auto;
-  gap: var(--size-1);
+  text-align: center;
 }
 
-.feature-texts-container > * {
-  font-size: var(--font-size-fluid-1);
+.feature__title {
+  margin: 0;
+  max-inline-size: none;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #e9f2ff, #d3e4fb);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgb(42 116 210 / 0.25);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.feature__subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-heading);
+  text-shadow: var(--emboss);
+
+  p {
+    max-inline-size: none;
+  }
+}
+
+.feature__body {
+  color: var(--text-secondary);
 }
 
 .feature-media-container {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-}
-
-.feature__title {
-  font-weight: var(--font-weight-bold);
-  text-align: start;
-}
-
-.feature__subtitle {
-  line-height: var(--font-lineheight-1);
-  color: var(--text-primary);
-  font-weight: var(--bold);
-  font-size: var(--font-size-fluid-2);
-}
-
-.feature__body {
-  color: var(--text-secondary);
 }
 
 .feature__media {
@@ -60,23 +74,30 @@
 }
 
 .feature__media:not(.carousel) {
-  max-inline-size: var(--size-content-3);
+  max-inline-size: 36rem;
   margin-inline: auto;
+}
+
+.feature__media.carousel {
+  --carousel-item-size: 30rem;
+  padding-block: 0.5rem 2rem;
 }
 
 .feature__media-item {
   display: grid;
 }
 
-.feature__card-media-element {
-  block-size: 100%;
-  inline-size: 100%;
-  object-fit: contain;
-}
-
+/* Media framed like a glossy display panel */
 .feature__card {
   display: grid;
   grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.16),
+    0 2px 3px rgb(0 0 0 / 0.1),
+    0 14px 30px rgb(0 0 0 / 0.16);
 
   > * {
     min-block-size: 0;
@@ -84,13 +105,91 @@
   }
 }
 
+.feature__card-media {
+  position: relative;
+}
+
+/* A soft gloss across the top of the media */
+.feature__card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    165deg,
+    rgb(255 255 255 / 0.18) 0%,
+    rgb(255 255 255 / 0.05) 35%,
+    transparent 36%
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+.feature__card-media-element {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  object-fit: contain;
+}
+
+.feature__card-media .video {
+  border-radius: 0;
+}
+
+/* Caption bar, like a window’s bottom bar */
 .feature__card-body {
+  padding: 0.75rem 1rem;
+  border-block-start: 1px solid #c9ccd1;
+  background: linear-gradient(to bottom, #f6f7f8, #e8eaed);
+  box-shadow: inset 0 1px 0 #fff;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  padding: var(--space);
+  text-shadow: var(--emboss);
   text-wrap: pretty;
 }
 
 .feature__card-body strong {
   color: var(--text-primary);
-  font-weight: var(--bold);
+}
+
+/* Still images already carry their own window chrome and shadow */
+.feature__card--image {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+
+  .feature__card-media::after {
+    content: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .feature__title {
+    background: linear-gradient(to bottom, #213a5e, #182b4a);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 0 0 1px rgb(120 178 255 / 0.35);
+  }
+
+  .feature__card {
+    background: #1b1c1e;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.7),
+      0 2px 3px rgb(0 0 0 / 0.3),
+      0 14px 32px rgb(0 0 0 / 0.5);
+  }
+
+  .feature__card-media::after {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+
+  .feature__card-body {
+    border-block-start-color: #121315;
+    background: linear-gradient(to bottom, #3b3e43, #2e3034);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  }
+
+  .feature__card--image {
+    background: none;
+    box-shadow: none;
+  }
 }

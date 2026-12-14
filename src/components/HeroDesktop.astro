@@ -1,0 +1,625 @@
+---
+// The hero: a live Finbar over Notes. It plays a short search on its own
+// until the visitor clicks in and types; choosing a menu item really
+// formats the note behind it.
+import "./finbar-demo/finbar-demo.css";
+import "./HeroDesktop.css";
+import { menuBar } from "./finbar-demo/notes-menus";
+import { buildFrame, initialState, visibleRows } from "./finbar-demo/live";
+import {
+  renderDefs,
+  renderNotesChrome,
+  renderPanel,
+  renderWallpaper,
+} from "./finbar-demo/render";
+
+const state = initialState();
+const rows = visibleRows(state);
+const { scene, frame, height } = buildFrame(state, rows);
+const panel = renderPanel("hero", scene, frame, "");
+const now = new Date();
+const date = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<figure class="fh finbar-demo" data-hero-desktop>
+  <div class="fh__stage">
+    <svg
+      class="fh__wallpaper"
+      viewBox="0 0 1080 1080"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <Fragment set:html={renderDefs("fh")} />
+      <Fragment set:html={renderWallpaper("fh", { scale: 1, x: 0, y: -40 })} />
+    </svg>
+
+    <div class="fh__menubar" aria-hidden="true">
+      <svg class="fh__apple" viewBox="0 0 14 17">
+        <path
+          d="M11.6 9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.8-2.7-.8C3.200 4.200 1.900 5 1.200 6.200-.3 8.800.8 12.700 2.300 14.800c.7 1 1.500 2.200 2.600 2.100 1-.04 1.400-.7 2.700-.7 1.200 0 1.600.7 2.700.6 1.100 0 1.800-1 2.500-2.100.8-1.200 1.100-2.300 1.100-2.400 0 0-2.200-.8-2.200-3.300ZM9.600 2.900C10.200 2.200 10.600 1.200 10.500.2 9.600.3 8.600.8 8 1.500c-.5.600-1 1.600-.9 2.500 1 .1 1.900-.5 2.500-1.100Z"
+        ></path>
+      </svg>
+      <span class="fh__menu fh__menu--app" data-menu="Notes">Notes</span>
+      {
+        menuBar
+          .filter((menu) => menu.title !== "Apple" && menu.title !== "Notes")
+          .map((menu) => (
+            <span class="fh__menu" data-menu={menu.title}>
+              {menu.title}
+            </span>
+          ))
+      }
+      <span class="fh__menubar-spacer"></span>
+      <svg class="fh__status" viewBox="0 0 18 14">
+        <path d="M9 12.5 1.2 4.6a11 11 0 0 1 15.6 0Z"></path>
+      </svg>
+      <svg class="fh__status" viewBox="0 0 26 14">
+        <rect x="0.5" y="1.5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor"></rect>
+        <rect x="2.5" y="3.5" width="15" height="7" rx="2"></rect>
+        <path d="M24 5.5v3a1.6 1.6 0 0 0 0-3Z"></path>
+      </svg>
+      <span class="fh__clock">Tue 15 Dec&ensp;9:41</span>
+    </div>
+
+    <div class="fh__notes">
+      <svg class="fh__notes-chrome" viewBox="0 0 638 470" aria-hidden="true">
+        <Fragment set:html={renderNotesChrome("fh", 638, 470, "Here's to the crazy ones")} />
+      </svg>
+      <div class="fh__note" data-note>
+        <p class="fh__note-date">{date} at 9:41</p>
+        <p class="fh__p fh__p--title">Here's to the crazy ones.</p>
+        <p class="fh__p" data-note-para>
+          <span class="fh__span is-selected" data-note-span>The misfits. The rebels. The troublemakers.</span>{" "}
+          The round pegs in the square holes. The ones who see things differently.
+        </p>
+        <p class="fh__p">
+          They're not fond of rules. And they have no respect for the status quo.
+          You can quote them, disagree with them, glorify or vilify them. About
+          the only thing you can't do is ignore them. Because they change things.
+        </p>
+        <p class="fh__p">
+          They push the human race forward. And while some may see them as the
+          crazy ones, we see genius.
+        </p>
+        <p class="fh__p fh__p--sig">— Steve Jobs</p>
+      </div>
+    </div>
+
+    <div class="fh__panel" data-panel-wrap style={`--panel-h: ${height}`}>
+      <svg
+        class="fh__panel-svg"
+        viewBox={`0 0 640 ${height}`}
+        data-panel-svg
+        aria-hidden="true"
+      >
+        <Fragment set:html={renderDefs("hero")} />
+        <g data-panel set:html={panel} />
+      </svg>
+      <input
+        class="fh__input"
+        type="text"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        aria-label="Search the Notes menu bar"
+        aria-describedby="fh-help"
+        data-input
+      />
+      <p class="sr-only" aria-live="polite" data-announce></p>
+    </div>
+
+    <kbd class="fh__keycap" data-keycap aria-hidden="true"></kbd>
+  </div>
+  <figcaption class="fh__caption" id="fh-help">
+    <span class="fh__live-dot" aria-hidden="true"></span>
+    It's live. Click the panel and type: try <kbd>bold</kbd>,
+    <kbd>center</kbd> or <kbd>upper</kbd>, then press <kbd>↩</kbd>.
+  </figcaption>
+</figure>
+
+<script>
+  import { menuBar } from "./finbar-demo/notes-menus";
+  import {
+    buildFrame,
+    findEntry,
+    initialState,
+    nearestSelectable,
+    visibleRows,
+    type Entry,
+    type LiveState,
+    type VisibleRow,
+  } from "./finbar-demo/live";
+  import { FOOTER, HEADER, layoutRows, refine, renderPanel } from "./finbar-demo/render";
+
+  const root = document.querySelector<HTMLElement>("[data-hero-desktop]");
+  if (root) setup(root);
+
+  function setup(root: HTMLElement) {
+    const panelWrap = root.querySelector<HTMLElement>("[data-panel-wrap]")!;
+    const svg = root.querySelector<SVGSVGElement>("[data-panel-svg]")!;
+    const layer = root.querySelector<SVGGElement>("[data-panel]")!;
+    const input = root.querySelector<HTMLInputElement>("[data-input]")!;
+    const announce = root.querySelector<HTMLElement>("[data-announce]")!;
+    const keycap = root.querySelector<HTMLElement>("[data-keycap]")!;
+    const para = root.querySelector<HTMLElement>("[data-note-para]")!;
+    const span = root.querySelector<HTMLElement>("[data-note-span]")!;
+    const spanText = span.textContent!.trim();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let state: LiveState = initialState();
+    let rows: VisibleRow[] = [];
+    let caretOn = true;
+    let closing = false;
+
+    /* ---------------- note ---------------- */
+
+    type Note = {
+      style: string;
+      list: string;
+      align: string;
+      quote: boolean;
+      indent: number;
+      bold: boolean;
+      italic: boolean;
+      underline: boolean;
+      strike: boolean;
+      highlight: boolean;
+      size: number;
+      textCase: string;
+    };
+    const blankNote = (): Note => ({
+      style: "body",
+      list: "",
+      align: "left",
+      quote: false,
+      indent: 0,
+      bold: false,
+      italic: false,
+      underline: false,
+      strike: false,
+      highlight: false,
+      size: 0,
+      textCase: "",
+    });
+    let note = blankNote();
+    const history: Note[] = [];
+
+    const drawNote = () => {
+      para.className = `fh__p fh__p--${note.style}`;
+      para.classList.toggle("is-quote", note.quote);
+      para.style.textAlign = note.align;
+      para.style.setProperty("--indent", String(note.indent));
+      if (note.list) para.dataset.marker = note.list;
+      else delete para.dataset.marker;
+      span.className = "fh__span is-selected";
+      for (const flag of ["bold", "italic", "underline", "strike", "highlight"] as const) {
+        span.classList.toggle(`is-${flag}`, note[flag]);
+      }
+      span.style.setProperty("--size", String(note.size));
+      span.textContent =
+        note.textCase === "upper"
+          ? spanText.toUpperCase()
+          : note.textCase === "lower"
+            ? spanText.toLowerCase()
+            : note.textCase === "capitalize"
+              ? spanText.replace(/\b\w/g, (c) => c.toUpperCase())
+              : spanText;
+      para.animate(
+        [{ backgroundColor: "var(--flash)" }, { backgroundColor: "transparent" }],
+        { duration: 700, easing: "ease-out" },
+      );
+    };
+
+    const apply = (entry: Entry) => {
+      const { title, action } = entry.node;
+      if (title === "Undo") {
+        const previous = history.pop();
+        if (!previous) return;
+        note = previous;
+        drawNote();
+        return;
+      }
+      if (!action) return;
+      history.push(structuredClone(note));
+      const [kind, value = ""] = action.split(":");
+      switch (kind) {
+        case "bold":
+        case "italic":
+        case "underline":
+        case "strike":
+        case "highlight":
+          note[kind] = !note[kind];
+          break;
+        case "upper":
+        case "lower":
+        case "capitalize":
+          note.textCase = kind;
+          break;
+        case "bigger":
+          note.size = Math.min(note.size + 1, 4);
+          break;
+        case "smaller":
+          note.size = Math.max(note.size - 1, -2);
+          break;
+        case "reset":
+          Object.assign(note, { bold: false, italic: false, underline: false, strike: false, highlight: false, size: 0 });
+          break;
+        case "size":
+          note.style = value;
+          break;
+        case "list":
+          note.list = note.list === value ? "" : value;
+          break;
+        case "quote":
+          note.quote = !note.quote;
+          break;
+        case "align":
+          note.align = value;
+          break;
+        case "indent":
+          note.indent = Math.max(0, Math.min(3, note.indent + Number(value)));
+          break;
+      }
+      drawNote();
+    };
+
+    /* ---------------- panel ---------------- */
+
+    const render = () => {
+      rows = visibleRows(state);
+      if (!rows[state.selected]?.entry) {
+        state.selected = Math.max(0, nearestSelectable(rows, 0, 1));
+      }
+      const { scene, frame, height } = buildFrame(state, rows);
+      svg.setAttribute("viewBox", `0 0 640 ${height}`);
+      panelWrap.style.setProperty("--panel-h", String(height));
+      layer.innerHTML = renderPanel("hero", scene, frame, "", caretOn);
+      refine(layer);
+      const entry = rows[state.selected]?.entry;
+      announce.textContent = entry
+        ? `${entry.node.title}${entry.path.length ? `, in ${entry.path.map((p) => p.title).join(", ")}` : ""}. ${frame.fr}.`
+        : "No menu items.";
+    };
+
+    const setQuery = (query: string) => {
+      state.query = query;
+      input.value = query;
+      state.selected = 0;
+      state.scroll = 0;
+      render();
+    };
+
+    const move = (step: 1 | -1) => {
+      const next = nearestSelectable(rows, state.selected + step, step);
+      if (next !== -1) state.selected = next;
+      render();
+    };
+
+    const flashMenu = (title: string | undefined) => {
+      const menu = title && root.querySelector<HTMLElement>(`[data-menu="${CSS.escape(title)}"]`);
+      if (!menu) return;
+      menu.classList.add("is-active");
+      setTimeout(() => menu.classList.remove("is-active"), 260);
+    };
+
+    const scopeIn = (entry: Entry) => {
+      state.scope.push(entry);
+      state.query = "";
+      input.value = "";
+      state.selected = 0;
+      state.scroll = 0;
+      render();
+    };
+
+    const scopeOut = () => {
+      if (!state.scope.length) return false;
+      state.scope.pop();
+      state.selected = 0;
+      state.scroll = 0;
+      render();
+      return true;
+    };
+
+    const toggleExpanded = (entry: Entry, open?: boolean) => {
+      const node = entry.node;
+      if (!node.children) return;
+      const isOpen = state.expanded.has(node);
+      if (open ?? !isOpen) state.expanded.add(node);
+      else state.expanded.delete(node);
+      render();
+    };
+
+    const execute = (entry: Entry) => {
+      if (entry.node.disabled) {
+        panelWrap.animate(
+          [{ translate: "0" }, { translate: "-6px" }, { translate: "6px" }, { translate: "-3px" }, { translate: "0" }],
+          { duration: 260 },
+        );
+        return;
+      }
+      const token = run;
+      closing = true;
+      input.value = "";
+      panelWrap.classList.add("is-closed");
+      flashMenu(entry.path[0]?.title);
+      setTimeout(() => apply(entry), 120);
+      state.recents = [entry, ...state.recents.filter((e) => e !== entry)].slice(0, 4);
+      setTimeout(() => {
+        if (token !== run) return;
+        state.query = input.value; // keep anything typed while it was closed
+        state.scope = [];
+        state.selected = 0;
+        state.scroll = 0;
+        render();
+        panelWrap.classList.remove("is-closed");
+        closing = false;
+      }, 700);
+    };
+
+    const activate = () => {
+      const entry = rows[state.selected]?.entry;
+      if (!entry) return;
+      if (entry.node.children) {
+        if (state.outline && !state.query) toggleExpanded(entry);
+        else scopeIn(entry);
+      } else {
+        execute(entry);
+      }
+    };
+
+    const toggleOutline = (outline = !state.outline) => {
+      state.outline = outline;
+      state.selected = 0;
+      state.scroll = 0;
+      render();
+    };
+
+    /* ---------------- input ---------------- */
+
+    const handleKey = (key: string, event?: KeyboardEvent) => {
+      if (closing) return true;
+      const entry = rows[state.selected]?.entry;
+      switch (key) {
+        case "ArrowDown":
+          move(1);
+          return true;
+        case "ArrowUp":
+          move(-1);
+          return true;
+        case "Enter":
+          activate();
+          return true;
+        case "Tab":
+          if (entry?.node.children && !event?.shiftKey) {
+            scopeIn(entry);
+            return true;
+          }
+          return false;
+        case "ArrowRight":
+          if (state.outline && entry?.node.children && input.selectionStart === input.value.length) {
+            toggleExpanded(entry, true);
+            return true;
+          }
+          return false;
+        case "ArrowLeft":
+          if (state.outline && entry && input.selectionStart === 0) {
+            if (entry.node.children && state.expanded.has(entry.node)) toggleExpanded(entry, false);
+            else {
+              const parent = entry.path.at(-1);
+              const index = rows.findIndex((r) => r.entry?.node === parent);
+              if (index !== -1) state.selected = index;
+              render();
+            }
+            return true;
+          }
+          return false;
+        case "Backspace":
+          return !input.value && scopeOut();
+        case "Escape":
+          if (input.value) setQuery("");
+          else if (!scopeOut()) input.blur();
+          return true;
+      }
+      return false;
+    };
+
+    input.addEventListener("input", () => setQuery(input.value));
+    input.addEventListener("keydown", (event) => {
+      if (event.isComposing) return;
+      if (handleKey(event.key, event)) event.preventDefault();
+    });
+
+    // Clicks on the panel: toggles, scope token, clear button and rows.
+    svg.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      // The first click only brings the panel into focus.
+      const wasFocused = document.activeElement === input && !autoplaying;
+      takeOver();
+      input.focus({ preventScroll: true });
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(
+        svg.getScreenCTM()!.inverse(),
+      );
+      const { x, y } = point;
+      if (y < HEADER) {
+        if (x > 526 && x < 552) toggleOutline(false);
+        else if (x > 552 && x < 578) toggleOutline(true);
+        else if (state.scope.length && x > 61 && x < 81) scopeOut();
+        else if (state.query && x > 497 && x < 515) setQuery("");
+        return;
+      }
+      const { placed, height, rowH } = layoutRows(
+        rows.map((r) => r.row),
+        state.outline,
+        Number(panelWrap.style.getPropertyValue("--panel-h")) || 452,
+      );
+      if (y > height - FOOTER) return;
+      const hit = placed.findIndex(
+        (p) => !p.row.h && y + state.scroll >= p.y && y + state.scroll < p.y + rowH(),
+      );
+      if (hit === -1 || !rows[hit]?.entry) return;
+      state.selected = hit;
+      render();
+      if (!wasFocused) return;
+      const entry = rows[hit]!.entry!;
+      if (state.outline && entry.node.children && !state.query) {
+        // The disclosure triangle toggles; the title selects.
+        toggleExpanded(entry);
+      } else {
+        activate();
+      }
+    });
+
+    svg.addEventListener(
+      "wheel",
+      (event) => {
+        const { content, height } = layoutRows(rows.map((r) => r.row), state.outline, 452);
+        const max = Math.max(0, content + 17 - (height - HEADER - FOOTER));
+        if (!max) return;
+        event.preventDefault();
+        state.scroll = Math.max(0, Math.min(max, state.scroll + event.deltaY * 0.6));
+        const { frame, scene } = buildFrame({ ...state, selected: -1 }, rows);
+        if (rows[state.selected]?.entry) frame.sel = state.selected;
+        else delete frame.sel;
+        layer.innerHTML = renderPanel("hero", scene, frame, "", caretOn);
+        refine(layer);
+      },
+      { passive: false },
+    );
+
+    // Caret blink while the field is focused or the demo is typing.
+    setInterval(() => {
+      const active = document.activeElement === input || autoplaying;
+      caretOn = active ? !caretOn : false;
+      layer.querySelector("[data-caret]")?.classList.toggle("fd-caret--off", !caretOn);
+    }, 530);
+
+    /* ---------------- autoplay ---------------- */
+
+    let autoplaying = false;
+    let run = 0;
+    let resumeTimer = 0;
+    let visible = false;
+
+    const sleep = (ms: number, token: number) =>
+      new Promise<void>((resolve, reject) =>
+        setTimeout(() => (token === run ? resolve() : reject(new Error("stopped"))), ms),
+      );
+
+    const showKey = (label: string) => {
+      keycap.textContent = label;
+      keycap.classList.remove("is-shown");
+      void keycap.offsetWidth;
+      keycap.classList.add("is-shown");
+    };
+
+    const press = async (key: string, label: string, token: number, after = 650) => {
+      showKey(label);
+      handleKey(key);
+      await sleep(after, token);
+    };
+
+    const type = async (text: string, token: number) => {
+      for (let i = 1; i <= text.length; i++) {
+        setQuery(text.slice(0, i));
+        await sleep(95 + Math.random() * 70, token);
+      }
+    };
+
+    const script = async (token: number) => {
+      state = initialState();
+      note = blankNote();
+      history.length = 0;
+      drawNote();
+      render();
+      await sleep(1400, token);
+      // Fuzzy search: three letters are enough.
+      await type("bld", token);
+      await sleep(900, token);
+      await press("Enter", "↩", token, 1300);
+      await type("high", token);
+      await sleep(800, token);
+      await press("Enter", "↩", token, 1300);
+      // Scope into a submenu and pick from it.
+      await type("text", token);
+      await sleep(900, token);
+      await press("Tab", "⇥", token, 900);
+      await press("ArrowDown", "↓", token, 500);
+      await press("Enter", "↩", token, 1400);
+      // Browse the menu bar as an outline.
+      toggleOutline(true);
+      await sleep(900, token);
+      for (let i = 0; i < 4; i++) await press("ArrowDown", "↓", token, 260);
+      await press("ArrowRight", "→", token, 1600);
+      await press("ArrowLeft", "←", token, 600);
+      toggleOutline(false);
+      await sleep(700, token);
+      // Recents keep what you just used at the top.
+      await type("undo", token);
+      await sleep(700, token);
+      await press("Enter", "↩", token, 1300);
+      await press("Enter", "↩", token, 1300);
+      await press("Enter", "↩", token, 2200);
+    };
+
+    const startAutoplay = async () => {
+      if (autoplaying || reduceMotion.matches || !visible || document.activeElement === input) return;
+      autoplaying = true;
+      root.classList.add("is-autoplaying");
+      const token = ++run;
+      try {
+        for (;;) await script(token);
+      } catch {
+        // stopped
+      }
+    };
+
+    const stopAutoplay = () => {
+      run += 1;
+      autoplaying = false;
+      root.classList.remove("is-autoplaying");
+    };
+
+    const takeOver = () => {
+      clearTimeout(resumeTimer);
+      if (!autoplaying) return;
+      stopAutoplay();
+      closing = false;
+      panelWrap.classList.remove("is-closed");
+      state.query = "";
+      input.value = "";
+      state.scope = [];
+      state.outline = false;
+      state.selected = 0;
+      state.scroll = 0;
+      render();
+      // Start the visitor on a clean note, so what changes is theirs.
+      note = blankNote();
+      history.length = 0;
+      drawNote();
+    };
+
+    input.addEventListener("focus", () => {
+      takeOver();
+      root.classList.add("is-live");
+    });
+    input.addEventListener("blur", () => {
+      root.classList.remove("is-live");
+      clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(startAutoplay, 15000);
+    });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = Boolean(entry?.isIntersecting);
+        if (visible) startAutoplay();
+        else if (autoplaying) stopAutoplay();
+      },
+      { threshold: 0.4 },
+    ).observe(root);
+
+    // For poking at the demo from the console.
+    Object.assign(root, { finbar: { handleKey, setQuery, findEntry, menuBar, stopAutoplay } });
+    render();
+  }
+</script>

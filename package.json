@@ -17,7 +17,6 @@
     "@radix-ui/colors": "^3.0.0",
     "@roeybiran/sparkle-releases": "^0.2.0",
     "astro": "^7.4.14",
-    "gsap": "^3.15.0",
     "lightningcss": "^1.32.0",
     "marked": "^17.0.5",
     "open-props": "^1.7.23",

@@ -17,7 +17,12 @@ interface Props {
 const appEntry = await getAppEntry();
 const app = appEntry.data;
 const footerApps = [
-  { name: app.name, siteUrl: app.siteUrl, appIcon: app.appIcon },
+  {
+    name: app.name,
+    siteUrl: app.siteUrl,
+    appIcon: app.appIcon,
+    appIconDark: app.appIconDark,
+  },
   { name: "Syphon", siteUrl: "https://syphonapp.com", appIcon: syphonIcon },
 ];
 
@@ -40,11 +45,13 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
     ogImage={ogImage ?? app.ogImagePath}
     currentURL={currentURL}
     appIcon={app.appIcon}
+    appIconDark={app.appIconDark}
   />
   <body>
     <SiteHeader
       productName={app.name}
       appIcon={app.appIcon}
+      appIconDark={app.appIconDark}
     />
     <main class:list={mainClass}>
       <slot />
@@ -54,6 +61,7 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
       copyrightName={`${app.name} App`}
       productName={app.name}
       xHandle={app.xHandle}
+      badges={app.badges}
     />
   </body>
 </html>

@@ -6,28 +6,82 @@ import DynamicImageContainer from "./DynamicImageContainer.astro";
 interface Props {
   productName: string;
   appIcon: ImageMetadata;
+  appIconDark?: ImageMetadata | undefined;
 }
 
-const { productName, appIcon } = Astro.props;
+const { productName, appIcon, appIconDark } = Astro.props;
+
+// Toolbar items in the spirit of a 2010-era Mac app's unified toolbar.
+const items = [
+  {
+    href: "/help",
+    label: "Support",
+    tone: "orange",
+    glyph:
+      '<path d="M9.2 9.3a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.1.9-1.1 1.6v.6" /><circle cx="12" cy="17.3" r=".6" fill="currentColor" stroke="none" />',
+  },
+  {
+    href: "/release-notes",
+    label: "What’s New",
+    tone: "green",
+    glyph:
+      '<path d="M12 4.5l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" />',
+  },
+  {
+    href: "/download",
+    label: "Free Trial",
+    tone: "blue",
+    glyph: '<path d="M12 5v10m-4.5-4.5L12 15l4.5-4.5M6.5 19h11" />',
+  },
+  {
+    href: "/purchase",
+    label: "Buy Now",
+    tone: "purple",
+    glyph:
+      '<path d="M4.5 5.5h2l2 9.5h9l1.8-7H8" /><circle cx="10" cy="18.5" r="1" /><circle cx="16.5" cy="18.5" r="1" />',
+  },
+];
 ---
 
 <header class="site-header" data-js-site-header>
   <nav id="site-header" class="site-header__nav" aria-label="Primary">
     <div class="site-header__inner">
-      <div class="site-header__section site-header__section--leading">
-        <a class="site-header__link site-header__link--home" href="/">
-          <DynamicImageContainer
-            image={appIcon}
-            class="site-header__icon"
-          />
-          {productName}
-        </a>
-      </div>
-      <div class="site-header__section site-header__section--trailing">
-        <a class="site-header__link site-header__link--secondary" href="/help">
-          Support
-        </a>
-      </div>
+      <a class="site-header__home" href="/">
+        <DynamicImageContainer
+          image={appIcon}
+          darkImage={appIconDark}
+          class="site-header__icon"
+        />
+        <span class="site-header__name">{productName}</span>
+      </a>
+      <ul class="site-header__toolbar" role="list">
+        {
+          items.map((item) => (
+            <li>
+              <a
+                class:list={[
+                  "site-header__tool",
+                  `site-header__tool--${item.tone}`,
+                ]}
+                href={item.href}
+              >
+                <span class="site-header__glyph" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    set:html={item.glyph}
+                  />
+                </span>
+                <span class="site-header__label">{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </nav>
 </header>

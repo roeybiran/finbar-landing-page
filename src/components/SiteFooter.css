@@ -1,11 +1,17 @@
 .site-footer {
   color: var(--text-secondary);
-  background: var(--ui-bg);
-  padding-block: var(--space);
+  background:
+    var(--noise),
+    linear-gradient(to bottom, #c9cdd2, #b9bec4);
+  border-block-start: 1px solid #9ca1a8;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  padding-block: 1.5rem 1rem;
+  font-size: 0.8rem;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.55);
 }
 
 .site-footer__inner {
-  inline-size: min(100%, var(--size-xl));
+  inline-size: min(100%, 64rem);
   margin-inline: auto;
   padding-inline: var(--space);
   display: grid;
@@ -26,9 +32,11 @@
 
 .site-footer__heading {
   margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--font-size-0);
-  font-weight: var(--bold);
+  color: #4f545a;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: var(--font-lineheight-1);
 }
 
@@ -50,8 +58,8 @@
   display: inline-flex;
   align-items: center;
   min-block-size: var(--size-5);
-  color: var(--text-primary);
-  font-size: var(--font-size-0);
+  color: #2f3337;
+  font-size: 0.8rem;
   text-decoration: none;
 }
 
@@ -114,16 +122,67 @@
   align-items: center;
   gap: var(--size-2);
   padding-block-start: var(--space);
-  border-block-start: var(--border-subtle);
+  border-block-start: 1px solid rgb(0 0 0 / 0.12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+}
+
+.site-footer__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: block;
+    transition: opacity 0.15s;
+  }
+
+  a:hover {
+    opacity: 0.85;
+  }
+
+  img {
+    display: block;
+    block-size: 40px;
+    inline-size: auto;
+  }
 }
 
 .site-footer__copyright {
   color: inherit;
-  font-size: var(--font-size-0);
+  font-size: 0.72rem;
 }
 
 @media (width < 480px) {
   .site-footer__columns {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-footer {
+    background:
+      var(--noise),
+      linear-gradient(to bottom, #27292c, #1c1d20);
+    border-block-start-color: #0b0c0d;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.6);
+  }
+
+  .site-footer__heading {
+    color: #8c9198;
+  }
+
+  .site-footer__list a,
+  .site-footer__list a:visited {
+    color: #cdd1d6;
+  }
+
+  .site-footer__bottom {
+    border-block-start-color: rgb(0 0 0 / 0.5);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
   }
 }

@@ -7,8 +7,6 @@
 @import "@radix-ui/colors/plum.css";
 @import "@radix-ui/colors/yellow.css";
 @import "@radix-ui/colors/green.css";
-@import "@fontsource-variable/inter/wght.css";
-@import "@fontsource-variable/inter/wght-italic.css";
 @import url(./utils.css);
 
 /* 1 => App background
@@ -26,13 +24,43 @@
 */
 
 :root {
-  --font-ui: "Inter Variable", var(--font-system-ui);
-  --font-serif: var(--font-ui);
+  --font-ui: "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue",
+    Helvetica, Arial, sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-code:
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --font-monospace-code: var(--font-code);
-  --apl-blue: var(--blue-9);
-  --apl-blue-hover: var(--blue-10);
+  --apl-blue: #1f6fd6;
+  --apl-blue-hover: #165db8;
+
+  /* Classic Mac materials */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --linen:
+    var(--noise),
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 0.05) 0 1px,
+      rgb(0 0 0 / 0.02) 1px 2px,
+      transparent 2px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.04) 0 1px,
+      rgb(0 0 0 / 0.015) 1px 2px,
+      transparent 2px 4px
+    );
+  --linen-color: #d5d8dc;
+  --sheet-bg: #fdfdfd;
+  --sheet-radius: 10px;
+  --sheet-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.12), 0 2px 4px rgb(0 0 0 / 0.08),
+    0 12px 40px rgb(0 0 0 / 0.18);
+  --emboss: 0 1px 0 rgb(255 255 255 / 0.85);
+  --etched: 1px solid #d6d6d6;
+  --etched-highlight: 0 1px 0 #fff;
+  --text-heading: #2b2f33;
+  --accent: #2a74d2;
 
   --space: var(--size-3);
   --space-xl: var(--size-6);
@@ -47,23 +75,88 @@
   --border-subtle: var(--border-color-subtle) solid var(--border-width);
   --card-radius: var(--radius-3);
 
-  --app-bg: var(--gray-1);
+  --app-bg: var(--linen-color);
   --border-color-subtle: var(--gray-6);
   --border-color: var(--gray-7);
   --border-color-hover: var(--gray-8);
-  --link-visited: var(--plum-11);
-  --link: var(--blue-12);
-  --text-primary: var(--gray-12);
-  --text-secondary: var(--gray-11);
-  --ui-bg: var(--gray-3);
+  --link-visited: #5a4a9c;
+  --link: #1f62c0;
+  --text-primary: #2f3235;
+  --text-secondary: #686d73;
+  --ui-bg: #eef0f2;
 
-  --site-header-height: var(--size-8);
+  --site-header-height: 3.25rem;
 
+  color-scheme: light dark;
   scroll-behavior: smooth;
   font-family: var(--font-ui);
+  font-size: 15px;
   color: var(--text-primary);
   background-color: var(--app-bg);
-  line-height: var(--font-lineheight-3);
+  background-image: var(--linen);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--text-heading);
+  text-shadow: var(--emboss);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: #b5d5ff;
+}
+
+picture {
+  display: contents;
+}
+
+/* Dark mode: Lion-era dark linen and graphite materials */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --linen-color: #2f3135;
+    --sheet-bg: #232528;
+    --sheet-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.07),
+      0 2px 4px rgb(0 0 0 / 0.3), 0 16px 48px rgb(0 0 0 / 0.55);
+    --emboss: 0 -1px 0 rgb(0 0 0 / 0.65);
+    --etched: 1px solid #17181a;
+    --etched-highlight: 0 1px 0 rgb(255 255 255 / 0.06);
+    --text-heading: #eceef0;
+    --text-primary: #d8dbdf;
+    --text-secondary: #9ca2a9;
+    --accent: #78b2ff;
+    --link: #7ab6ff;
+    --link-visited: #bba8f2;
+    --ui-bg: #2c2e32;
+    --app-bg: var(--linen-color);
+
+    /* Radix scales still used by release-note labels and borders */
+    --gray-6: #3a3d42;
+    --gray-7: #474b51;
+    --gray-8: #5b6067;
+    --green-3: #132d21;
+    --green-7: #20573e;
+    --green-11: #71d083;
+    --plum-3: #2f1a35;
+    --plum-7: #5e3069;
+    --plum-11: #e49df0;
+    --yellow-3: #2d2305;
+    --yellow-7: #524202;
+    --yellow-11: #f5e147;
+    --blue-3: #0d2847;
+    --blue-7: #205d9e;
+    --blue-11: #70b8ff;
+  }
+
+  ::selection {
+    background: #2f5f9e;
+  }
 }
 
 a {
@@ -84,11 +177,25 @@ p {
 
 kbd {
   font-family: var(--font-code);
-  font-size: var(--font-size-0);
-  border: var(--border);
-  padding: var(--size-1);
-  border-radius: var(--radius-2);
-  background: var(--ui-bg);
+  font-size: 0.85em;
+  padding: 0.1em 0.45em;
+  border: 1px solid #b4b8bd;
+  border-block-end-color: #9a9ea4;
+  border-radius: 4px;
+  background: linear-gradient(#fff, #e9ebee);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 0 rgb(0 0 0 / 0.12);
+  text-shadow: var(--emboss);
+
+  @media (prefers-color-scheme: dark) {
+    border-color: #1c1d20;
+    background: linear-gradient(#4b4e53, #36393d);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 1px 0 rgb(0 0 0 / 0.4);
+    color: #eceef0;
+  }
 }
 
 code,

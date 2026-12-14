@@ -22,6 +22,7 @@ export function createAppSchema(
   const appBadgeSchema = z.object({
     url: z.url(),
     image: z.url(),
+    imageDark: z.url().optional(),
     alt: z.string(),
   });
 
@@ -32,7 +33,7 @@ export function createAppSchema(
     intro: z.string(),
     releaseDate: z.date(),
     appIcon: image(),
-    heroImage: image(),
+    appIconDark: image().optional(),
     gumroadId: z.string(),
     metaDescription: z.string(),
     siteUrl: z.url(),
