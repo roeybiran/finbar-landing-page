@@ -5,6 +5,8 @@ import { bindings, defineConfig, triggers } from "cf/config";
 export default defineConfig(({ isPreview }) => ({
 	worker: {
 		name: "finbar-landing-page",
+		// Give every branch preview its own workers.dev URL.
+		previewUrls: true,
 		compatibilityDate: "2026-12-01",
 		// Astro's handler plus the queue handler that rebuilds the site; see src/worker.ts.
 		entrypoint: "src/worker.ts",
