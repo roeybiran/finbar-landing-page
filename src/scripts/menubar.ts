@@ -55,7 +55,8 @@ if (bar) {
       if (event.detail === 0 && !menu.matches(":popover-open")) enterOnOpen.set(menu, "first");
     });
 
-    title.addEventListener("pointerenter", () => {
+    title.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
       const current = openTitle();
       if (!current || current === title) return;
       show(title);

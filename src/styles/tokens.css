@@ -184,6 +184,8 @@
     --separator: rgb(84 84 88 / 0.6);
     --border-color: #474b51;
     --border-color-hover: #5b6067;
+    --image-loading-base: 44 44 46;
+    --image-loading-shine: 54 54 56;
 
     --glass: rgb(40 40 46 / 0.66);
     --glass-shadow:

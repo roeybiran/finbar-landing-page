@@ -481,6 +481,15 @@ const date = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", ye
       { threshold: 0.4 },
     ).observe(root);
 
+    reduceMotion.addEventListener("change", () => {
+      if (reduceMotion.matches) {
+        stopAutoplay();
+        panelWrap.classList.remove("is-closed");
+      } else {
+        startAutoplay();
+      }
+    });
+
     render();
   }
 </script>
