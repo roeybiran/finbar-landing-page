@@ -39,6 +39,16 @@ extraFeatures:
   - title: Reveal Menu Items
     content: >-
       Highlight menu items in the live menu bar without clicking them — great for viewing items in context or when dealing with dynamic menus.
+comparison:
+  title: Finbar vs. the Mac’s built‑in menu bar search
+  other: Built-in search
+  rows:
+    - Fuzzy filtering
+    - Skips the app’s Help book, for faster results
+    - Remembers your recently selected menu items
+    - Excludes or includes specific menu items
+    - Customizable appearance
+    - Extensible with your own scripts
 reviews:
   - text: "… a good citizen of macOS: powerful, yet easy and delightful to use."
     reviewer: Anonymous

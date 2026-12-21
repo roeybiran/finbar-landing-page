@@ -1,0 +1,45 @@
+---
+import "./Comparison.css";
+
+interface Props {
+  title: string;
+  name: string;
+  other: string;
+  rows: string[];
+}
+
+const { title, name, other, rows } = Astro.props;
+---
+
+<section class="section comparison" id="comparison">
+  <h2 class="comparison__title" id="comparison-title">{title}</h2>
+  <table class="comparison__table" aria-labelledby="comparison-title">
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="comparison__own">{name}</th>
+        <th scope="col">{other}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">{row}</th>
+            <td class="comparison__own">
+              <svg class="comparison__mark" viewBox="0 0 20 20" role="img" aria-label="Yes">
+                <circle cx="10" cy="10" r="10" />
+                <path d="M5.8 10.4 8.7 13.3 14.2 7" />
+              </svg>
+            </td>
+            <td>
+              <svg class="comparison__mark comparison__mark--no" viewBox="0 0 20 20" role="img" aria-label="No">
+                <path d="M6 10h8" />
+              </svg>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</section>

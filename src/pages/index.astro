@@ -1,6 +1,7 @@
 ---
 import "./index.css";
 import Feature from "../components/Feature.astro";
+import Comparison from "../components/Comparison.astro";
 import CTAButton from "../components/CTAButton.astro";
 import ExtraFeature from "../components/ExtraFeature.astro";
 import Hero from "../components/Hero.astro";
@@ -83,6 +84,8 @@ const extraFeatures = await Promise.all(
         </section>
       )
     }
+
+    {app.comparison && <Comparison name={app.name} {...app.comparison} />}
 
     <section class="section footer-cta" data-js-footer-cta>
       <div data-js-footer-icon>

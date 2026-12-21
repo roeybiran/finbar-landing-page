@@ -27,6 +27,12 @@ export function createAppSchema(
     alt: z.string(),
   });
 
+  const appComparisonSchema = z.object({
+    title: z.string(),
+    other: z.string(),
+    rows: z.array(z.string()),
+  });
+
   return z.object({
     name: z.string(),
     tagline: z.string(),
@@ -46,6 +52,7 @@ export function createAppSchema(
     privacy: z.string(),
     contactEmail: z.email(),
     extraFeatures: z.array(appExtraFeatureSchema).default([]),
+    comparison: appComparisonSchema.optional(),
     reviews: z.array(appReviewSchema).optional(),
     badges: z.array(appBadgeSchema).default([]),
   });
