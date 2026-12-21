@@ -1,28 +1,36 @@
+/* Small features: a run-in title, then the description, no icons. */
 .extra-feature {
-  flex: 0 1 var(--size-content-2);
-  border-radius: var(--card-radius);
-  padding: var(--space);
-  display: grid;
-  gap: var(--size-2);
-  align-content: start;
-  background: var(--ui-bg);
-}
-
-.extra-feature__header {
-  font-size: var(--font-size-1);
-  display: flex;
-  align-items: center;
-  gap: var(--size-2);
-}
-
-.extra-feature__icon {
-  inline-size: var(--size-7);
-  block-size: var(--size-7);
-  object-fit: contain;
-  flex: none;
-  display: block;
-}
-
-.extra-feature__content {
+  padding: 1.4rem 1.5rem;
+  border-radius: 22px;
+  background: #f5f5f7;
   color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+
+  @media (prefers-color-scheme: dark) {
+    background: #2c2c2e;
+  }
+
+  p {
+    display: inline;
+    margin: 0;
+  }
+
+  strong {
+    color: var(--text-heading);
+    font-weight: 600;
+  }
+}
+
+.extra-feature__new {
+  display: inline-block;
+  margin-inline-end: 0.35em;
+  padding: 0.05em 0.55em 0.1em;
+  border-radius: 999px;
+  background: rgb(10 132 255 / 0.14);
+  color: var(--accent);
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: 0.12em;
 }

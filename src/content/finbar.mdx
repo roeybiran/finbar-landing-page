@@ -1,95 +1,74 @@
-import featureBrowsingPoster from "./media/feature-browsing-poster.jpg";
-import featureBrowsingVideo from "./media/feature-browsing.mp4";
-import featureMenuBarScopingVideo from "./media/feature-menu-bar-scoping.mp4";
-import featureRecentsVideo from "./media/feature-recents.mp4";
-import featureRulesImage from "./media/feature-rules.png";
-import featureScriptsImage from "./media/feature-scripts.png";
-import featureSearchingListVideo from "./media/feature-searching-list.mp4";
-import featureSearchingOutlineVideo from "./media/feature-searching-outline.mp4";
-import themeCatppuccinImage from "./media/feature-themes-catppuccin.png";
-import themeDraculaImage from "./media/feature-themes-dracula.png";
-import themeGruvboxImage from "./media/feature-themes-gruvbox.png";
-import themeMonokaiImage from "./media/feature-themes-monokai.png";
-import themeSolarizedDarkImage from "./media/feature-themes-solarized-dark.png";
-import themeSolarizedLightImage from "./media/feature-themes-solarized-light.png";
-import themeSystemDarkImage from "./media/feature-themes-system-dark.png";
-import themeSystemLightImage from "./media/feature-themes-system-light.png";
-
 <Feature
   title="Recents"
+  size="large"
   subtitle="Your handiest menu items. Handy."
-  body={`Finbar remembers every menu item you've selected, gradually accumulating a list of your favorite menu items. This list stays relevant across launches, and even when menu items have a dynamic, varying title.`}
-  mediaItems={[
+  shots={[
     {
-      src: featureRecentsVideo,
-      width: 2160,
-      height: 2160,
+      image: "recents-before",
+      size: "small",
+      side: "left",
+      text: `Finbar remembers every menu item you've selected, gradually accumulating a list of your favorite menu items.`,
+    },
+    {
+      image: "recents",
+      size: "large",
+      side: "right",
+      text: `This list stays relevant across launches, and even when menu items have a dynamic, varying title.`,
     },
   ]}
 />
 
 <Feature
   title="Searching"
+  size="large"
   subtitle="Less typing. More menu items."
   body={`Find the menu item you were looking for faster and with minimal typing, all while eschewing tiresome memorization of its title. Select a menu item with children to narrow the search and keep going within that scope.`}
-  mediaItems={[
+  shots={[
     {
-      src: featureSearchingListVideo,
+      image: "searching-list",
+      size: "large",
+      side: "left",
       text: "**List mode** flattens the entire menu bar into one big list and sorts items by their match score.",
     },
     {
-      src: featureSearchingOutlineVideo,
+      image: "searching-outline",
+      size: "small",
+      side: "right",
       text: "**Outline mode** filters the menu bar while preserving order and hierarchy — great for viewing menu items in context.",
     },
   ]}
 />
 
+<div class="bento">
+
 <Feature
+  class="tile--wide"
   title="Browsing"
   subtitle="A menu bar browser."
   body={`Breeze through the most complex menu bar hierarchies without ever touching your mouse: Finbar makes it easy to reach every menu item with just a few keystrokes.`}
-  mediaItems={[
+  shots={[
     {
-      src: featureBrowsingVideo,
-      poster: featureBrowsingPoster,
-      width: 1080,
-      height: 1080,
-      text: "**Outline mode** turns the menu bar into a browsable outline, just like Finder does for your file system."
+      image: "browsing",
+      side: "left",
+      text: "**Outline mode** turns the menu bar into a browsable outline, just like Finder does for your file system.",
     },
     {
-      src: featureMenuBarScopingVideo,
+      image: "menu-bar-scoping",
+      size: "small",
+      side: "right",
       text: "**Menu bar scoping.** Select a container menu item to focus on a subset of the menu bar, and view and search just the hierarchy of that menu item.",
     },
   ]}
 />
 
 <Feature
-  title="Themes"
-  subtitle="Make it your own."
-  body={`Choose from a growing list of classic themes or create yours from scratch.`}
->
-  <ThemeMarquee
-    items={[
-      { src: themeSystemLightImage, label: "System Light" },
-      { src: themeCatppuccinImage, label: "Catppuccin" },
-      { src: themeSystemDarkImage, label: "System Dark" },
-      { src: themeDraculaImage, label: "Dracula" },
-      { src: themeGruvboxImage, label: "Gruvbox" },
-      { src: themeSolarizedDarkImage, label: "Solarized Dark" },
-      { src: themeMonokaiImage, label: "Monokai" },
-      { src: themeSolarizedLightImage, label: "Solarized Light" },
-    ]}
-  />
-</Feature>
-
-<Feature
   title="Rules"
   subtitle="A menu bar without the noise."
-  body={`Create incredibly intricate rules using the Mac's tried-and-true rule editing interface, and never see an irrelevant menu item again.`}
-  mediaItems={[
+  shots={[
     {
-      src: featureRulesImage,
-      alt: "Rule Editor",
+      image: "rules",
+      side: "left",
+      text: `Create incredibly intricate rules using the Mac's tried-and-true rule editing interface, and never see an irrelevant menu item again.`,
     },
   ]}
 />
@@ -97,11 +76,22 @@ import themeSystemLightImage from "./media/feature-themes-system-light.png";
 <Feature
   title="Scripts"
   subtitle="Bring your own menu items."
-  body={`Finbar will automatically pick up any shell scripts or AppleScript files placed inside a designated folder and integrate them with the rest of the menu bar, giving you a way to add "menu items" of your own.`}
-  mediaItems={[
+  shots={[
     {
-      src: featureScriptsImage,
-      alt: "Scripts",
+      image: "scripts",
+      side: "right",
+      text: `Finbar will automatically pick up any shell scripts or AppleScript files placed inside a designated folder and integrate them with the rest of the menu bar, giving you a way to add "menu items" of your own.`,
     },
   ]}
 />
+
+<Feature
+  class="tile--wide"
+  title="Themes"
+  subtitle="Make it your own."
+  body={`Choose from a growing list of classic themes or create yours from scratch.`}
+>
+  <ThemeMarquee />
+</Feature>
+
+</div>

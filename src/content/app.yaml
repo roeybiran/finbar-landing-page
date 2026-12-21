@@ -8,12 +8,11 @@ intro: >-
   bar's true potential as a native, ubiquitous command palette.
 releaseDate: 2022-11-12
 appIcon: ./media/app-icon.png
-heroImage: ./media/hero.png
+appIconDark: ./media/app-icon-dark.png
 gumroadId: mgpnr
 metaDescription: Finbar is a Mac app for supercharged menu bar searching.
-siteUrl: https://finbarapp.com
+siteUrl: https://www.finbarapp.com
 downloadName: Finbar
-xHandle: finbarapp
 ogImagePath: /og.jpg
 overview: finbar
 help: help
@@ -23,47 +22,70 @@ contactEmail: contact@finbarapp.com
 extraFeatures:
   - title: 100% Native Mac App
     content: Finbar is built with AppKit, Apple's battle-tested UI framework — so it's very fast, efficient, and light on system resources.
-    image: ./media/feature-native.svg
   - title: Key Equivalents
     content: See the currently assigned hot key for each menu item.
-    image: ./media/feature-key-equivalents.svg
   - title: Mark Characters
     content: Quickly glance at the state of a menu item.
-    image: ./media/feature-mark-characters.svg
   - title: Quick Selection
     content: >-
       Activate the top nine items using the ⌘1 through ⌘9 hot keys for an even
       faster workflow.
-    image: ./media/feature-quick-selection.svg
   - title: Fallback Search
     content: >-
       Couldn't find the menu item you were looking for? Search the system help
       menu with one click.
-    image: ./media/feature-fallback-search.svg
   - title: Global Hot Key
     content: Summon Finbar from anywhere.
-    image: ./media/feature-global-hot-key.svg
   - title: Reveal Menu Items
     content: >-
       Highlight menu items in the live menu bar without clicking them — great for viewing items in context or when dealing with dynamic menus.
 reviews:
+  - text: "… a good citizen of macOS: powerful, yet easy and delightful to use."
+    reviewer: Anonymous
+    url: https://roeybiran.gumroad.com/l/mgpnr
+    platform: Gumroad
+    rating: 5
   - text: A must-have app for power users.
     reviewer: Michael
     url: https://www.producthunt.com/products/finbar/reviews?review=726899
     platform: ProductHunt
     avatar: ./media/review-producthunt.png
     rating: 5
+  - text: … built this on the Unix principle of doing one thing well. It shows.
+    reviewer: Lou Plummer
+    url: https://amerpie.lol/2026/07/15/finbar-is-an-indy-gem.html
+    platform: Amerpie
+    avatar: ./media/review-lou.jpg
   - text: Finbar is a treasure… The app is best in class.
     reviewer: Rick
     url: https://www.producthunt.com/products/finbar/reviews?review=646983
     platform: ProductHunt
     avatar: ./media/review-producthunt.png
     rating: 5
+  - text: It's the built-in menu search, but with the knob turned to 11…
+    reviewer: Nige_S
+    url: https://forum.keyboardmaestro.com/t/finbar-app-for-menu-bar-search/51727/14
+    platform: Keyboard Maestro Forum
+  - text: A perfect keyboard interface to menus, including the messy dynamic menus the other ones don't catch. Don't hesitate!
+    reviewer: Anonymous
+    url: https://roeybiran.gumroad.com/l/mgpnr
+    platform: Gumroad
+    rating: 5
+  - text: Great app. Clear structure, and very helpful and time-saving to use. Highly recommended.
+    reviewer: ihuberio
+    url: https://roeybiran.gumroad.com/l/mgpnr
+    platform: Gumroad
+    rating: 5
   - text: ... lovely features like fuzzy filtering and tracking of recently selected menu items.
     reviewer: Philipp
     url: https://creativerly.com/meetings-made-for-remote-teams/#finbar-→
     platform: Creativerly
-    avatar: ./media/review-creativerly.png
+    avatar: ./media/review-philipp.png
+  - text: Better than three most popular competing alternatives - thanks Roey!
+    reviewer: stretchgoalie
+    url: https://roeybiran.gumroad.com/l/mgpnr
+    platform: Gumroad
+    rating: 5
   - text: ... offers several practical features compared to Apple's Help menu.
     reviewer: Nicolas
     url: https://www.macg.co/logiciels/2023/07/finbar-un-nouvel-utilitaire-qui-cherche-des-commandes-dans-les-menus-de-macos-138369
@@ -72,4 +94,8 @@ reviews:
 badges:
   - url: https://macpip.com/apps/finbar?ref=badge
     image: https://macpip.com/badge/finbar.svg
-    alt: Listed on MacPip
+    alt: Finbar was #2 of the day on MacPip
+  - url: https://macbrowse.com/utilities/finbar
+    image: https://macbrowse.com/badge/listed-light.svg
+    imageDark: https://macbrowse.com/badge/listed-dark.svg
+    alt: Listed on Mac Browse

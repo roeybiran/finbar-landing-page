@@ -1,21 +1,17 @@
 ---
+// A small feature: its title runs into the description, with an optional
+// "new" tag in front.
 import "./ExtraFeature.css";
-import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
 
 interface Props {
-  image?: ImageMetadata | undefined;
-  title: string;
   contentHTML: string;
+  isNew?: boolean | undefined;
 }
 
-const { image, title, contentHTML } = Astro.props;
+const { contentHTML, isNew } = Astro.props;
 ---
 
 <article class="extra-feature" data-js-animate-item>
-  <header class="extra-feature__header">
-    {image && <Image class="extra-feature__icon" src={image} alt="" />}
-    <span class="extra-feature__title">{title}</span>
-  </header>
-  <div class="extra-feature__content" set:html={contentHTML} />
+  {isNew && <span class="extra-feature__new">new</span>}
+  <Fragment set:html={contentHTML} />
 </article>

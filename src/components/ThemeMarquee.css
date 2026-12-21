@@ -1,90 +1,75 @@
+/* The themes drift past on a loop, fading out at the sheet's edges. Every item
+   starts in the same grid cell and runs the same animation, each a step ahead
+   of the next, so nothing has to be duplicated to close the loop. */
 .theme-marquee {
-  --theme-marquee-duration: 45s;
-  --theme-marquee-edge-fade: min(var(--size-8), 12%);
-  --theme-marquee-gap: 0;
-  --theme-marquee-item-size: min(74vw, var(--size-content-2));
-  --theme-marquee-mask: linear-gradient(
-    to right,
-    transparent 0,
-    rgb(0 0 0 / 0.85) var(--size-3),
-    black var(--theme-marquee-edge-fade),
-    black calc(100% - var(--theme-marquee-edge-fade)),
-    rgb(0 0 0 / 0.85) calc(100% - var(--size-3)),
-    transparent 100%
-  );
-  inline-size: 100%;
-  max-inline-size: 100%;
-  overflow: hidden;
-}
-
-.theme-marquee__viewport {
-  overflow: hidden;
-  padding-block: var(--size-2);
-  -webkit-mask-image: var(--theme-marquee-mask);
-  mask-image: var(--theme-marquee-mask);
-}
-
-.theme-marquee__track {
-  display: flex;
-  inline-size: 100%;
-  block-size: calc(var(--theme-marquee-item-size) * 501 / 752);
+  --item-size: min(66vw, 20rem);
+  --duration: 60s;
+  --edge-fade: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  display: grid;
+  grid-template-columns: var(--item-size);
   margin: 0;
+  margin-inline: calc(var(--sheet-pad) * -1);
   padding: 0;
   overflow: hidden;
   list-style: none;
-}
-
-.theme-marquee__track:hover .theme-marquee__item {
-  animation-play-state: paused;
+  -webkit-mask-image: var(--edge-fade);
+  mask-image: var(--edge-fade);
 }
 
 .theme-marquee__item {
-  flex: 0 0 var(--theme-marquee-item-size);
-  max-inline-size: none;
-  offset: shape(
-    from calc(var(--theme-marquee-item-size) / -2) 50%,
-    hline by calc(sibling-count() * var(--theme-marquee-item-size))
-  );
-  animation: theme-marquee-scroll var(--theme-marquee-duration) linear infinite
-    calc(
-      -1 * sibling-index() * var(--theme-marquee-duration) / sibling-count()
-    );
+  grid-area: 1 / 1;
+  animation: theme-marquee var(--duration) linear infinite;
+  animation-delay: calc(var(--duration) * (var(--index) + 1 - var(--count)) / var(--count));
+  will-change: transform;
+}
+
+.theme-marquee:hover .theme-marquee__item {
+  animation-play-state: paused;
+}
+
+@keyframes theme-marquee {
+  from {
+    transform: translateX(calc((var(--count) - 1) * 100%));
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 .theme-marquee__figure {
+  display: grid;
+  gap: 1.5rem;
   margin: 0;
+  padding: 0.75rem 1rem 0;
 }
 
 .theme-marquee__image {
+  display: block;
   inline-size: 100%;
   block-size: auto;
-  border-radius: var(--card-radius);
+  border-radius: 2.5% / 4%; /* the panel's own corners */
+  box-shadow: 0 0.6rem 1.5rem rgb(0 0 0 / 0.3);
 }
 
-@keyframes theme-marquee-scroll {
-  to {
-    offset-distance: 100%;
-  }
+.theme-marquee__label {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
 }
 
+/* Without motion, the same row scrolls by hand. */
 @media (prefers-reduced-motion: reduce) {
-  .theme-marquee__track {
+  .theme-marquee {
+    display: flex;
     overflow-x: auto;
-    scroll-snap-type: inline mandatory;
-    scrollbar-width: none;
-    animation: none;
+    scroll-snap-type: inline proximity;
   }
 
   .theme-marquee__item {
-    offset: none;
-    animation: none;
-  }
-
-  .theme-marquee__track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .theme-marquee__item {
+    flex: 0 0 var(--item-size);
     scroll-snap-align: center;
+    animation: none;
+    will-change: auto;
   }
 }

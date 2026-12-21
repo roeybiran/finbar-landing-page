@@ -1,0 +1,43 @@
+---
+// A feature's picture, in the version that suits the system appearance. The
+// files come from the drawings in src/drawings.
+import type { ImageMetadata } from "astro";
+import { getImage, Image } from "astro:assets";
+
+interface Props {
+  name: string;
+  alt: string;
+  size?: "large" | "medium" | "small";
+}
+
+const { name, alt, size = "medium" } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/stills/*.webp", { eager: true });
+const file = (scheme: "light" | "dark", still = name) => {
+  const image = files[`../assets/stills/${still}-${scheme}.webp`];
+  if (!image) throw new Error(`No ${scheme} image for ${still}. Run npm run images.`);
+  return image.default;
+};
+const widths = [420, 640, 840, 1120, 1680];
+const sizes = {
+  large: "(min-width: 64rem) 58rem, 92vw",
+  medium: "(min-width: 60rem) 34rem, 92vw",
+  small: "(min-width: 60rem) 23rem, 92vw",
+}[size];
+const dark = await getImage({ src: file("dark"), widths, sizes });
+// Large pictures have a wider view for screens with room for it.
+const wide =
+  size === "large"
+    ? await Promise.all(
+        (["dark", "light"] as const).map(async (scheme) => ({
+          media: `(min-width: 50rem)${scheme === "dark" ? " and (prefers-color-scheme: dark)" : ""}`,
+          srcset: (await getImage({ src: file(scheme, `${name}-wide`), widths, sizes })).srcSet.attribute,
+        })),
+      )
+    : [];
+---
+
+<picture>
+  {wide.map((source) => <source {...source} sizes={sizes} />)}
+  <source media="(prefers-color-scheme: dark)" srcset={dark.srcSet.attribute} sizes={sizes} />
+  <Image src={file("light")} widths={widths} sizes={sizes} alt={alt} />
+</picture>
