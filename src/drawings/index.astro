@@ -1,0 +1,55 @@
+---
+// Every drawing behind the site's feature and theme images, on one page. Only
+// the dev server has it, at /drawings; `npm run images` photographs each
+// figure into src/assets.
+import { stills, type StillName } from "../components/finbar-demo/scenes";
+import { slug, themes } from "../components/finbar-demo/themes";
+import FinbarStill from "./FinbarStill.astro";
+import RulesArt from "./RulesArt.astro";
+import ThemePanel from "./ThemePanel.astro";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Drawings</title>
+  </head>
+  <body>
+    {
+      (Object.keys(stills) as StillName[]).map((name) => (
+        <figure data-image={`stills/${name}`} data-schemes="light dark">
+          <FinbarStill name={name} />
+        </figure>
+      ))
+    }
+    <figure data-image="stills/rules" data-schemes="light dark"><RulesArt /></figure>
+    {
+      themes.map((theme) => (
+        <figure data-image={`themes/${slug(theme.name)}`}>
+          <ThemePanel {...theme} />
+        </figure>
+      ))
+    }
+  </body>
+</html>
+
+<style>
+  figure {
+    inline-size: 560px;
+    margin: 0 0 20px;
+  }
+
+  figure :global(svg) {
+    display: block;
+    inline-size: 100%;
+  }
+</style>
+
+<script>
+  import { refine } from "../components/finbar-demo/render";
+
+  // Place counts and the caret against the real width of the text.
+  document.querySelectorAll<SVGSVGElement>("figure > svg").forEach(refine);
+  document.documentElement.dataset["ready"] = "";
+</script>

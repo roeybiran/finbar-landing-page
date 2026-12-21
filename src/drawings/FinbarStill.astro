@@ -1,0 +1,28 @@
+---
+// A still "screenshot" of Finbar at work.
+import "../components/finbar-demo/finbar-demo.css";
+import { getPanel, getStill, type StillName } from "../components/finbar-demo/scenes";
+import { renderDefs, renderFinder, renderPanel, renderWallpaper } from "../components/finbar-demo/render";
+
+interface Props {
+  name: StillName;
+}
+
+const { name } = Astro.props;
+const id = `still-${name}`;
+const { host, panel, crop } = getStill(name);
+
+let picture = renderWallpaper(id, { scale: 1, x: 0, y: 0 });
+if (host) picture += renderFinder(id, host, host.states[0]!);
+const { scene, frame } = getPanel(panel.name, panel.x, panel.y);
+// The panel blurs whatever is behind it.
+picture += renderPanel(id, scene, frame, picture);
+---
+
+<svg
+  class="finbar-demo"
+  viewBox={`${crop.x} ${crop.y} ${crop.width} ${crop.width * 0.75}`}
+>
+  <Fragment set:html={renderDefs(id)} />
+  <Fragment set:html={picture} />
+</svg>
