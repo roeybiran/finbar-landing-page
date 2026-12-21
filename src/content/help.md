@@ -37,6 +37,29 @@ The root screen is Finbar's default state. You return to it by clearing the
 search field and leaving any active scope. Here, Recents appear as a simple
 list, while the menu bar itself remains available in outline mode.
 
+### Keyboard Navigation
+
+From the search field, Page Up and Page Down scroll the results by a page, and Home and End jump to the first and last result. To reveal the selected item in the app's own menu bar instead of choosing it, press ⌘↩.
+
+### Remembering Your Search
+
+Finbar keeps your query, results and expanded items between invocations, so you can pick up where you left off. To start fresh each time, turn this off in Finbar's settings.
+
+### The Menu Bar as a Context Menu
+
+Finbar can show the frontmost app's whole menu bar as a context menu at the mouse pointer, along with your recents and scripts. To set it up, open the Context Menu pane of Finbar's settings and do either of the following, or both:
+
+- Record a keyboard shortcut.
+- Choose a modifier key (⌘, ⌥, ⌃ or fn) to hold while right-clicking.
+
+### Themes
+
+Choose one of the included classic themes, or create your own, in the Appearance pane of Finbar's settings. You can pick one theme for light mode and another for dark mode.
+
+### Reduce Motion
+
+Finbar follows the "Reduce motion" setting in System Settings > Accessibility > Display.
+
 ### Using the Rule Editor
 
 Finbar's rule editor uses the Mac's **standard** rule editing component and thus works as you'd expect (for a primer on macOS rule editors, see [this Apple support article](https://support.apple.com/en-gb/guide/mac-help/mh15155/mac)). There are, however, a few special considerations to take into account when matching by the following criteria, which are unique to Finbar:
@@ -55,6 +78,12 @@ Finbar includes an executable tool offering a command-line interface to some of 
 finbar-cli -h
 ```
 
+Finbar must be running for `finbar-cli` to work. It has three commands:
+
+- `finbar-cli list`: Prints the frontmost app's menu items as JSON: title, path, indices, shortcut, mark and bundle ID. Menu bar titles, submenus and disabled items are left out, and the rules you set in Finbar's settings apply.
+- `finbar-cli select 0 0 0`: Clicks a menu item by the positions of its menus and its own position. This example clicks Apple > About This Mac.
+- `finbar-cli search-help "query"`: Types the query into the frontmost app's Help menu search.
+
 ### Adding Scripts
 
 Any valid script — that is, any text file with an interpreter directive (or [shebang](<https://en.wikipedia.org/wiki/Shebang_(Unix)>)) supported by your system — can be used to extend Finbar.
@@ -67,7 +96,7 @@ To add a script:
 
 3. Put your script inside the subfolder you've just created. For example, a Safari-only AppleScript script named "Close Tabs to the Right" should have the following path: **~/Library/Application Scripts/com.roeybiran.Finbar/com.apple.Safari/Close Tabs to the Right.scpt**.
 
-Any scripts you add will be added to the search results on Finbar's next launch. To do that immediately, click the "Reload Scripts" menu item in the options menu.
+Finbar picks up changes in the scripts folder automatically, so a new script appears in search results right away. You can also create and remove scripts in the Scripts pane of Finbar's settings, which lists every script that's currently loaded.
 
 ### Activating Programmatically
 
