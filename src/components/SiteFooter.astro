@@ -1,86 +1,67 @@
 ---
 import "./SiteFooter.css";
-import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
-import XLogoIcon from "../assets/x-logo.svg";
 
 interface Props {
-  apps: {
-    name: string;
-    siteUrl: string;
-    appIcon: ImageMetadata;
-  }[];
   copyrightName: string;
   productName: string;
-  xHandle?: string | undefined;
+  badges?: {
+    url: string;
+    image: string;
+    imageDark?: string | undefined;
+    alt: string;
+  }[];
 }
 
-const { apps, copyrightName, productName, xHandle }: Props = Astro.props;
+const {
+  badges = [],
+  copyrightName,
+  productName,
+}: Props = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="site-footer__columns">
-      <section class="site-footer__column">
-        <h2 class="site-footer__heading">Apps</h2>
-        <ul class="site-footer__list site-footer__apps" role="list">
-          {
-            apps.map((app) => (
-              <li>
-                <a class="site-footer__app-link" href={app.siteUrl}>
-                  <Image
-                    class="site-footer__app-icon"
-                    src={app.appIcon}
-                    alt=""
-                    width={20}
-                    height={20}
-                  />
-                  <span>{app.name}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <section class="site-footer__column">
-        <h2 class="site-footer__heading">{productName}</h2>
-        <ul class="site-footer__list" role="list">
-          <li><a href="/">Overview</a></li>
-          <li><a href="/help">Help</a></li>
-          <li><a href="/release-notes">Release Notes</a></li>
-          <li><a href="/privacy">Privacy</a></li>
-          <li><a href="/terms">Terms</a></li>
-          <li><a href="/refunds">Refunds</a></li>
-          <li><a href="/contact">Contact</a></li>
-        </ul>
-      </section>
-
-      <section class="site-footer__column">
-        <h2 class="site-footer__heading">Social</h2>
-        <ul class="site-footer__social" aria-label="Social" role="list">
-          {
-            xHandle && (
-              <li>
-                <a
-                  class="site-footer__icon-link"
-                  href={`https://x.com/${xHandle}`}
-                  aria-label="X"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span class="sr-only">X</span>
-                  <XLogoIcon aria-hidden="true" focusable="false" />
-                </a>
-              </li>
-            )
-          }
-        </ul>
-      </section>
-    </div>
+    <nav class="site-footer__nav" aria-labelledby="site-footer-heading">
+      <h2 class="site-footer__heading" id="site-footer-heading">{productName}</h2>
+      <ul class="site-footer__list" role="list">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/help">Help</a></li>
+        <li><a href="/release-notes">Release Notes</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/refunds">Refunds</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
 
     <div class="site-footer__bottom">
+      {
+        badges.length > 0 && (
+          <ul class="site-footer__badges" role="list">
+            {badges.map((badge) => (
+              <li>
+                <a href={badge.url} target="_blank" rel="noopener">
+                  <picture>
+                    {badge.imageDark && (
+                      <source
+                        srcset={badge.imageDark}
+                        media="(prefers-color-scheme: dark)"
+                      />
+                    )}
+                    <img
+                      src={badge.image}
+                      alt={badge.alt}
+                      height="30"
+                      loading="lazy"
+                    />
+                  </picture>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
       <small class="site-footer__copyright">
         Copyright © {year} {copyrightName}. All rights reserved.
       </small>

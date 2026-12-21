@@ -1,69 +1,73 @@
 .hero {
+  position: relative;
   display: grid;
-  block-size: 100svb;
-  margin-block-start: calc(-1 * var(--site-header-height));
-  gap: var(--space);
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  padding-block-end: var(--space);
+  justify-items: center;
+  padding-block: var(--hero-pad) 0;
+  padding-inline: var(--space);
 }
 
-.hero__image {
+.hero__stage {
+  display: grid;
+  justify-items: center;
+  gap: var(--hero-gap);
+  inline-size: min(100%, var(--width-hero));
+  text-align: center;
+}
+
+.hero__icon-wrap {
+  position: relative;
+  flex: none;
+  inline-size: var(--width-hero-icon);
+}
+
+.hero__icon {
+  display: block;
   inline-size: 100%;
-  block-size: 100%;
-  margin-inline: auto;
-  object-fit: contain;
-
-  @media (orientation: portrait) {
-    object-fit: cover;
-  }
+  block-size: auto;
 }
 
-.hero__content {
-  align-self: flex-end;
+.hero__titles {
   display: grid;
-  justify-content: center;
-  align-items: flex-end;
-  align-content: flex-end;
-  gap: var(--space);
+  justify-items: center;
+  gap: var(--space-lg);
+  max-inline-size: var(--width-text);
+}
+
+.hero__wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-wordmark);
+  font-weight: var(--font-weight-7);
+  line-height: var(--font-lineheight-00);
+  letter-spacing: var(--font-letterspacing-0);
+  color: var(--text-heading);
 }
 
 .hero__tagline {
-  max-inline-size: var(--size-header-1);
-  text-align: center;
-  line-height: var(--font-lineheight-0);
-  font-size: var(--font-size-fluid-3);
-  font-weight: var(--bold);
+  max-inline-size: none;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-tagline);
+  font-weight: var(--font-weight-5);
+  line-height: var(--font-lineheight-1);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text-secondary);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-lg);
   justify-content: center;
-  gap: var(--size-2);
+  margin-block-start: var(--size-2);
 }
 
-.hero__technicals {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+.hero__purchase-policy {
   font-size: var(--font-size-0);
   color: var(--text-secondary);
 }
 
-.hero__badges {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--size-2);
-  margin-block-start: var(--size-2);
-  padding: 0;
-  list-style: none;
-
-  img {
-    display: block;
-    block-size: 58px;
-    inline-size: auto;
-  }
+.hero-image-wrapper {
+  inline-size: min(100%, var(--width-page));
+  margin: var(--hero-image-gap) 0 0;
 }

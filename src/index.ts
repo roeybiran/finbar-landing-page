@@ -7,7 +7,8 @@ export function createAppSchema(
   const appExtraFeatureSchema = z.object({
     title: z.string(),
     content: z.string(),
-    image: image().optional(),
+    /** Shows a "new" tag before the title. */
+    isNew: z.boolean().optional(),
   });
 
   const appReviewSchema = z.object({
@@ -22,7 +23,14 @@ export function createAppSchema(
   const appBadgeSchema = z.object({
     url: z.url(),
     image: z.url(),
+    imageDark: z.url().optional(),
     alt: z.string(),
+  });
+
+  const appComparisonSchema = z.object({
+    title: z.string(),
+    other: z.string(),
+    rows: z.array(z.string()),
   });
 
   return z.object({
@@ -32,12 +40,11 @@ export function createAppSchema(
     intro: z.string(),
     releaseDate: z.date(),
     appIcon: image(),
-    heroImage: image(),
+    appIconDark: image().optional(),
     gumroadId: z.string(),
     metaDescription: z.string(),
     siteUrl: z.url(),
     downloadName: z.string(),
-    xHandle: z.string(),
     ogImagePath: z.string(),
     overview: z.string(),
     help: z.string(),
@@ -45,6 +52,7 @@ export function createAppSchema(
     privacy: z.string(),
     contactEmail: z.email(),
     extraFeatures: z.array(appExtraFeatureSchema).default([]),
+    comparison: appComparisonSchema.optional(),
     reviews: z.array(appReviewSchema).optional(),
     badges: z.array(appBadgeSchema).default([]),
   });

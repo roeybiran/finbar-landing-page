@@ -1,11 +1,7 @@
-.support-header {
-  padding: var(--size-1) var(--space);
-  border-block-end: var(--border);
-}
-
 .page-support {
-  padding: var(--space);
-  margin-inline: auto;
+  inline-size: min(100% - 2 * var(--space), var(--width-page));
+  margin: var(--size-5) auto var(--size-8);
+  padding-block: var(--support-pad);
 }
 
 .help-page__title {
@@ -29,34 +25,9 @@
   margin-block-start: var(--size-5);
   padding-block-start: var(--size-1);
   font-size: var(--font-size-1);
-  font-weight: var(--bold);
+  font-weight: var(--font-weight-7);
 }
 
 .page-support__content > h2:first-child {
   margin-block-start: unset;
-}
-
-.support-tabs {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--size-1) var(--space);
-  text-align: center;
-}
-
-.support-tabs__link,
-.support-tabs__link:visited {
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: var(--font-size-0);
-}
-
-.support-tabs__link[aria-current="page"] {
-  color: var(--text-primary);
-  font-weight: var(--bold);
-}
-
-.support-tabs__link:hover {
-  color: var(--text-primary);
-  text-decoration: underline;
 }

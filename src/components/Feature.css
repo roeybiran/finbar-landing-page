@@ -1,96 +1,210 @@
 .feature {
   display: grid;
-  place-content: center;
-  gap: var(--space);
-
-  grid-template-rows: auto 1fr;
-
-  > * {
-    min-block-size: 0;
-    min-inline-size: 0;
-  }
-}
-
-.feature-texts-container {
-  display: grid;
-  max-inline-size: var(--size-content-3);
-  margin-inline: auto;
-  gap: var(--size-1);
-}
-
-.feature-texts-container > * {
-  font-size: var(--font-size-fluid-1);
-}
-
-.feature-media-container {
-  display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: center;
+  gap: var(--size-8);
+}
+
+.feature__header {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+  max-inline-size: var(--width-feature);
+  margin-inline: auto;
+  text-align: center;
 }
 
 .feature__title {
-  font-weight: var(--font-weight-bold);
-  text-align: start;
+  margin: 0;
+  max-inline-size: none;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-1);
+  font-weight: var(--font-weight-6);
+  letter-spacing: var(--tracking-text);
+  color: var(--text-secondary);
 }
 
 .feature__subtitle {
-  line-height: var(--font-lineheight-1);
-  color: var(--text-primary);
-  font-weight: var(--bold);
-  font-size: var(--font-size-fluid-2);
+  max-inline-size: none;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-feature);
+  font-weight: var(--font-weight-7);
+  letter-spacing: var(--tracking-feature);
+  line-height: var(--leading-feature);
+  color: var(--text-heading);
+}
+
+.feature--large .feature__header {
+  max-inline-size: none;
+}
+
+.feature--large .feature__subtitle {
+  text-wrap: balance;
+  font-size: var(--type-headline);
+  font-weight: var(--font-weight-7);
 }
 
 .feature__body {
+  max-inline-size: var(--width-feature);
+}
+
+.feature__body,
+.feature__text {
   color: var(--text-secondary);
 }
 
-.feature__media {
+.feature__text {
   display: grid;
-  position: relative;
-  inline-size: 100%;
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  > * {
-    min-inline-size: 0;
-    min-block-size: 0;
-  }
-}
-
-.feature__media:not(.carousel) {
-  max-inline-size: var(--size-content-3);
-  margin-inline: auto;
-}
-
-.feature__media-item {
-  display: grid;
-}
-
-.feature__card-media-element {
-  block-size: 100%;
-  inline-size: 100%;
-  object-fit: contain;
-}
-
-.feature__card {
-  display: grid;
-  grid-template-rows: auto 1fr;
-
-  > * {
-    min-block-size: 0;
-    min-inline-size: 0;
-  }
-}
-
-.feature__card-body {
-  color: var(--text-secondary);
-  padding: var(--space);
+  gap: 1em;
   text-wrap: pretty;
+
+  p {
+    margin: 0;
+  }
+
+  strong {
+    color: var(--text-primary);
+  }
 }
 
-.feature__card-body strong {
-  color: var(--text-primary);
-  font-weight: var(--bold);
+.feature__row {
+  --shot-shadow-room: var(--shot-room);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-2);
+}
+
+/* A vignette: lines up with the text's margin and fades into the sheet at the
+   bottom. Each drawing has its own --fade. The padding leaves room for its
+   shadow, which the mask would otherwise clip; the margin takes it back. */
+.feature__shot {
+  --fade: var(--fade-close);
+
+  margin-inline: calc(var(--shot-shadow-room) * -1);
+  padding: var(--shot-shadow-room) var(--shot-shadow-room) 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 var(--fade), transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 var(--fade), transparent 98%);
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 8 / 7;
+    object-fit: cover;
+    object-position: 0 0;
+    border-radius: var(--radius-shot);
+    box-shadow: var(--shot-shadow);
+  }
+}
+
+@container (inline-size > 46rem) {
+  .feature__row {
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  /* Half the sheet for the picture, half for the text. */
+  .feature__row--small {
+    --shot: 0.8fr;
+  }
+
+  .feature__row--left {
+    grid-template-columns: minmax(0, var(--shot, 1.75fr)) minmax(0, 1fr);
+  }
+
+  .feature__row--right {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--shot, 1.75fr));
+
+    .feature__shot {
+      order: 1;
+    }
+  }
+
+  /* The picture that proves the headline: the full width, text below. */
+  .feature__row--large {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--size-2);
+
+    .feature__text {
+      max-inline-size: var(--width-text);
+      margin-inline: auto;
+      font-size: var(--font-size-2);
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .feature__shot {
+      --fade: var(--fade-wide);
+
+      order: 0;
+    }
+  }
+
+  .feature__shot img {
+    aspect-ratio: var(--ratio-landscape);
+  }
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-4);
+
+  > .feature {
+    align-content: start;
+    gap: var(--size-6);
+    padding: var(--tile-pad);
+    border-radius: var(--radius-tile);
+    background: var(--ui-bg);
+    overflow: hidden;
+  }
+
+  .feature__header {
+    justify-items: start;
+    max-inline-size: none;
+    margin-inline: 0;
+    text-align: start;
+  }
+
+  .feature__subtitle {
+    font-size: var(--type-tile);
+  }
+
+  .feature__row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-lg);
+  }
+
+  .feature__shot {
+    order: 0;
+  }
+
+  .theme-marquee {
+    margin-inline: calc(var(--tile-pad) * -1);
+  }
+}
+
+@container (inline-size > 46rem) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento > .tile--wide {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--size-7);
+
+    > :not(.feature__row) {
+      grid-column: 1 / -1;
+    }
+
+    > .feature__row:only-of-type {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      align-items: center;
+      column-gap: var(--size-7);
+    }
+  }
 }

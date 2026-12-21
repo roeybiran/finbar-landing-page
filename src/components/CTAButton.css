@@ -1,33 +1,72 @@
+/* A modern macOS capsule button: flat accent fill */
 .cta-button {
-  font-size: var(--font-size-fluid-1);
-  white-space: nowrap;
-  padding: var(--size-1) var(--space);
-  border: var(--border);
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  min-inline-size: var(--width-button);
+  padding: var(--button-pad);
   border-radius: var(--radius-round);
-  border-color: var(--apl-blue);
-  background: var(--apl-blue);
+  background: var(--accent-fill);
+  font-family: var(--font-ui);
+  font-size: var(--type-lg);
+  font-weight: var(--font-weight-6);
+  line-height: var(--leading-button);
+  letter-spacing: var(--tracking-text);
+  white-space: nowrap;
   text-decoration: none;
+  transition:
+    filter var(--duration-press) ease,
+    scale var(--duration-press) ease;
 }
 
 .cta-button,
 .cta-button:visited {
-  color: white;
+  color: var(--on-accent);
 }
 
 .cta-button:hover {
   text-decoration: none;
-  background-color: var(--apl-blue-hover);
+  filter: brightness(1.08);
 }
 
+.cta-button:active {
+  scale: 0.97;
+  filter: brightness(0.95);
+}
+
+.cta-button:focus-visible {
+  outline: var(--focus-width) solid var(--accent-ring);
+  outline-offset: var(--border-size-2);
+}
+
+.cta-button__detail {
+  font-size: var(--type-2xs);
+  font-weight: var(--font-weight-4);
+  opacity: 0.85;
+}
+
+/* Secondary: a grey fill, as macOS draws it on a window */
 .cta-button--secondary {
-  background: transparent;
+  background: var(--fill);
+}
+
+.cta-button--secondary:hover {
+  filter: none;
+  background: var(--fill-hover);
 }
 
 .cta-button--secondary,
 .cta-button--secondary:visited {
-  color: var(--apl-blue);
+  color: var(--text-heading);
 }
 
-.cta-button--secondary:hover {
-  background-color: var(--blue-3);
+@media (prefers-reduced-motion: reduce) {
+  .cta-button {
+    transition: none;
+  }
+
+  .cta-button:active {
+    scale: none;
+  }
 }

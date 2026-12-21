@@ -20,18 +20,7 @@ releaseNotesRenderer.heading = function (token) {
     return renderHeading(token);
   }
 
-  const labelClassByHeading: Record<string, string> = {
-    changed: "release-notes__label--change",
-    fixed: "release-notes__label--fix",
-    new: "release-notes__label--new",
-    notes: "release-notes__label--note",
-    "known issues": "release-notes__label--issue",
-  };
-  const labelClassName =
-    labelClassByHeading[token.text.trim().toLowerCase()] ??
-    "release-notes__label--note";
-
-  return `<h3 class="release-notes__label ${labelClassName}">${this.parser.parseInline(token.tokens)}</h3>`;
+  return `<h3 class="release-notes__label">${this.parser.parseInline(token.tokens)}</h3>`;
 };
 
 const releaseSections = await getReleaseNotes();

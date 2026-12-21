@@ -1,119 +1,62 @@
 ---
+// A feature: a centred heading, then one or more cropped screenshots that
+// fade out at the bottom, each with its text beside it. Size says how much a
+// feature matters: large ones are why someone buys Finbar.
 import "./Feature.css";
-import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import { renderMarkdown } from "../utils/renderMarkdown";
-import Video from "./Video.astro";
+import FeatureImage from "./FeatureImage.astro";
+import { getStill, stills, type StillName } from "./finbar-demo/scenes";
 
-type MediaItem = {
-  src: ImageMetadata | string;
-  alt?: string;
-  poster?: ImageMetadata | string;
-  text?: string;
-  wantsBackground?: boolean;
-  width?: number;
-  height?: number;
+type Shot = {
+  image: StillName | "rules";
+  /** The side the screenshot sits on. */
+  side: "left" | "right";
+  text: string;
+  /** Large proves the headline, small supports it. */
+  size?: "large" | "medium" | "small";
 };
 
 interface Props {
-  body?: string;
-  mediaItems?: MediaItem[];
   title: string;
-  subtitle?: string;
+  subtitle: string;
+  size?: "large" | "medium";
+  /** Centred text, for a feature that brings its own art in the slot. */
+  body?: string;
+  shots?: Shot[];
+  class?: string;
 }
 
-const { body, mediaItems = [], subtitle, title } = Astro.props;
-const hasCustomMedia = Astro.slots.has("default");
-
-const isVideo = (src: ImageMetadata | string) =>
-  typeof src === "string" && /\.(mp4|webm|mov)(?:[?#].*)?$/i.test(src);
-
-const getImageDimension = (
-  mediaItem: MediaItem,
-  dimension: "width" | "height",
-) =>
-  mediaItem[dimension] ??
-  (typeof mediaItem.src === "string" ? undefined : mediaItem.src[dimension]);
-
-const renderedMediaItems = await Promise.all(
-  mediaItems.map(async (mediaItem) => ({
-    ...mediaItem,
-    textHTML: mediaItem.text ? await renderMarkdown(mediaItem.text) : undefined,
-  })),
+const { title, subtitle, size = "medium", body, shots = [], class: className } = Astro.props;
+const bodyHTML = body && (await renderMarkdown(body));
+const renderedShots = await Promise.all(
+  shots.map(async (shot) => ({ ...shot, textHTML: await renderMarkdown(shot.text) })),
 );
-const bodyHTML = body ? await renderMarkdown(body) : undefined;
-const subtitleHTML = subtitle ? await renderMarkdown(subtitle) : undefined;
+const rules = {
+  label: "Finbar’s rule editor, excluding Safari’s History and Bookmarks menus from search",
+  fade: 55,
+};
+const wideFade = (image: Shot["image"]) => {
+  const wide = `${image}-wide`;
+  return wide in stills ? `; --fade-wide: ${stills[wide as StillName].fade}%` : "";
+};
+const about = (image: Shot["image"]) => (image === "rules" ? rules : getStill(image));
 ---
 
-<section class="section feature" data-js-feature>
-  <div class="feature-texts-container">
-    <h3 class="feature__title" data-js-feature-title>
-      {title}
-    </h3>
-    {subtitleHTML && (
-      <div
-        class="feature__subtitle"
-        data-js-feature-subtitle
-        set:html={subtitleHTML}
-      />
-    )}
-    {bodyHTML && (
-      <div class="feature__body" data-js-feature-body set:html={bodyHTML} />
-    )}
-  </div>
-  <div class="feature-media-container">
-    {
-      hasCustomMedia ? (
-        <slot />
-      ) : (
-        <ul
-          class:list={[
-            "feature__media",
-            renderedMediaItems.length > 1 && ["carousel", "carousel--feature"],
-          ]}
-        >
-          {renderedMediaItems.map((mediaItem) => {
-            const width = getImageDimension(mediaItem, "width");
-            const height = getImageDimension(mediaItem, "height");
-            const imageDimensions = {
-              ...(width !== undefined ? { width } : {}),
-              ...(height !== undefined ? { height } : {}),
-            };
-
-            return (
-              <li class="feature__media-item" data-js-feature-media-item>
-                <article class="feature__card">
-                  <div class="feature__card-media">
-                    {isVideo(mediaItem.src) ? (
-                      <Video
-                        class="feature__card-media-element"
-                        src={mediaItem.src as string}
-                        poster={mediaItem.poster}
-                        width={width}
-                        height={height}
-                      />
-                    ) : (
-                      <Image
-                        class="feature__card-media-element"
-                        src={mediaItem.src as ImageMetadata}
-                        alt={mediaItem.alt ?? ""}
-                        {...imageDimensions}
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-                  {mediaItem.textHTML && (
-                    <div
-                      class="feature__card-body"
-                      set:html={mediaItem.textHTML}
-                    />
-                  )}
-                </article>
-              </li>
-            );
-          })}
-        </ul>
-      )
-    }
-  </div>
+<section class:list={["section feature", `feature--${size}`, className]} id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
+  <header class="feature__header">
+    <h3 class="feature__title">{title}</h3>
+    <p class="feature__subtitle">{subtitle}</p>
+    {bodyHTML && <div class="feature__body" set:html={bodyHTML} />}
+  </header>
+  {
+    renderedShots.map(({ image, side, textHTML, size = "medium" }) => (
+      <div class:list={["feature__row", `feature__row--${size}`, `feature__row--${side}`]}>
+        <div class="feature__shot" style={`--fade-close: ${about(image).fade}%${wideFade(image)}`}>
+          <FeatureImage name={image} alt={about(image).label} size={size} />
+        </div>
+        <div class="feature__text" set:html={textHTML} />
+      </div>
+    ))
+  }
+  <slot />
 </section>

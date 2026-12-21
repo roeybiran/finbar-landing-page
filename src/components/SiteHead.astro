@@ -8,6 +8,7 @@ interface Props {
   ogImage: string;
   currentURL: string;
   appIcon: ImageMetadata;
+  appIconDark?: ImageMetadata | undefined;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   ogImage,
   currentURL,
   appIcon,
+  appIconDark,
 }: Props = Astro.props;
 
 
@@ -27,6 +29,9 @@ const ogImageUrl = `${protocol}//${hostname}${port ? `:${port}` : ""}${ogImage}`
 ---
 
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <Skeleton />
   <link rel="icon" href="/favicon.ico" />
   <link
@@ -34,12 +39,20 @@ const ogImageUrl = `${protocol}//${hostname}${port ? `:${port}` : ""}${ogImage}`
     type={`image/${appIcon.format}`}
     href={appIcon.src}
   />
+  {
+    appIconDark && (
+      <link
+        rel="icon"
+        type={`image/${appIconDark.format}`}
+        href={appIconDark.src}
+        media="(prefers-color-scheme: dark)"
+      />
+    )
+  }
   <link rel="apple-touch-icon" href={appIcon.src} />
 
   <title>{pageTitle}</title>
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width" />
   <meta name="description" content={pageDescription} />
 
   <meta property="og:title" content={pageTitle} />

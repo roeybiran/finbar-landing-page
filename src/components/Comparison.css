@@ -1,0 +1,100 @@
+.comparison {
+  position: relative;
+  display: grid;
+  gap: var(--space-xl);
+  margin-block-start: calc(var(--feature-gap) - var(--page-gap));
+}
+
+.comparison::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--feature-gap) / -2);
+  inset-inline: 10%;
+  block-size: var(--border-size-1);
+  background: var(--separator);
+}
+
+.comparison__title {
+  max-inline-size: var(--size-header-1);
+  margin: 0;
+  margin-inline: auto;
+  font-size: var(--type-comparison);
+  font-weight: var(--font-weight-7);
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-headline);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.comparison__table {
+  inline-size: 100%;
+  max-inline-size: var(--width-table);
+  margin-inline: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  th,
+  td {
+    padding: var(--size-3) var(--size-2);
+    border-block-end: var(--border-size-1) solid var(--separator);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  thead :is(th, td) {
+    font-weight: var(--font-weight-6);
+    line-height: var(--font-lineheight-1);
+    color: var(--text-secondary);
+  }
+
+  thead :is(th, td):first-child {
+    inline-size: 50%;
+  }
+
+  tbody th {
+    padding-inline-start: 0;
+    font-weight: var(--font-weight-5);
+    line-height: var(--leading-row);
+    text-align: start;
+    text-wrap: pretty;
+    color: var(--text-heading);
+  }
+
+  tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+
+  .comparison__own {
+    background: var(--ui-bg);
+  }
+
+  thead .comparison__own {
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    color: var(--text-heading);
+  }
+
+  tbody tr:last-child .comparison__own {
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+  }
+}
+
+.comparison__mark {
+  display: block;
+  inline-size: var(--size-mark);
+  block-size: var(--size-mark);
+  margin-inline: auto;
+  fill: var(--positive);
+
+  path {
+    fill: none;
+    stroke: var(--on-accent);
+    stroke-width: var(--icon-stroke-thick);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.comparison__mark--no {
+  fill: var(--text-secondary);
+}

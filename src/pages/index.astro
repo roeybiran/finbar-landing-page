@@ -1,14 +1,12 @@
 ---
 import "./index.css";
 import Feature from "../components/Feature.astro";
+import Comparison from "../components/Comparison.astro";
 import CTAButton from "../components/CTAButton.astro";
-import DynamicImageContainer from "../components/DynamicImageContainer.astro";
 import ExtraFeature from "../components/ExtraFeature.astro";
 import Hero from "../components/Hero.astro";
-import HomeAnimations from "../components/HomeAnimations.astro";
 import Review from "../components/Review.astro";
-import { Image } from "astro:assets";
-import Splash from "../components/Splash.astro";
+import ThemedImage from "../components/ThemedImage.astro";
 import ThemeMarquee from "../components/ThemeMarquee.astro";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
@@ -27,21 +25,23 @@ const introHTML = await renderMarkdown(app.intro);
 const extraFeatures = await Promise.all(
   (app.extraFeatures ?? []).map(async (feature) => ({
     ...feature,
-    contentHTML: await renderMarkdown(feature.content),
+    // The title runs into its description: "**Title.** Description".
+    contentHTML: await renderMarkdown(`**${feature.title}.** ${feature.content}`),
   })),
 );
 ---
 
 <SiteLayout mainClass={["home", "home--landing"]}>
   <Hero
+    productName={app.name}
+    appIcon={app.appIcon}
+    appIconDark={app.appIconDark}
     tagline={app.tagline}
-    heroImage={app.heroImage}
     downloadLink={downloadLink}
     buyLink={buyLink}
-    badges={app.badges}
   />
 
-  <div class="page__content">
+  <div class="page__content | sheet">
     <section class="section intro" data-js-animate set:html={introHTML} />
 
     {
@@ -50,7 +50,7 @@ const extraFeatures = await Promise.all(
           <header class="section__header | center">
             <h2 class="section__title sr-only">What People are Saying</h2>
           </header>
-          <ul class="reviews__list | carousel">
+          <ul class="reviews__list">
             {app.reviews.map((review) => (
               <li>
                 <Review {...review} />
@@ -64,20 +64,19 @@ const extraFeatures = await Promise.all(
     <h2 class="section__title sr-only">Features</h2>
 
     <div class="features">
-      <Content components={{ Feature, Image, ThemeMarquee }} />
+      <Content components={{ Feature, ThemeMarquee }} />
     </div>
 
     {
       extraFeatures.length > 0 && (
-        <section class="section extra-features">
+        <section class="section extra-features" id="more-features">
           <header class="extra-features__header">
-            <h2 class="extra-features__title sr-only">Even More</h2>
+            <h2 class="extra-features__title">And there’s more…</h2>
           </header>
           <div class="extra-features__content" data-js-animate>
             {extraFeatures.map((feature) => (
               <ExtraFeature
-                image={feature.image}
-                title={feature.title}
+                isNew={feature.isNew}
                 contentHTML={feature.contentHTML}
               />
             ))}
@@ -86,23 +85,31 @@ const extraFeatures = await Promise.all(
       )
     }
 
+    {app.comparison && <Comparison name={app.name} {...app.comparison} />}
+
     <section class="section footer-cta" data-js-footer-cta>
       <div data-js-footer-icon>
-        <DynamicImageContainer
-          image={app.appIcon}
+        <ThemedImage
+          src={app.appIcon}
+          darkSrc={app.appIconDark}
           class="footer-cta__icon"
           alt=""
+          width={128}
+          height={128}
+          densities={[1, 2, 3]}
         />
       </div>
       <p class="footer-cta__slogan" data-js-split>
         {app.footerSlogan}
       </p>
       <div class="footer-cta__actions" data-js-footer-actions>
-        <CTAButton href={downloadLink}>Try Now</CTAButton>
+        <CTAButton href={downloadLink} detail="Free trial">Download</CTAButton>
+        <CTAButton href={buyLink} variant="secondary" detail="One-time purchase">
+          Buy Now
+        </CTAButton>
       </div>
     </section>
   </div>
-
-  <Splash image={app.appIcon} />
-  <HomeAnimations />
 </SiteLayout>
+
+<script src="../scripts/reviews-masonry.ts"></script>

@@ -1,0 +1,57 @@
+---
+// Finbar's panel in one theme. Its shadow is left to the page.
+import "../components/finbar-demo/finbar-demo.css";
+import { layoutRows, renderDefs, renderPanel, WIDTH, type Row } from "../components/finbar-demo/render";
+import { slug, type Palette } from "../components/finbar-demo/themes";
+
+interface Props {
+  name: string;
+  palette: Palette;
+}
+
+const { name, palette } = Astro.props;
+const id = `theme-${slug(name)}`;
+
+// The same panel in every theme: Finder's menus, plus two scripts.
+const apple = "";
+const rows: Row[] = [
+  { h: "Menu Items" },
+  { t: apple, i: 0, c: 15, q: 1 },
+  { t: "Finder", i: 0, c: 8, q: 2 },
+  { t: "File", i: 0, c: 36, q: 3 },
+  { t: "Edit", i: 0, c: 16, q: 4 },
+  { t: "View", i: 0, c: 20, q: 5 },
+  { t: "Go", i: 0, c: 23, q: 6 },
+  { t: "Window", i: 0, c: 20, q: 7 },
+  { t: "Help", i: 0, c: 2, q: 8 },
+  { h: "Scripts" },
+  { t: "Duplicate Tab", i: 2, q: 9 },
+  { t: "Invert Selection", i: 2 },
+];
+const panelScene = {
+  timeline: { duration: 0, app: "finder" as const, rows, frames: [] },
+  panel: { x: 0, y: 0, scale: 1, maxHeight: 1000 },
+};
+const frame = { t: 0, r: rows.map((_, i) => i), o: 1 as const, l: 1 as const, sel: 1, fl: apple, fr: "12 Items" };
+
+const variables = (p: Palette) =>
+  [
+    `--material: ${p.bg}`, `--window: ${p.bg}`, `--text: ${p.text}`, `--secondary: ${p.secondary}`,
+    `--tertiary: ${p.secondary}`, `--icon: ${p.icon}`, `--hairline: ${p.hairline}`, `--sel: ${p.sel}`,
+    `--sel-text: ${p.selText}`, `--sel-pill: ${p.accent}`, `--count-text: ${p.count}`,
+    `--count-bg: ${p.countBg}`, `--quick-text: ${p.quick}`, `--quick-bg: ${p.quickBg}`, `--seg: ${p.seg}`,
+    `--panel-edge: rgb(255 255 255 / 0.08)`,
+  ].join("; ");
+const { height } = layoutRows(rows, true, panelScene.panel.maxHeight);
+---
+
+<svg class="theme-panel finbar-demo" viewBox={`0 0 ${WIDTH} ${height}`} style={variables(palette)}>
+  <Fragment set:html={renderDefs(id)} />
+  <Fragment set:html={renderPanel(id, panelScene, frame, "")} />
+</svg>
+
+<style>
+  .theme-panel :global(.fd-panel-shadow) {
+    display: none;
+  }
+</style>

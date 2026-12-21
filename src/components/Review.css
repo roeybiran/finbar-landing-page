@@ -1,32 +1,26 @@
+/* A review card, as the App Store shows them: one rounded tile with the
+   rating, the words and who wrote them. */
 .review {
-  font-size: var(--font-size-fluid-1);
-  padding: var(--space);
+  block-size: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--size-4);
+  padding: var(--card-pad);
+  border-radius: var(--radius-card);
   background: var(--ui-bg);
-  border-radius: var(--card-radius);
-  color: var(--text-secondary);
-  block-size: 100%;
 }
 
-.review__link {
-  block-size: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space);
-  color: inherit;
-  text-decoration: none;
-}
-
-.review__link:visited,
-.review__link:active,
-.review__link:hover {
-  color: inherit;
-  text-decoration: none;
+.review__quote {
+  margin: 0;
 }
 
 .review__text {
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-5);
+  line-height: var(--leading-quote);
+  letter-spacing: var(--tracking-text);
+  color: var(--text-heading);
   text-wrap: balance;
-  font-family: var(--font-serif);
 }
 
 .review__text::before {
@@ -38,27 +32,77 @@
 }
 
 .review__cite {
-  display: flex;
+  display: inline-flex;
   gap: var(--size-2);
-  flex-wrap: wrap;
   align-items: center;
-  color: var(--text-primary);
-  font-size: var(--font-size-0);
-  font-style: italic;
+  font-size: var(--type-sm);
+}
+
+.review__cite,
+.review__cite:visited {
+  color: var(--text-secondary);
+}
+
+/* Underline the words only, not the gaps around the icons. */
+.review__cite,
+.review__cite:hover {
+  text-decoration: none;
+}
+
+.review__cite:hover .review__source {
+  text-decoration: underline;
+}
+
+/* Raised like a superscript, right after the last word */
+.review__external {
+  display: inline;
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  margin-inline-start: 0.15em;
+  vertical-align: 0.55em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke-thin);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .review__avatar {
-  inline-size: var(--size-5);
-  block-size: var(--size-5);
+  inline-size: var(--size-avatar);
+  block-size: var(--size-avatar);
   border-radius: 50%;
   object-fit: cover;
   flex: none;
+  box-shadow: var(--avatar-ring);
+}
+
+.review__reviewer {
+  font-weight: var(--font-weight-6);
+  color: var(--text-primary);
 }
 
 .review__reviewer::after {
   content: ", ";
+  font-weight: normal;
 }
 
-.review__platform::before {
-  color: var(--border-secondary);
+.review__platform {
+  font-style: normal;
+}
+
+.review__avatar--monogram {
+  display: grid;
+  place-items: center;
+  /* Like a Contacts monogram */
+  background: var(--monogram-bg);
+  color: var(--on-accent);
+  font-size: var(--type-xs);
+  font-weight: var(--font-weight-6);
+}
+
+.review__rating {
+  margin-block-end: var(--size-2);
+  color: var(--rating);
+  font-size: var(--type-md);
+  letter-spacing: var(--tracking-rating);
 }

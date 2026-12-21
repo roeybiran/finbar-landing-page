@@ -1,0 +1,36 @@
+---
+// An <Image> that swaps to a dark variant when the system is in dark mode.
+// Only the matching source is downloaded.
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { ComponentProps } from "astro/types";
+
+type Props = ComponentProps<typeof Image> & {
+  darkSrc?: ImageMetadata | undefined;
+};
+
+const { darkSrc, ...imageProps } = Astro.props;
+
+const dark = darkSrc
+  ? await getImage({ ...imageProps, src: darkSrc } as Parameters<
+      typeof getImage
+    >[0])
+  : undefined;
+const darkSrcSet = dark ? dark.srcSet.attribute || dark.src : undefined;
+const sizes = typeof imageProps.sizes === "string" ? imageProps.sizes : undefined;
+---
+
+{
+  darkSrcSet ? (
+    <picture>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset={darkSrcSet}
+        sizes={sizes}
+      />
+      <Image {...imageProps} />
+    </picture>
+  ) : (
+    <Image {...imageProps} />
+  )
+}
