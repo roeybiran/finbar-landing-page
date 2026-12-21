@@ -1,13 +1,13 @@
 .site-footer {
   color: var(--text-secondary);
-  margin-block-start: 1.5rem;
-  padding-block: 1.5rem 1rem;
-  border-block-start: 1px solid var(--separator);
-  font-size: 0.8rem;
+  margin-block-start: var(--size-5);
+  padding-block: var(--size-5) var(--size-3);
+  border-block-start: var(--border-size-1) solid var(--separator);
+  font-size: var(--type-xs);
 }
 
 .site-footer__inner {
-  inline-size: min(100% - 2 * var(--space), 64rem);
+  inline-size: min(100% - 2 * var(--space), var(--width-page));
   margin-inline: auto;
   padding-inline: var(--space);
   display: grid;
@@ -17,13 +17,13 @@
 /* The name and the links, centred, with a dot in each gap: a dotted rule cut
    down to a single dot. Without support for gap rules, just the gaps. */
 .site-footer__nav {
-  --dot: 3px;
+  --dot: var(--space-hair);
   --line: var(--size-5);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  column-gap: 1.5rem;
+  column-gap: var(--size-5);
   column-rule: var(--dot) dotted var(--text-secondary);
   column-rule-inset: calc((var(--line) - var(--dot)) / 2);
 }
@@ -37,8 +37,8 @@
 .site-footer__heading {
   margin: 0;
   color: var(--text-heading);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: var(--type-xs);
+  font-weight: var(--font-weight-6);
   line-height: var(--font-lineheight-1);
 }
 
@@ -59,7 +59,7 @@
   align-items: center;
   min-block-size: var(--size-5);
   color: var(--text-primary);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   text-decoration: none;
 }
 
@@ -86,7 +86,7 @@
 
   a {
     display: block;
-    transition: opacity 0.15s;
+    transition: opacity var(--duration-press);
   }
 
   a:hover {
@@ -95,13 +95,13 @@
 
   img {
     display: block;
-    block-size: 30px;
+    block-size: var(--size-badge);
     inline-size: auto;
   }
 }
 
 .site-footer__copyright {
   color: inherit;
-  font-size: 0.72rem;
+  font-size: var(--type-2xs);
   text-align: center;
 }

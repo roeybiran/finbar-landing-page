@@ -1,88 +1,14 @@
 @import url(./_reset.css);
-@import "open-props/style";
-@import "open-props/durations";
-@import "@radix-ui/colors/gray.css";
-@import "@radix-ui/colors/gray-alpha.css";
-@import "@radix-ui/colors/blue.css";
-@import "@radix-ui/colors/plum.css";
-@import "@radix-ui/colors/yellow.css";
-@import "@radix-ui/colors/green.css";
+@import url(./tokens.css);
 @import url(./utils.css);
 
-/* 1 => App background
-2 => Subtle background
-3 => UI element background
-4 => Hovered UI element background
-5 => Active / Selected UI element background
-6 => Subtle borders and separators
-7 => UI element border and focus rings
-8 => Hovered UI element border
-9 => Solid backgrounds
-10 => Hovered solid backgrounds
-11 => Low-contrast text
-12 => High-contrast text
-*/
-
 :root {
-  --font-ui:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue",
-    Arial, sans-serif;
-  --font-display:
-    -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-code:
-    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --font-monospace-code: var(--font-code);
-
-  /* Modern macOS materials: Liquid Glass for bars, menus and controls. */
-  --glass: rgb(255 255 255 / 0.72);
-  --glass-edge: rgb(255 255 255 / 0.6);
-  --glass-blur: blur(24px) saturate(1.8);
-  --glass-shadow:
-    inset 0 0.5px 0 rgb(255 255 255 / 0.9),
-    0 0 0 0.5px rgb(0 0 0 / 0.08),
-    0 8px 28px rgb(0 0 0 / 0.12);
-  --fill: rgb(120 120 128 / 0.12);
-  --fill-hover: rgb(120 120 128 / 0.18);
-  --separator: rgb(60 60 67 / 0.14);
-  --sheet-bg: #fff;
-  --text-heading: #1d1d1f;
-  --accent: #0a84ff;
-  --accent-fill: #0a7cf2;
-
-  --space: var(--size-3);
-  --space-xl: var(--size-6);
-  --ease: var(--ease-3);
-  --bold: var(--font-weight-7);
-  --border-width: var(--border-size-1);
-  --app-features-max-inline-size: calc(
-    var(--size-lg) - var(--size-4) - var(--size-px-5)
-  );
-  --app-icon-radius: calc(var(--radius-2) + var(--border-size-1));
-  --border: var(--border-color) solid var(--border-width);
-  --border-subtle: var(--border-color-subtle) solid var(--border-width);
-  --card-radius: var(--radius-3);
-
-  --app-bg: var(--sheet-bg);
-  --border-color-subtle: var(--gray-6);
-  --border-color: var(--gray-7);
-  --border-color-hover: var(--gray-8);
-  --link-visited: var(--link);
-  --link: #0066cc;
-  --text-primary: #1d1d1f;
-  --text-secondary: #6e6e73;
-  --ui-bg: #f5f5f7;
-
-  --site-header-height: 1.75rem;
-
-  color-scheme: light dark;
-  scroll-behavior: smooth;
-  scroll-padding-block-start: calc(var(--site-header-height) + 1rem);
+  scroll-padding-block-start: calc(var(--site-header-height) + var(--size-3));
   font-family: var(--font-ui);
-  font-size: 15px;
+  font-size: var(--type-root);
   color: var(--text-primary);
   background-color: var(--app-bg);
-  line-height: 1.55;
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -92,59 +18,15 @@ h3,
 h4 {
   font-family: var(--font-display);
   color: var(--text-heading);
-  letter-spacing: -0.015em;
+  letter-spacing: var(--tracking-heading);
 }
 
 ::selection {
-  background: rgb(10 132 255 / 0.25);
+  background: var(--selection-bg);
 }
 
 picture {
   display: contents;
-}
-
-/* Dark mode: graphite */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --glass: rgb(40 40 46 / 0.66);
-    --glass-edge: rgb(255 255 255 / 0.12);
-    --glass-shadow:
-      inset 0 0.5px 0 rgb(255 255 255 / 0.16),
-      0 0 0 0.5px rgb(0 0 0 / 0.5),
-      0 8px 28px rgb(0 0 0 / 0.4);
-    --fill: rgb(120 120 128 / 0.24);
-    --fill-hover: rgb(120 120 128 / 0.32);
-    --separator: rgb(84 84 88 / 0.6);
-    --sheet-bg: #1e1e20;
-    --text-heading: #f5f5f7;
-    --text-primary: #e8e8ed;
-    --text-secondary: #98989d;
-    --accent: #0a84ff;
-    --link: #2997ff;
-    --ui-bg: #2c2c2e;
-    --app-bg: var(--sheet-bg);
-
-    /* Radix scales still used by release-note labels and borders */
-    --gray-6: #3a3d42;
-    --gray-7: #474b51;
-    --gray-8: #5b6067;
-    --green-3: #132d21;
-    --green-7: #20573e;
-    --green-11: #71d083;
-    --plum-3: #2f1a35;
-    --plum-7: #5e3069;
-    --plum-11: #e49df0;
-    --yellow-3: #2d2305;
-    --yellow-7: #524202;
-    --yellow-11: #f5e147;
-    --blue-3: #0d2847;
-    --blue-7: #205d9e;
-    --blue-11: #70b8ff;
-  }
-
-  ::selection {
-    background: rgb(10 132 255 / 0.4);
-  }
 }
 
 a {
@@ -166,11 +48,11 @@ p {
 kbd {
   font-family: var(--font-ui);
   font-size: 0.85em;
-  font-weight: 500;
-  padding: 0.05em 0.45em;
-  border-radius: 6px;
+  font-weight: var(--font-weight-5);
+  padding: var(--key-pad);
+  border-radius: var(--radius-key);
   background: var(--fill);
-  box-shadow: inset 0 0 0 0.5px var(--separator);
+  box-shadow: inset 0 0 0 var(--hairline-width) var(--separator);
 }
 
 code,
@@ -287,6 +169,6 @@ h3 {
 :not(pre) > code {
   background: var(--ui-bg);
   padding-inline: var(--size-1);
-  font-family: var(--font-monospace-code);
+  font-family: var(--font-code);
   word-wrap: normal;
 }

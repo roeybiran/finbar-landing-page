@@ -1,11 +1,11 @@
 .support-header {
-  padding: 1.5rem var(--space) 0;
+  padding: var(--size-5) var(--space) 0;
 }
 
 .page-support {
-  inline-size: min(100% - 2 * var(--space), 64rem);
-  margin: 1.5rem auto 3rem;
-  padding-block: clamp(1.25rem, 4vw, 2.5rem);
+  inline-size: min(100% - 2 * var(--space), var(--width-page));
+  margin: var(--size-5) auto var(--size-8);
+  padding-block: var(--support-pad);
 }
 
 .help-page__title {
@@ -29,7 +29,7 @@
   margin-block-start: var(--size-5);
   padding-block-start: var(--size-1);
   font-size: var(--font-size-1);
-  font-weight: var(--bold);
+  font-weight: var(--font-weight-7);
 }
 
 .page-support__content > h2:first-child {
@@ -44,18 +44,18 @@
   inline-size: fit-content;
   max-inline-size: 100%;
   margin-inline: auto;
-  padding: 3px;
-  border-radius: 999px;
+  padding: var(--space-hair);
+  border-radius: var(--radius-round);
   background: var(--fill);
 }
 
 .support-tabs__link,
 .support-tabs__link:visited {
-  padding: 0.3rem 0.95rem;
-  border-radius: 999px;
+  padding: var(--tab-pad);
+  border-radius: var(--radius-round);
   color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: var(--type-sm);
+  font-weight: var(--font-weight-5);
   text-decoration: none;
 }
 
@@ -65,15 +65,7 @@
 }
 
 .support-tabs__link[aria-current="page"] {
-  background: var(--sheet-bg);
-  box-shadow:
-    0 0 0 0.5px rgb(0 0 0 / 0.06),
-    0 2px 6px rgb(0 0 0 / 0.12);
-  font-weight: 600;
-}
-
-@media (prefers-color-scheme: dark) {
-  .support-tabs__link[aria-current="page"] {
-    background: #636366;
-  }
+  background: var(--segment-bg);
+  box-shadow: var(--segment-shadow);
+  font-weight: var(--font-weight-6);
 }

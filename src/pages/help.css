@@ -25,7 +25,7 @@
 .help-toc {
   inline-size: 100%;
   padding: var(--space);
-  border-radius: 14px;
+  border-radius: var(--radius-panel);
   background: var(--ui-bg);
   position: sticky;
   inset-block-start: calc(var(--space) + var(--site-header-height));
@@ -115,7 +115,7 @@
 
 @media (width >= 72rem) {
   .page-support--help {
-    grid-template-columns: 18rem minmax(0, var(--size-content-3));
+    grid-template-columns: var(--width-help) minmax(0, var(--size-content-3));
     justify-content: center;
     align-items: start;
   }

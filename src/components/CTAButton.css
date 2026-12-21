@@ -4,25 +4,25 @@
   display: inline-grid;
   justify-items: center;
   align-content: center;
-  min-inline-size: 9.5rem;
-  padding: 0.6em 1.6em;
-  border-radius: 999px;
+  min-inline-size: var(--width-button);
+  padding: var(--button-pad);
+  border-radius: var(--radius-round);
   background: var(--accent-fill);
   font-family: var(--font-ui);
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: var(--type-lg);
+  font-weight: var(--font-weight-6);
+  line-height: var(--leading-button);
+  letter-spacing: var(--tracking-text);
   white-space: nowrap;
   text-decoration: none;
   transition:
-    filter 0.15s ease,
-    scale 0.15s ease;
+    filter var(--duration-press) ease,
+    scale var(--duration-press) ease;
 }
 
 .cta-button,
 .cta-button:visited {
-  color: white;
+  color: var(--on-accent);
 }
 
 .cta-button:hover {
@@ -36,13 +36,13 @@
 }
 
 .cta-button:focus-visible {
-  outline: 3px solid rgb(10 132 255 / 0.5);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--accent-ring);
+  outline-offset: var(--border-size-2);
 }
 
 .cta-button__detail {
-  font-size: 0.72rem;
-  font-weight: 400;
+  font-size: var(--type-2xs);
+  font-weight: var(--font-weight-4);
   opacity: 0.85;
 }
 

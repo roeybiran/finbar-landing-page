@@ -1,8 +1,7 @@
 .comparison {
-  --own: #f5f5f7;
   position: relative;
   display: grid;
-  gap: 2.5rem;
+  gap: var(--space-xl);
   margin-block-start: calc(var(--feature-gap) - var(--page-gap));
 }
 
@@ -11,25 +10,25 @@
   position: absolute;
   inset-block-start: calc(var(--feature-gap) / -2);
   inset-inline: 10%;
-  block-size: 1px;
+  block-size: var(--border-size-1);
   background: var(--separator);
 }
 
 .comparison__title {
-  max-inline-size: 20ch;
+  max-inline-size: var(--size-header-1);
   margin: 0;
   margin-inline: auto;
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: var(--type-comparison);
+  font-weight: var(--font-weight-7);
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-headline);
   text-align: center;
   text-wrap: balance;
 }
 
 .comparison__table {
   inline-size: 100%;
-  max-inline-size: 46rem;
+  max-inline-size: var(--width-table);
   margin-inline: auto;
   border-collapse: separate;
   border-spacing: 0;
@@ -37,15 +36,15 @@
 
   th,
   td {
-    padding: 1rem 0.5rem;
-    border-block-end: 1px solid var(--separator);
+    padding: var(--size-3) var(--size-2);
+    border-block-end: var(--border-size-1) solid var(--separator);
     text-align: center;
     vertical-align: middle;
   }
 
   thead :is(th, td) {
-    font-weight: 600;
-    line-height: 1.25;
+    font-weight: var(--font-weight-6);
+    line-height: var(--font-lineheight-1);
     color: var(--text-secondary);
   }
 
@@ -55,8 +54,8 @@
 
   tbody th {
     padding-inline-start: 0;
-    font-weight: 500;
-    line-height: 1.35;
+    font-weight: var(--font-weight-5);
+    line-height: var(--leading-row);
     text-align: start;
     text-wrap: pretty;
     color: var(--text-heading);
@@ -67,30 +66,30 @@
   }
 
   .comparison__own {
-    background: var(--own);
+    background: var(--ui-bg);
   }
 
   thead .comparison__own {
-    border-radius: 22px 22px 0 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
     color: var(--text-heading);
   }
 
   tbody tr:last-child .comparison__own {
-    border-radius: 0 0 22px 22px;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
   }
 }
 
 .comparison__mark {
   display: block;
-  inline-size: 1.4rem;
-  block-size: 1.4rem;
+  inline-size: var(--size-mark);
+  block-size: var(--size-mark);
   margin-inline: auto;
-  fill: #28a745;
+  fill: var(--positive);
 
   path {
     fill: none;
-    stroke: #fff;
-    stroke-width: 2;
+    stroke: var(--on-accent);
+    stroke-width: var(--icon-stroke-thick);
     stroke-linecap: round;
     stroke-linejoin: round;
   }
@@ -98,10 +97,4 @@
 
 .comparison__mark--no path {
   stroke: var(--text-secondary);
-}
-
-@media (prefers-color-scheme: dark) {
-  .comparison {
-    --own: #2c2c2e;
-  }
 }

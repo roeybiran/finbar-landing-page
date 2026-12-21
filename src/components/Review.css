@@ -1,15 +1,13 @@
 /* A review card, as the App Store shows them: one rounded tile with the
    rating, the words and who wrote them. */
 .review {
-  --avatar: 2rem;
-  --card: #f5f5f7;
   block-size: 100%;
   display: grid;
   grid-template-rows: 1fr auto;
-  gap: 1.25rem;
-  padding: 1.4rem 1.5rem 1.25rem;
-  border-radius: 22px;
-  background: var(--card);
+  gap: var(--size-4);
+  padding: var(--card-pad);
+  border-radius: var(--radius-card);
+  background: var(--ui-bg);
 }
 
 .review__quote {
@@ -17,10 +15,10 @@
 }
 
 .review__text {
-  font-size: 1.1rem;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-5);
+  line-height: var(--leading-quote);
+  letter-spacing: var(--tracking-text);
   color: var(--text-heading);
   text-wrap: balance;
 }
@@ -35,9 +33,9 @@
 
 .review__cite {
   display: inline-flex;
-  gap: 0.5rem;
+  gap: var(--size-2);
   align-items: center;
-  font-size: 0.85rem;
+  font-size: var(--type-sm);
 }
 
 .review__cite,
@@ -64,22 +62,22 @@
   vertical-align: 0.55em;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.4;
+  stroke-width: var(--icon-stroke-thin);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .review__avatar {
-  inline-size: var(--avatar);
-  block-size: var(--avatar);
+  inline-size: var(--size-avatar);
+  block-size: var(--size-avatar);
   border-radius: 50%;
   object-fit: cover;
   flex: none;
-  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1);
+  box-shadow: var(--avatar-ring);
 }
 
 .review__reviewer {
-  font-weight: 600;
+  font-weight: var(--font-weight-6);
   color: var(--text-primary);
 }
 
@@ -96,25 +94,15 @@
   display: grid;
   place-items: center;
   /* Like a Contacts monogram */
-  background: linear-gradient(to bottom, #a5abb4, #858b95);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
+  background: var(--monogram-bg);
+  color: var(--on-accent);
+  font-size: var(--type-xs);
+  font-weight: var(--font-weight-6);
 }
 
 .review__rating {
-  margin-block-end: 0.5rem;
-  color: #ff9f0a;
-  font-size: 0.9rem;
-  letter-spacing: 0.1em;
-}
-
-@media (prefers-color-scheme: dark) {
-  .review {
-    --card: #2c2c2e;
-  }
-
-  .review__avatar {
-    box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.12);
-  }
+  margin-block-end: var(--size-2);
+  color: var(--rating);
+  font-size: var(--type-md);
+  letter-spacing: var(--tracking-rating);
 }

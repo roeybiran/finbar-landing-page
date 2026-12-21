@@ -29,6 +29,9 @@ const ogImageUrl = `${protocol}//${hostname}${port ? `:${port}` : ""}${ogImage}`
 ---
 
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <Skeleton />
   <link rel="icon" href="/favicon.ico" />
   <link
@@ -50,8 +53,6 @@ const ogImageUrl = `${protocol}//${hostname}${port ? `:${port}` : ""}${ogImage}`
 
   <title>{pageTitle}</title>
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width" />
   <meta name="description" content={pageDescription} />
 
   <meta property="og:title" content={pageTitle} />

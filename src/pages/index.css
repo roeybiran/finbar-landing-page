@@ -1,20 +1,17 @@
 /* The content column */
 .sheet {
-  --sheet-pad: clamp(1rem, 4vw, 3rem);
   container-type: inline-size;
   position: relative;
-  inline-size: min(100% - 2 * var(--space), 64rem);
+  inline-size: min(100% - 2 * var(--space), var(--width-page));
   margin-inline: auto;
-  margin-block: 0 clamp(2rem, 5vw, 4rem);
+  margin-block: 0 var(--page-end);
 }
 
 .page__content {
-  --page-gap: clamp(3rem, 7vw, 5rem);
-  --feature-gap: clamp(6rem, 14vw, 10rem);
   display: flex;
   flex-direction: column;
   gap: var(--page-gap);
-  padding-block: clamp(2rem, 5vw, 3.5rem);
+  padding-block: var(--page-pad);
   padding-inline: var(--sheet-pad);
 }
 
@@ -30,23 +27,23 @@
   position: absolute;
   inset-block-start: calc(var(--page-gap) / -2);
   inset-inline: 10%;
-  block-size: 1px;
+  block-size: var(--border-size-1);
   background: var(--separator);
 }
 
 .intro {
   margin-inline: auto;
-  max-inline-size: 40rem;
+  max-inline-size: var(--width-intro);
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  font-size: var(--type-intro);
+  font-weight: var(--font-weight-4);
+  line-height: var(--font-lineheight-3);
+  letter-spacing: var(--tracking-text);
   color: var(--text-secondary);
   text-align: center;
 
   strong {
-    font-weight: 600;
+    font-weight: var(--font-weight-6);
     color: var(--text-heading);
   }
 }
@@ -58,24 +55,24 @@
 
 /* Masonry: reviews of different lengths pack into balanced columns. */
 .reviews__list {
-  columns: 3 17rem;
-  column-gap: 1.25rem;
+  columns: 3 var(--width-review);
+  column-gap: var(--size-4);
   margin: 0;
   padding: 0;
   list-style: none;
 
   > li {
     break-inside: avoid;
-    margin-block-end: 1.25rem;
+    margin-block-end: var(--size-4);
   }
 
   &.is-masonry {
     columns: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    grid-auto-rows: 1px;
-    gap: 0 1.25rem;
-    margin-block-end: -1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--width-review)), 1fr));
+    grid-auto-rows: var(--border-size-1);
+    gap: 0 var(--size-4);
+    margin-block-end: calc(var(--size-4) * -1);
 
     > li {
       align-self: start;
@@ -85,8 +82,8 @@
 
   @supports (display: grid-lanes) {
     display: grid-lanes;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(var(--width-review), 1fr));
+    gap: var(--size-4);
 
     > li {
       margin-block-end: 0;
@@ -109,7 +106,7 @@
   margin-block-start: calc(var(--feature-gap) - var(--page-gap));
   position: relative;
   display: grid;
-  gap: 2rem;
+  gap: var(--size-7);
 }
 
 .extra-features::before {
@@ -124,38 +121,38 @@
   max-inline-size: none;
   margin: 0;
   /* As large as the large features' headlines */
-  font-size: clamp(2.2rem, 6vw, 3.8rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: var(--type-headline);
+  font-weight: var(--font-weight-7);
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-headline);
 }
 
 .extra-features__content {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: 2.5rem 3rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--width-extra)), 1fr));
+  gap: var(--space-xl) var(--size-8);
 }
 
 .footer-cta {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 1.25rem;
-  padding-block: 1rem 0.5rem;
+  gap: var(--size-4);
+  padding-block: var(--size-3) var(--size-2);
 }
 
 .footer-cta__icon {
-  inline-size: 8rem;
-  block-size: 8rem;
+  inline-size: var(--size-footer-icon);
+  block-size: var(--size-footer-icon);
 }
 
 .footer-cta__slogan {
-  margin: 1rem 0 0;
+  margin: var(--size-3) 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  font-size: var(--type-slogan);
+  font-weight: var(--font-weight-7);
+  letter-spacing: var(--tracking-headline);
+  line-height: var(--leading-headline);
   text-align: center;
   text-wrap: balance;
   color: var(--text-heading);
@@ -165,6 +162,6 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
+  gap: var(--space-lg);
 }
 

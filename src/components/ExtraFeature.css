@@ -1,8 +1,8 @@
 /* Small features: a run-in title, then the description, no icons. */
 .extra-feature {
   color: var(--text-secondary);
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-size: var(--type-lg);
+  line-height: var(--font-lineheight-4);
 
   p {
     display: inline;
@@ -11,19 +11,19 @@
 
   strong {
     color: var(--text-heading);
-    font-weight: 600;
+    font-weight: var(--font-weight-6);
   }
 }
 
 .extra-feature__new {
   display: inline-block;
   margin-inline-end: 0.35em;
-  padding: 0.05em 0.55em 0.1em;
-  border-radius: 999px;
-  background: rgb(10 132 255 / 0.14);
+  padding: var(--badge-pad);
+  border-radius: var(--radius-round);
+  background: var(--accent-tint);
   color: var(--accent);
   font-size: 0.75em;
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: var(--font-weight-6);
+  line-height: var(--leading-quote);
   vertical-align: 0.12em;
 }

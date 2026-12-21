@@ -2,22 +2,22 @@
   position: relative;
   display: grid;
   justify-items: center;
-  padding-block: clamp(2rem, 6vw, 4.5rem) 0;
+  padding-block: var(--hero-pad) 0;
   padding-inline: var(--space);
 }
 
 .hero__stage {
   display: grid;
   justify-items: center;
-  gap: clamp(1rem, 3vw, 1.75rem);
-  inline-size: min(100%, 60rem);
+  gap: var(--hero-gap);
+  inline-size: min(100%, var(--width-hero));
   text-align: center;
 }
 
 .hero__icon-wrap {
   position: relative;
   flex: none;
-  inline-size: clamp(7rem, 16vw, 10rem);
+  inline-size: var(--width-hero-icon);
 }
 
 .hero__icon {
@@ -29,17 +29,17 @@
 .hero__titles {
   display: grid;
   justify-items: center;
-  gap: 0.75rem;
-  max-inline-size: 36rem;
+  gap: var(--space-lg);
+  max-inline-size: var(--width-text);
 }
 
 .hero__wordmark {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.75rem, 10vw, 6.25rem);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  font-size: var(--type-wordmark);
+  font-weight: var(--font-weight-7);
+  line-height: var(--font-lineheight-00);
+  letter-spacing: var(--font-letterspacing-0);
   color: var(--text-heading);
 }
 
@@ -47,27 +47,27 @@
   max-inline-size: none;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-size: var(--type-tagline);
+  font-weight: var(--font-weight-5);
+  line-height: var(--font-lineheight-1);
+  letter-spacing: var(--tracking-heading);
   color: var(--text-secondary);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-lg);
   justify-content: center;
-  margin-block-start: 0.5rem;
+  margin-block-start: var(--size-2);
 }
 
 .hero__purchase-policy {
-  font-size: 0.75rem;
+  font-size: var(--font-size-0);
   color: var(--text-secondary);
 }
 
 .hero-image-wrapper {
-  inline-size: min(100%, 64rem);
-  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
+  inline-size: min(100%, var(--width-page));
+  margin: var(--hero-image-gap) 0 0;
 }

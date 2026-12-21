@@ -1,0 +1,208 @@
+@import "open-props/sizes";
+@import "open-props/fonts";
+@import "open-props/borders";
+@import "open-props/easings";
+@import "open-props/zindex";
+@import "open-props/durations";
+@import "open-props/aspects";
+
+:root {
+  color-scheme: light dark;
+
+  /* Colors */
+  --accent: #0a84ff;
+  --accent-fill: #0a7cf2;
+  --accent-tint: rgb(10 132 255 / 0.14);
+  --accent-ring: rgb(10 132 255 / 0.5);
+  --selection-bg: rgb(10 132 255 / 0.25);
+  --on-accent: #fff;
+  --positive: #28a745;
+  --rating: #ff9f0a;
+  --sheet-bg: #fff;
+  --ui-bg: #f5f5f7;
+  --app-bg: var(--sheet-bg);
+  --text-heading: #1d1d1f;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --link: #0066cc;
+  --link-visited: var(--link);
+  --fill: rgb(120 120 128 / 0.12);
+  --fill-hover: rgb(120 120 128 / 0.18);
+  --separator: rgb(60 60 67 / 0.14);
+  --border-color: #cecece;
+  --border-color-hover: #bbbbbb;
+  --monogram-bg: linear-gradient(to bottom, #a5abb4, #858b95);
+  --image-loading-base: 240 240 240;
+  --image-loading-shine: 232 232 232;
+
+  /* Typefaces */
+  --font-ui:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-code:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type sizes between the Open Props steps, then the fluid headlines */
+  --type-root: 93.75%;
+  --type-2xs: 0.72rem;
+  --type-xs: 0.8rem;
+  --type-sm: 0.85rem;
+  --type-md: 0.9rem;
+  --type-lg: 1.05rem;
+  --type-menubar-compact: calc(13rem / 15);
+  --type-intro: clamp(1.15rem, 2vw, 1.35rem);
+  --type-tagline: clamp(1.2rem, 2.4vw, 1.55rem);
+  --type-tile: clamp(var(--font-size-4), 2.6vw, 1.9rem);
+  --type-feature: clamp(1.6rem, 3vw, 2.1rem);
+  --type-comparison: clamp(var(--font-size-5), 5vw, 3.2rem);
+  --type-slogan: clamp(2.2rem, 5.5vw, 3.6rem);
+  --type-headline: clamp(2.2rem, 6vw, 3.8rem);
+  --type-wordmark: clamp(3.75rem, 10vw, 6.25rem);
+
+  --leading-headline: 1.05;
+  --leading-feature: 1.12;
+  --leading-button: 1.2;
+  --leading-row: 1.35;
+  --leading-quote: 1.4;
+  --leading-body: 1.55;
+
+  --tracking-headline: -0.035em;
+  --tracking-feature: -0.03em;
+  --tracking-heading: -0.015em;
+  --tracking-text: -0.01em;
+  --tracking-rating: 0.1em;
+
+  /* Spacing between the Open Props steps */
+  --space: var(--size-3);
+  --space-hair: 3px;
+  --space-menu: 5px;
+  --space-3xs: 0.2rem;
+  --space-2xs: 0.35rem;
+  --space-xs: 0.4rem;
+  --space-sm: 0.45rem;
+  --space-md: 0.6rem;
+  --space-lg: 0.75rem;
+  --space-xl: 2.5rem;
+
+  /* Fluid spacing */
+  --sheet-pad: clamp(var(--size-3), 4vw, var(--size-8));
+  --page-gap: clamp(var(--size-8), 7vw, var(--size-10));
+  --feature-gap: clamp(6rem, 14vw, var(--size-12));
+  --page-pad: clamp(var(--size-7), 5vw, 3.5rem);
+  --page-end: clamp(var(--size-7), 5vw, var(--size-9));
+  --support-pad: clamp(var(--size-4), 4vw, var(--space-xl));
+  --hero-pad: clamp(var(--size-7), 6vw, 4.5rem);
+  --hero-gap: clamp(var(--size-3), 3vw, var(--size-6));
+  --hero-image-gap: clamp(var(--size-5), 4vw, var(--size-8));
+  --tile-pad: clamp(var(--size-5), 3vw, 2.25rem);
+  --card-pad: 1.4rem var(--size-5) var(--size-4);
+  --button-pad: 0.6em 1.6em;
+  --badge-pad: 0.05em 0.55em 0.1em;
+  --key-pad: 0.05em 0.45em;
+  --tab-pad: 0.3rem 0.95rem;
+
+  --shot-room: 14px;
+
+  /* Widths and component sizes */
+  --width-page: 64rem;
+  --width-hero: 60rem;
+  --width-table: 46rem;
+  --width-intro: 40rem;
+  --width-feature: 38rem;
+  --width-text: 36rem;
+  --width-help: 18rem;
+  --width-review: 17rem;
+  --width-extra: 14rem;
+  --width-menu: 13rem;
+  --width-menu-compact: 12rem;
+  --width-button: 9.5rem;
+  --width-hero-icon: clamp(7rem, 16vw, var(--size-12));
+  --width-theme: min(66vw, var(--size-14));
+  --size-footer-icon: 8rem;
+  --size-avatar: var(--size-7);
+  --size-mark: 1.4rem;
+  --size-menu-icon: 15px;
+  --size-badge: 30px;
+  --site-header-height: var(--size-6);
+
+  /* Shapes */
+  --hairline-width: 0.5px;
+  --border-width: var(--border-size-1);
+  --border: var(--border-color) solid var(--border-width);
+  --radius-key: 6px;
+  --radius-menu-item: 7px;
+  --radius-menu: 12px;
+  --radius-shot: 12px;
+  --radius-panel: 14px;
+  --radius-card: 22px;
+  --radius-tile: 28px;
+  --radius-app-icon: calc(var(--radius-2) + var(--border-size-1));
+  --focus-width: 3px;
+  --icon-stroke: 1.5;
+  --icon-stroke-thin: 1.4;
+  --icon-stroke-thick: 2;
+
+  /* Materials and shadows */
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-blur: blur(24px) saturate(1.8);
+  --glass-shadow:
+    inset 0 var(--hairline-width) 0 rgb(255 255 255 / 0.9),
+    0 0 0 var(--hairline-width) rgb(0 0 0 / 0.08),
+    0 8px 28px rgb(0 0 0 / 0.12);
+  --bar-bg: rgb(246 246 248 / 0.78);
+  --bar-blur: blur(30px) saturate(1.8);
+  --bar-dim: #3a3a3c;
+  --bar-pick: rgb(0 0 0 / 0.1);
+  --bar-edge: 0 var(--hairline-width) 0 rgb(0 0 0 / 0.1);
+  --segment-bg: var(--sheet-bg);
+  --segment-shadow:
+    0 0 0 var(--hairline-width) rgb(0 0 0 / 0.06),
+    0 2px 6px rgb(0 0 0 / 0.12);
+  --shot-shadow:
+    0 0 0 var(--hairline-width) rgb(0 0 0 / 0.18),
+    0 4px 14px rgb(0 0 0 / 0.16);
+  --theme-shadow: 0 0.6rem 1.5rem rgb(0 0 0 / 0.3);
+  --avatar-ring: 0 0 0 var(--hairline-width) rgb(0 0 0 / 0.1);
+
+  /* Motion */
+  --ease: var(--ease-3);
+  --duration-press: 0.15s;
+  --duration-blink: 0.18s;
+  --duration-shimmer: 1.2s;
+  --duration-marquee: 60s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --selection-bg: rgb(10 132 255 / 0.4);
+    --sheet-bg: #1e1e20;
+    --ui-bg: #2c2c2e;
+    --text-heading: #f5f5f7;
+    --text-primary: #e8e8ed;
+    --text-secondary: #98989d;
+    --link: #2997ff;
+    --fill: rgb(120 120 128 / 0.24);
+    --fill-hover: rgb(120 120 128 / 0.32);
+    --separator: rgb(84 84 88 / 0.6);
+    --border-color: #474b51;
+    --border-color-hover: #5b6067;
+
+    --glass: rgb(40 40 46 / 0.66);
+    --glass-shadow:
+      inset 0 var(--hairline-width) 0 rgb(255 255 255 / 0.16),
+      0 0 0 var(--hairline-width) rgb(0 0 0 / 0.5),
+      0 8px 28px rgb(0 0 0 / 0.4);
+    --bar-bg: rgb(30 30 34 / 0.72);
+    --bar-dim: #d1d1d6;
+    --bar-pick: rgb(255 255 255 / 0.16);
+    --bar-edge: 0 var(--hairline-width) 0 rgb(0 0 0 / 0.6);
+    --segment-bg: #636366;
+    --shot-shadow:
+      0 0 0 var(--hairline-width) rgb(255 255 255 / 0.14),
+      0 4px 16px rgb(0 0 0 / 0.5);
+    --avatar-ring: 0 0 0 var(--hairline-width) rgb(255 255 255 / 0.12);
+  }
+}
