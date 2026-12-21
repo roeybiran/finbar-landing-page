@@ -37,28 +37,13 @@ The root screen is Finbar's default state. You return to it by clearing the
 search field and leaving any active scope. Here, Recents appear as a simple
 list, while the menu bar itself remains available in outline mode.
 
-### Keyboard Navigation
+### Keyboard Shortcuts
 
-From the search field, Page Up and Page Down scroll the results by a page, and Home and End jump to the first and last result. To reveal the selected item in the app's own menu bar instead of choosing it, press ⌘↩.
-
-### Remembering Your Search
-
-Finbar keeps your query, results and expanded items between invocations, so you can pick up where you left off. To start fresh each time, turn this off in Finbar's settings.
-
-### The Menu Bar as a Context Menu
-
-Finbar can show the frontmost app's whole menu bar as a context menu at the mouse pointer, along with your recents and scripts. To set it up, open the Context Menu pane of Finbar's settings and do either of the following, or both:
-
-- Record a keyboard shortcut.
-- Choose a modifier key (⌘, ⌥, ⌃ or fn) to hold while right-clicking.
-
-### Themes
-
-Choose one of the included classic themes, or create your own, in the Appearance pane of Finbar's settings. You can pick one theme for light mode and another for dark mode.
-
-### Reduce Motion
-
-Finbar follows the "Reduce motion" setting in System Settings > Accessibility > Display.
+| Keys                 | Action                                                  |
+| -------------------- | ------------------------------------------------------- |
+| Page Up, Page Down   | Scroll the results by a page                            |
+| Home, End            | Jump to the first or last result                        |
+| ⌘↩                   | Reveal the selected item in the app's own menu bar      |
 
 ### Using the Rule Editor
 
@@ -84,20 +69,6 @@ Finbar must be running for `finbar-cli` to work. It has three commands:
 - `finbar-cli select 0 0 0`: Clicks a menu item by the positions of its menus and its own position. This example clicks Apple > About This Mac.
 - `finbar-cli search-help "query"`: Types the query into the frontmost app's Help menu search.
 
-### Adding Scripts
-
-Any valid script — that is, any text file with an interpreter directive (or [shebang](<https://en.wikipedia.org/wiki/Shebang_(Unix)>)) supported by your system — can be used to extend Finbar.
-
-To add a script:
-
-1. Create the following directory: **~/Library/Application Scripts/com.roeybiran.Finbar**. The tilde is an alias to your [home directory](https://en.wikipedia.org/wiki/Home_directory).
-
-2. Create a subfolder named with the app's [bundle identifier](https://cocoacasts.com/what-are-app-ids-and-bundle-identifiers/). For example, a folder for scripts specific to Safari should have the following path: **~/Library/Application Scripts/com.roeybiran.Finbar/com.apple.Safari**.
-
-3. Put your script inside the subfolder you've just created. For example, a Safari-only AppleScript script named "Close Tabs to the Right" should have the following path: **~/Library/Application Scripts/com.roeybiran.Finbar/com.apple.Safari/Close Tabs to the Right.scpt**.
-
-Finbar picks up changes in the scripts folder automatically, so a new script appears in search results right away. You can also create and remove scripts in the Scripts pane of Finbar's settings, which lists every script that's currently loaded.
-
 ### Activating Programmatically
 
 It's possible to programmatically open Finbar without stealing focus from the frontmost application, with the following shell command:
@@ -107,7 +78,3 @@ open -ga Finbar
 ```
 
 A use case for this feature is to activate Finbar from a specialized automation tool such as [Karabiner-Elements](https://github.com/pqrs-org/Karabiner-Elements) or [BetterTouchTool](https://folivora.ai/), which can run shell scripts in various ways, such as double-tapping a modifier key.
-
-### Finbar vs. the Mac's Built-in Menu Bar Search
-
-The Mac's built-in menu bar search has no fuzzy filtering; it also searches through the menu bar-owning app's Help book, which slows things down considerably. It doesn't remember your recently selected menu items, offers no control over excluding or including specific menu items from search results, and has no built-in appearance customization or extensibility options.
