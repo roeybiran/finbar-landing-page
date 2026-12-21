@@ -1,15 +1,8 @@
 /* Small features: a run-in title, then the description, no icons. */
 .extra-feature {
-  padding: 1.4rem 1.5rem;
-  border-radius: 22px;
-  background: #f5f5f7;
   color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
-
-  @media (prefers-color-scheme: dark) {
-    background: #2c2c2e;
-  }
+  font-size: 1.05rem;
+  line-height: 1.75;
 
   p {
     display: inline;
