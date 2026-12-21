@@ -51,46 +51,13 @@
   font-size: var(--font-size-0);
 }
 
+/* Section headings ("New", "Fixed"…) as plain small caps, no pills. */
 .release-notes__label {
-  font-size: var(--font-size-0);
-  line-height: var(--font-lineheight-1);
-  text-transform: uppercase;
-  letter-spacing: var(--font-letterspacing-4);
-  display: inline-flex;
-  align-items: center;
-  inline-size: fit-content;
-  padding-inline: var(--size-2);
-  padding-block: var(--size-px-1);
-  border: var(--border);
-  border-radius: var(--radius-2);
-}
-
-.release-notes__label--new {
-  color: var(--green-11);
-  background: var(--green-3);
-  border-color: var(--green-7);
-}
-
-.release-notes__label--change {
-  color: var(--plum-11);
-  background: var(--plum-3);
-  border-color: var(--plum-7);
-}
-
-.release-notes__label--issue {
-  color: var(--yellow-11);
-  background: var(--yellow-3);
-  border-color: var(--yellow-7);
-}
-
-.release-notes__label--fix {
-  color: var(--blue-11);
-  background: var(--blue-3);
-  border-color: var(--blue-7);
-}
-
-.release-notes__label--note {
+  margin: 0;
   color: var(--text-secondary);
-  background: var(--ui-bg);
-  border-color: var(--border-color);
+  font-size: var(--font-size-0);
+  font-weight: 600;
+  line-height: var(--font-lineheight-1);
+  letter-spacing: var(--font-letterspacing-4);
+  text-transform: uppercase;
 }

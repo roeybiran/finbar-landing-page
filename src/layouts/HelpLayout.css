@@ -1,11 +1,11 @@
 .support-header {
-  padding: var(--size-1) var(--space);
-  border-block-end: var(--border);
+  padding: 1.5rem var(--space) 0;
 }
 
 .page-support {
-  padding: var(--space);
-  margin-inline: auto;
+  inline-size: min(100% - 2 * var(--space), 64rem);
+  margin: 1.5rem auto 3rem;
+  padding-block: clamp(1.25rem, 4vw, 2.5rem);
 }
 
 .help-page__title {
@@ -36,27 +36,44 @@
   margin-block-start: unset;
 }
 
+/* A modern segmented control: a grey track with a raised white segment */
 .support-tabs {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: var(--size-1) var(--space);
-  text-align: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--fill);
 }
 
 .support-tabs__link,
 .support-tabs__link:visited {
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: var(--font-size-0);
-}
-
-.support-tabs__link[aria-current="page"] {
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
   color: var(--text-primary);
-  font-weight: var(--bold);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
 }
 
 .support-tabs__link:hover {
-  color: var(--text-primary);
-  text-decoration: underline;
+  text-decoration: none;
+  background: var(--fill);
+}
+
+.support-tabs__link[aria-current="page"] {
+  background: var(--sheet-bg);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.06),
+    0 2px 6px rgb(0 0 0 / 0.12);
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .support-tabs__link[aria-current="page"] {
+    background: #636366;
+  }
 }

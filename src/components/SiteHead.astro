@@ -8,6 +8,7 @@ interface Props {
   ogImage: string;
   currentURL: string;
   appIcon: ImageMetadata;
+  appIconDark?: ImageMetadata | undefined;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   ogImage,
   currentURL,
   appIcon,
+  appIconDark,
 }: Props = Astro.props;
 
 
@@ -34,6 +36,16 @@ const ogImageUrl = `${protocol}//${hostname}${port ? `:${port}` : ""}${ogImage}`
     type={`image/${appIcon.format}`}
     href={appIcon.src}
   />
+  {
+    appIconDark && (
+      <link
+        rel="icon"
+        type={`image/${appIconDark.format}`}
+        href={appIconDark.src}
+        media="(prefers-color-scheme: dark)"
+      />
+    )
+  }
   <link rel="apple-touch-icon" href={appIcon.src} />
 
   <title>{pageTitle}</title>

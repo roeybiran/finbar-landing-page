@@ -1,80 +1,243 @@
+/* The header as a modern macOS menu bar: a Liquid Glass strip over the page. */
 .site-header {
+  --bar-text: #1d1d1f;
+  --bar-dim: #3a3a3c;
+  --bar-bg: rgb(246 246 248 / 0.78);
+  --bar-pick: rgb(0 0 0 / 0.1);
+  --menu-text: #1d1d1f;
+  --pick: var(--accent-fill);
+  --bar-edge: 0 0.5px 0 rgb(0 0 0 / 0.1);
+
   z-index: var(--layer-important);
-  block-size: var(--site-header-height);
   position: sticky;
   inset-block-start: 0;
   inset-inline: 0;
-  background: var(--gray-a1);
-  border-block-end: var(--border-subtle);
-  backdrop-filter: blur(var(--space));
+  block-size: var(--site-header-height);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--bar-text);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.site-header__nav {
-  display: flex;
-  align-items: center;
-  block-size: 100%;
-  inline-size: 100%;
+/* The glass is a layer of its own: blur on the header itself would stop its
+   menus from blurring the page behind them. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: var(--bar-edge);
 }
 
-.site-header__inner {
+@media (prefers-color-scheme: dark) {
+  .site-header {
+    --bar-text: #f5f5f7;
+    --bar-dim: #d1d1d6;
+    --bar-bg: rgb(30 30 34 / 0.72);
+    --bar-pick: rgb(255 255 255 / 0.16);
+    --menu-text: #f5f5f7;
+    --bar-edge: 0 0.5px 0 rgb(0 0 0 / 0.6);
+  }
+}
+
+.menubar {
   display: flex;
-  block-size: 100%;
-  inline-size: min(100%, var(--size-xl));
-  margin-inline: auto;
   justify-content: space-between;
-  align-items: center;
-  gap: var(--space);
-  padding-block: 0;
-  padding-inline: var(--space);
+  align-items: stretch;
+  block-size: 100%;
+  padding-inline: 0.6rem;
 }
 
-.site-header__section {
+.menubar__menus,
+.menubar__extras {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menubar__item,
+.menubar__extras > li {
+  position: relative;
+  display: flex;
+  padding-block: 3px;
+}
+
+/* ---------- titles ---------- */
+
+.menubar__title,
+.menubar__extra,
+.menubar__clock {
   display: flex;
   align-items: center;
-  gap: var(--size-2);
-}
-
-.site-header__section--leading {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-}
-
-.site-header__section--trailing {
-  justify-content: flex-end;
-}
-
-.site-header__link,
-.site-header__link:visited {
-  display: flex;
-  align-items: center;
-  gap: var(--size-1);
-  font-size: var(--font-size-fluid-0);
-  color: var(--text-primary);
+  padding-inline: 0.6rem;
+  border-radius: 999px;
+  color: inherit;
   text-decoration: none;
 }
 
-.site-header__link--home {
-  gap: var(--size-2);
-  font-size: var(--font-size-fluid-1);
+.menubar__extra:visited {
+  color: inherit;
 }
 
-.site-header__link--secondary,
-.site-header__link--secondary:visited {
-  font-size: var(--font-size-0);
+
+.menubar__title {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: default;
 }
 
-.site-header__link--secondary:hover {
-  text-decoration: underline;
+.menubar__title--app {
+  font-weight: 700;
 }
 
-.site-header__link--secondary:active {
-  text-decoration: underline;
+.menubar__title:focus-visible,
+.menubar__extra:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
-.site-header__icon {
+.menubar__title[aria-expanded="true"],
+.menubar__extra:active {
+  background: var(--bar-pick);
+  outline: none;
+}
+
+.menubar__extra:hover {
+  text-decoration: none;
+}
+
+/* ---------- menus ---------- */
+
+.menu {
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-inline;
+  inset: auto;
+  min-inline-size: 13rem;
+  margin: 4px 0 0;
+  padding: 5px;
+  border: 0;
+  overflow: visible;
+  list-style: none;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 12px;
+  box-shadow: var(--glass-shadow);
+  color: var(--menu-text);
+  font-weight: 400;
+}
+
+@supports not (position-area: block-end) {
+  .menu {
+    position: fixed;
+    margin: 0;
+  }
+}
+
+.menu__item,
+.menu__item:visited {
   display: block;
-  inline-size: var(--size-5);
-  block-size: var(--size-5);
-  flex: none;
-  object-fit: contain;
+  padding: 0.2rem 0.75rem;
+  border-radius: 7px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.menu__item:hover {
+  text-decoration: none;
+}
+
+/* Menus open instantly, as on the Mac. */
+.menu__item:hover,
+.menu__item:focus,
+.menu__item:focus-visible {
+  outline: none;
+  background: var(--pick);
+  color: #fff;
+}
+
+/* The blink when an item is chosen. */
+.menu__item.is-chosen {
+  animation: menu-blink 0.18s steps(2, jump-none);
+}
+
+@keyframes menu-blink {
+  50% {
+    background: transparent;
+    color: var(--menu-text);
+  }
+}
+
+/* ---------- extras ---------- */
+
+.menubar__extra {
+  gap: 0.35rem;
+
+  svg {
+    inline-size: 15px;
+    block-size: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  circle {
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+.menubar__extra--buy {
+  font-weight: 700;
+}
+
+.menubar__clock {
+  color: var(--bar-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (width < 46rem) {
+  .menubar__clock-item {
+    display: none !important;
+  }
+}
+
+@media (width < 34rem) {
+  .site-header {
+    font-size: 13px;
+  }
+
+  .menubar {
+    padding-inline: 0.15rem;
+  }
+
+  .menubar__title,
+  .menubar__extra {
+    padding-inline: 0.45rem;
+  }
+
+  .menubar__extra-label {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+
+  .menu {
+    min-inline-size: 12rem;
+  }
 }

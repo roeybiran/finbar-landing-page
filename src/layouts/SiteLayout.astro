@@ -4,7 +4,6 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHead from "../components/SiteHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { pagePath } from "../utils/pagePath";
-import syphonIcon from "../assets/syphon-icon.png";
 import { getAppEntry } from "../utils/getAppEntry";
 
 interface Props {
@@ -16,10 +15,6 @@ interface Props {
 
 const appEntry = await getAppEntry();
 const app = appEntry.data;
-const footerApps = [
-  { name: app.name, siteUrl: app.siteUrl, appIcon: app.appIcon },
-  { name: "Syphon", siteUrl: "https://syphonapp.com", appIcon: syphonIcon },
-];
 
 const { mainClass, pageTitle, pageDescription, ogImage }: Props = Astro.props;
 
@@ -40,20 +35,19 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
     ogImage={ogImage ?? app.ogImagePath}
     currentURL={currentURL}
     appIcon={app.appIcon}
+    appIconDark={app.appIconDark}
   />
   <body>
     <SiteHeader
       productName={app.name}
-      appIcon={app.appIcon}
     />
     <main class:list={mainClass}>
       <slot />
     </main>
     <SiteFooter
-      apps={footerApps}
       copyrightName={`${app.name} App`}
       productName={app.name}
-      xHandle={app.xHandle}
+      badges={app.badges}
     />
   </body>
 </html>

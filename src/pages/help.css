@@ -25,7 +25,7 @@
 .help-toc {
   inline-size: 100%;
   padding: var(--space);
-  border-radius: var(--radius-2);
+  border-radius: 14px;
   background: var(--ui-bg);
   position: sticky;
   inset-block-start: calc(var(--space) + var(--site-header-height));
