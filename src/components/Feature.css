@@ -211,6 +211,13 @@
     > :not(.feature__row) {
       grid-column: 1 / -1;
     }
+
+    > .feature__row:only-of-type {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      align-items: center;
+      column-gap: 2rem;
+    }
   }
 }
 

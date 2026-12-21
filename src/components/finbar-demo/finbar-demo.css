@@ -21,6 +21,7 @@
   --shadow-soft: rgb(0 0 0 / 0.14);
   /* panel */
   --material: rgb(244 247 252 / 0.72);
+  --menu: rgb(246 246 248 / 0.88);
   --panel-edge: rgb(255 255 255 / 0.55);
   --hairline: rgb(0 0 0 / 0.11);
   --text: #1d1d1f;
@@ -68,6 +69,7 @@
     --shadow: rgb(0 0 0 / 0.6);
     --shadow-soft: rgb(0 0 0 / 0.4);
     --material: rgb(36 38 44 / 0.74);
+    --menu: rgb(44 45 50 / 0.88);
     --panel-edge: rgb(255 255 255 / 0.16);
     --hairline: rgb(255 255 255 / 0.1);
     --text: #f2f2f4;
@@ -177,6 +179,17 @@
     .fd-count rect, .fd-quick rect, .fd-key rect { fill: var(--sel-pill); }
   }
   .fd-row--off { opacity: 0.42; }
+  .fd-menu-material { fill: var(--menu); }
+  .fd-menu-edge { fill: none; stroke: var(--window-edge); }
+  .fd-menu-sel { fill: var(--accent); }
+  .fd-menu-key { fill: var(--tertiary); font-size: 13px; }
+  .fd-menu-icon { fill: var(--text); }
+  .fd-menu-line { fill: none; stroke: var(--text); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .fd-menu-row--on {
+    .fd-title { fill: #fff; }
+    .fd-menu-line { stroke: #fff; }
+  }
+  .fd-pointer { fill: #000; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
   .fd-scrollbar { fill: rgb(127 127 127 / 0.45); }
   .fd-footer { fill: var(--secondary); font-size: 13px; }
   .fd-footer-right { fill: var(--secondary); font-size: 11px; }

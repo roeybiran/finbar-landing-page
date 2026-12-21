@@ -71,6 +71,20 @@ export type FinderWindow = {
   states: FinderState[];
 };
 
+export type ContextMenuItem =
+  | "separator"
+  | { title: string; key?: string; icon?: "clock" | "script"; submenu?: boolean };
+
+export type ContextMenu = {
+  x: number;
+  y: number;
+  width: number;
+  items: ContextMenuItem[];
+  open: number;
+  pointer: { x: number; y: number };
+  submenu: { width: number; items: ContextMenuItem[] };
+};
+
 export type Scene = {
   panel: { x: number; y: number; scale: number; maxHeight: number };
   timeline: Timeline;
@@ -483,6 +497,72 @@ export const renderPanel = (
     </g>
     <rect class="fd-panel-edge" x="0.5" y="0.5" width="${WIDTH - 1}" height="${f(height - 1)}" rx="15.5"/>
   </g>`;
+};
+
+const MENU_ROW = 24;
+const MENU_SEPARATOR = 11;
+const MENU_PAD = 5;
+
+const menuRowTop = (items: ContextMenuItem[], index: number) =>
+  items
+    .slice(0, index)
+    .reduce((y, item) => y + (item === "separator" ? MENU_SEPARATOR : MENU_ROW), MENU_PAD);
+
+const renderMenu = (
+  id: string,
+  menu: { x: number; y: number; width: number; items: ContextMenuItem[]; open?: number },
+  backdrop: string,
+) => {
+  const { x, y, width, items, open } = menu;
+  const height = menuRowTop(items, items.length) + MENU_PAD;
+  const titleX = items.some((item) => item !== "separator" && item.icon) ? 36 : 16;
+  const rows = items
+    .map((item, index) => {
+      const top = menuRowTop(items, index);
+      if (item === "separator") {
+        return `<path class="fd-hairline" d="M16 ${top + MENU_SEPARATOR / 2}H${width - 16}"/>`;
+      }
+      const cy = top + MENU_ROW / 2;
+      const on = index === open;
+      const icon =
+        item.icon === "clock"
+          ? `<g class="fd-menu-line"><circle cx="22" cy="${cy}" r="5.8"/><path d="M22 ${cy - 3.4}V${cy}H19.4"/></g>`
+          : item.icon === "script"
+            ? symbol("script", "fd-menu-icon", 22, cy)
+            : "";
+      return `<g class="${on ? "fd-menu-row--on" : ""}">
+        ${on ? `<rect class="fd-menu-sel" x="5" y="${top}" width="${width - 10}" height="${MENU_ROW}" rx="8"/>` : ""}
+        ${icon}
+        <text class="fd-title" x="${titleX}" y="${cy + 4.6}">${esc(item.title)}</text>
+        ${item.key ? `<text class="fd-menu-key" x="${width - 16}" y="${cy + 4.6}" text-anchor="end">${esc(item.key)}</text>` : ""}
+        ${item.submenu ? `<path class="fd-menu-line" d="M${width - 19} ${cy - 3.8}l3.8 3.8-3.8 3.8"/>` : ""}
+      </g>`;
+    })
+    .join("");
+  return `
+  <g transform="translate(${x} ${y})">
+    <clipPath id="${id}-clip"><rect width="${width}" height="${height}" rx="13"/></clipPath>
+    <filter id="${id}-shadow" filterUnits="userSpaceOnUse" x="-80" y="-80" width="${width + 160}" height="${height + 180}">
+      <feDropShadow class="fd-shadow" dx="0" dy="10" stdDeviation="16"/>
+    </filter>
+    <rect class="fd-panel-shadow" width="${width}" height="${height}" rx="13" filter="url(#${id}-shadow)"/>
+    <g clip-path="url(#${id}-clip)">
+      <g transform="translate(${-x} ${-y})" filter="url(#${id}-backdrop)">${backdrop}</g>
+      <rect class="fd-menu-material" width="${width}" height="${height}"/>
+    </g>
+    <rect class="fd-menu-edge" x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12.5"/>
+    ${rows}
+  </g>`;
+};
+
+export const renderContextMenu = (id: string, menu: ContextMenu, backdrop: string) => {
+  const rowTop = menu.y + menuRowTop(menu.items, menu.open);
+  const submenu = { ...menu.submenu, x: menu.x + menu.width - 3, y: rowTop - MENU_PAD };
+  return `
+  ${renderDefs(`${id}-menu`)}${renderDefs(`${id}-submenu`)}
+  ${renderMenu(`${id}-menu`, menu, backdrop)}
+  ${renderMenu(`${id}-submenu`, submenu, backdrop)}
+  <path class="fd-pointer" transform="translate(${menu.x + menu.pointer.x} ${rowTop + menu.pointer.y})" d="M0 0V17.2L3.9 13.6L6.5 19.6L9.3 18.4L6.7 12.5H12.2Z"/>`;
 };
 
 /** Correct estimated text positions with real measurements (browser only). */

@@ -1,7 +1,7 @@
 // The feature stills: Finbar's panel, on its own or over a Finder window.
 // Positions are in a 1080 × 1080 desktop; each still crops the part that tells
 // its story best.
-import type { FinderWindow, Frame, Row, Timeline } from "./render";
+import type { ContextMenu, FinderWindow, Frame, Row, Timeline } from "./render";
 import panels from "./stills.json";
 
 const files = ["file1.txt", "file2.txt", "file3.txt"].map((name) => ({
@@ -30,7 +30,8 @@ type PanelName = keyof typeof panels;
 type Still = {
   label: string;
   host?: FinderWindow;
-  panel: { name: PanelName; x: number; y: number };
+  panel?: { name: PanelName; x: number; y: number };
+  menu?: ContextMenu;
   /** What to show. Every still is 4:3, so the height follows. */
   crop: { x: number; y: number; width: number };
   /** Where the fade begins, as a percentage of the height. */
@@ -59,7 +60,54 @@ const searchingList = {
   fade: 58,
 } satisfies Still;
 
+const contextMenu: ContextMenu = {
+  x: 368,
+  y: 348,
+  width: 168,
+  open: 3,
+  pointer: { x: 64, y: 15 },
+  items: [
+    { title: "Recents", icon: "clock", submenu: true },
+    "separator",
+    { title: "Finder", submenu: true },
+    { title: "File", submenu: true },
+    { title: "Edit", submenu: true },
+    { title: "View", submenu: true },
+    { title: "Go", submenu: true },
+    { title: "Window", submenu: true },
+    { title: "Help", submenu: true },
+    { title: "", submenu: true },
+    "separator",
+    { title: "Scripts", icon: "script", submenu: true },
+  ],
+  submenu: {
+    width: 296,
+    items: [
+      { title: "New Finder Window", key: "⌘N" },
+      { title: "New Folder", key: "⇧⌘N" },
+      { title: "New Folder with Selection (3 Items)", key: "⌃⌘N" },
+      { title: "New Smart Folder" },
+      { title: "New Tab", key: "⌘T" },
+      { title: "Open", key: "⌘O" },
+      { title: "Open With", submenu: true },
+      { title: "Close Window", key: "⌘W" },
+      "separator",
+      { title: "Get Info", key: "⌘I" },
+      { title: "Rename…" },
+      { title: "Compress 3 Items" },
+      { title: "Duplicate", key: "⌘D" },
+    ],
+  },
+};
+
 export const stills = {
+  "context-menu": {
+    label: "Three files are selected in Finder, and its whole menu bar is open as a context menu at the pointer, showing the File menu.",
+    host: finder(3),
+    menu: contextMenu,
+    crop: { x: 256, y: 270, width: 600 },
+    fade: 78,
+  },
   "recents-before": {
     ...recents,
     label: "Two files are selected in Finder, and Finbar’s Recents offers Compress 2 Items.",
