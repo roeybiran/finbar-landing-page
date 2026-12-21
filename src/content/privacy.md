@@ -8,8 +8,8 @@ Finbar also sends completely anonymous, GDPR-compatible usage analytics through 
 
 ### Licensing
 
-Activation sends your license key and an anonymized identifier of your Mac to the licensing server to prove its authenticity.
+Upon activation and occasionally thereafter, Finbar sends your license key and an anonymized identifier of your Mac to the licensing server to prove its authenticity.
 
 ### Automatic Updates
 
-Finbar checks for updates automatically.
+Finbar contacts a server to perform automatic updates.
