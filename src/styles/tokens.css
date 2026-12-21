@@ -102,7 +102,6 @@
   --button-pad: 0.6em 1.6em;
   --badge-pad: 0.05em 0.55em 0.1em;
   --key-pad: 0.05em 0.45em;
-  --tab-pad: 0.3rem 0.95rem;
 
   --shot-room: 14px;
 
@@ -157,10 +156,6 @@
   --bar-dim: #3a3a3c;
   --bar-pick: rgb(0 0 0 / 0.1);
   --bar-edge: 0 var(--hairline-width) 0 rgb(0 0 0 / 0.1);
-  --segment-bg: var(--sheet-bg);
-  --segment-shadow:
-    0 0 0 var(--hairline-width) rgb(0 0 0 / 0.06),
-    0 2px 6px rgb(0 0 0 / 0.12);
   --shot-shadow:
     0 0 0 var(--hairline-width) rgb(0 0 0 / 0.18),
     0 4px 14px rgb(0 0 0 / 0.16);
@@ -199,7 +194,6 @@
     --bar-dim: #d1d1d6;
     --bar-pick: rgb(255 255 255 / 0.16);
     --bar-edge: 0 var(--hairline-width) 0 rgb(0 0 0 / 0.6);
-    --segment-bg: #636366;
     --shot-shadow:
       0 0 0 var(--hairline-width) rgb(255 255 255 / 0.14),
       0 4px 16px rgb(0 0 0 / 0.5);

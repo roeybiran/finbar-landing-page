@@ -95,6 +95,6 @@
   }
 }
 
-.comparison__mark--no path {
-  stroke: var(--text-secondary);
+.comparison__mark--no {
+  fill: var(--text-secondary);
 }

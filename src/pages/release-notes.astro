@@ -2,15 +2,9 @@
 import "./release-notes.css";
 import ReleaseNotesList from "../components/ReleaseNotesList.astro";
 import HelpLayout from "../layouts/HelpLayout.astro";
-import { getAppEntry } from "../utils/getAppEntry";
-
-const appEntry = await getAppEntry();
-const app = appEntry.data;
-const currentURL = new URL("/release-notes", app.siteUrl).toString();
 ---
 
 <HelpLayout
-  currentURL={currentURL}
   heading="Release Notes"
   pageClass="page-support--release-notes"
   pageTitle="Release Notes"

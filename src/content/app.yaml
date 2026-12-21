@@ -44,11 +44,11 @@ comparison:
   other: Built-in search
   rows:
     - Fuzzy filtering
-    - Skips the app’s Help book, for faster results
-    - Remembers your recently selected menu items
-    - Excludes or includes specific menu items
-    - Customizable appearance
+    - Remembers recent menu items
+    - Exclude menu items with rules
+    - Theming
     - Extensible with your own scripts
+    - Skips the app’s Help book, for faster results
 reviews:
   - text: "… a good citizen of macOS: powerful, yet easy and delightful to use."
     reviewer: Anonymous
