@@ -2,21 +2,4 @@
 import "./Skeleton.css";
 ---
 
-<script is:inline>
-  const imageLoadedClass = "image-loaded";
-  const markImageLoaded = (img) => {
-    img.classList.add(imageLoadedClass);
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    for (const img of document.querySelectorAll('img[loading="lazy"]')) {
-      if (img.complete) {
-        markImageLoaded(img);
-        continue;
-      }
-
-      img.addEventListener("load", () => markImageLoaded(img), { once: true });
-      img.addEventListener("error", () => markImageLoaded(img), { once: true });
-    }
-  });
-</script>
+<script src="../scripts/image-loading.ts"></script>

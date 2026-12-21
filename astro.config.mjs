@@ -53,6 +53,9 @@ export default defineConfig({
     ],
   },
   vite: {
+    build: {
+      assetsInlineLimit: (file) => (file.endsWith(".js") ? false : undefined),
+    },
     css: {
       transformer: "lightningcss",
     },
