@@ -24,9 +24,9 @@ const sizes = {
   small: "(min-width: 60rem) 23rem, 92vw",
 }[size];
 const dark = await getImage({ src: file("dark"), widths, sizes });
-// Large pictures have a wider view for screens with room for it.
+// Large pictures can have a wider view for screens with room for it.
 const wide =
-  size === "large"
+  size === "large" && `../assets/stills/${name}-wide-light.webp` in files
     ? await Promise.all(
         (["dark", "light"] as const).map(async (scheme) => ({
           media: `(min-width: 50rem)${scheme === "dark" ? " and (prefers-color-scheme: dark)" : ""}`,

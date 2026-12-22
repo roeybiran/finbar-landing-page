@@ -135,7 +135,7 @@
     }
 
     .feature__shot {
-      --fade: var(--fade-wide);
+      --fade: var(--fade-wide, var(--fade-close));
 
       order: 0;
     }

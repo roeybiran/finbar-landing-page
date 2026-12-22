@@ -6,22 +6,12 @@ import { getReleaseNotes } from "@roeybiran/sparkle-releases/data";
 import { marked } from "marked";
 import Fallback from "./Fallback.astro";
 
-const releaseNotesRenderer = new marked.Renderer();
-const renderHeading = releaseNotesRenderer.heading.bind(releaseNotesRenderer);
 const releaseNoteDateFormatter = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
   month: "short",
   timeZone: "UTC",
   year: "numeric",
 });
-
-releaseNotesRenderer.heading = function (token) {
-  if (token.depth !== 3) {
-    return renderHeading(token);
-  }
-
-  return `<h3 class="release-notes__label">${this.parser.parseInline(token.tokens)}</h3>`;
-};
 
 const releaseSections = await getReleaseNotes();
 ---
@@ -45,11 +35,7 @@ const releaseSections = await getReleaseNotes();
           </div>
           <div
             class="release-notes__entries"
-            set:html={String(
-              marked.parse(section.body, {
-                renderer: releaseNotesRenderer,
-              }),
-            )}
+            set:html={String(marked.parse(section.body))}
           />
         </section>
       );

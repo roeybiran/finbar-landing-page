@@ -20,6 +20,10 @@ export default defineConfig({
   build: {
     format: "file",
   },
+  // Purchases happen on Gumroad. Temporary, so browsers don't cache the address for good.
+  redirects: {
+    "/purchase": { status: 302, destination: "https://roeybiran.gumroad.com/l/mgpnr" },
+  },
   devToolbar: {
     enabled: false,
   },

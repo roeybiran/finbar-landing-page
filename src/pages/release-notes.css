@@ -50,14 +50,3 @@
   display: inline-block;
   font-size: var(--font-size-0);
 }
-
-/* Section headings ("New", "Fixed"…) as plain small caps, no pills. */
-.release-notes__label {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--font-size-0);
-  font-weight: var(--font-weight-6);
-  line-height: var(--font-lineheight-1);
-  letter-spacing: var(--font-letterspacing-4);
-  text-transform: uppercase;
-}
