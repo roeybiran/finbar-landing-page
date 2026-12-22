@@ -12,6 +12,13 @@
   --menu-active: rgb(0 0 0 / 0.12);
   --quote-bar: #d6d6d6;
   --stage-edge: rgb(0 0 0 / 0.18);
+  --stage: 1200;
+}
+
+@media (width < 40rem) {
+  .fh {
+    --stage: 720;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -26,12 +33,12 @@
 }
 
 .fh__stage {
-  --u: calc(100cqi / 1200);
+  --u: calc(100cqi / var(--stage));
 
   position: relative;
-  aspect-ratio: 1200 / 640;
+  aspect-ratio: var(--stage) / 640;
   overflow: hidden;
-  border-radius: calc(var(--u) * 14);
+  border-radius: calc(100cqi / 1200 * 14);
   box-shadow:
     0 0 0 1px var(--stage-edge),
     0 calc(var(--u) * 22) calc(var(--u) * 50) rgb(0 0 0 / 0.28);
@@ -120,7 +127,7 @@
 
 /* Small, in the corner; its own unit scales the window as one piece. */
 .fh__notes {
-  --u: calc(100cqi / 1200 * 0.88);
+  --u: calc(100cqi / var(--stage) * 0.88);
 
   position: absolute;
   inset-inline-start: calc(var(--u) * 32);
@@ -255,7 +262,7 @@
 
   /* Centred at its full height; shorter lists shrink from the bottom. */
   position: absolute;
-  inset-inline-start: calc(var(--u) * (1200 - 640 * var(--s)) / 2);
+  inset-inline-start: calc(var(--u) * (var(--stage) - 640 * var(--s)) / 2);
   inset-block-start: calc(var(--u) * 96);
   inline-size: calc(var(--u) * 640 * var(--s));
   block-size: calc(var(--u) * var(--panel-h) * var(--s));

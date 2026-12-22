@@ -71,14 +71,3 @@
   inline-size: min(100%, var(--width-page));
   margin: var(--hero-image-gap) 0 0;
 }
-
-@media (width < 40rem) {
-  .hero-image-wrapper {
-    inline-size: calc(100% + 2 * var(--space));
-    margin-inline: calc(var(--space) * -1);
-  }
-
-  .hero-image-wrapper .fh__stage {
-    border-radius: 0;
-  }
-}
