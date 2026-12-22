@@ -9,7 +9,7 @@ import { getAppEntry } from "../utils/getAppEntry";
 interface Props {
   mainClass?: string | string[];
   pageTitle?: string;
-  pageDescription?: string;
+  pageDescription?: string | undefined;
   ogImage?: string;
 }
 
@@ -41,7 +41,7 @@ const composedTitle = `${titlePrefix} — ${app.tagline}`;
     <SiteHeader
       productName={app.name}
     />
-    <main class:list={mainClass}>
+    <main class:list={[mainClass]}>
       <slot />
     </main>
     <SiteFooter

@@ -11,6 +11,7 @@
   --menubar-text: #1d1d1f;
   --menu-active: rgb(0 0 0 / 0.12);
   --quote-bar: #d6d6d6;
+  --stage-edge: rgb(0 0 0 / 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,6 +21,7 @@
     --menubar-text: #f5f5f7;
     --menu-active: rgb(255 255 255 / 0.2);
     --quote-bar: #4a4a4a;
+    --stage-edge: rgb(255 255 255 / 0.14);
   }
 }
 
@@ -31,7 +33,7 @@
   overflow: hidden;
   border-radius: calc(var(--u) * 14);
   box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.18),
+    0 0 0 1px var(--stage-edge),
     0 calc(var(--u) * 22) calc(var(--u) * 50) rgb(0 0 0 / 0.28);
   isolation: isolate;
   user-select: none;

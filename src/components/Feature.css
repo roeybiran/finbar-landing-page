@@ -38,6 +38,10 @@
   max-inline-size: none;
 }
 
+.feature--large .feature__body {
+  margin-block-start: var(--space-lg);
+}
+
 .feature--large .feature__subtitle {
   text-wrap: balance;
   font-size: var(--type-headline);
@@ -46,6 +50,7 @@
 
 .feature__body {
   max-inline-size: var(--width-feature);
+  margin-block-start: var(--space-xs);
 }
 
 .feature__body,
@@ -161,6 +166,7 @@
   }
 
   .feature__header {
+    align-content: start;
     justify-items: start;
     max-inline-size: none;
     margin-inline: 0;
@@ -173,6 +179,7 @@
 
   .feature__row {
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     align-items: start;
     gap: var(--space-lg);
   }
@@ -189,6 +196,11 @@
 @container (inline-size > 46rem) {
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento > .feature:not(.tile--wide) {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
   }
 
   .bento > .tile--wide {

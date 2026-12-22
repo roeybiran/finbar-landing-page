@@ -49,6 +49,8 @@
 }
 
 .site-footer__list li {
+  display: flex;
+  align-items: center;
   max-inline-size: none;
   block-size: var(--line);
 }

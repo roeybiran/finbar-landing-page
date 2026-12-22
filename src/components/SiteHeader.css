@@ -67,7 +67,6 @@
   color: inherit;
 }
 
-
 .menubar__title {
   border: 0;
   background: none;
@@ -188,6 +187,21 @@
   color: var(--bar-dim);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .menubar__title,
+  .menubar__extra {
+    position: relative;
+  }
+
+  .menubar__title::after,
+  .menubar__extra::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--space-hair) * -1) calc(var(--size-4) * -1);
+    inset-inline: 0;
+  }
 }
 
 @media (width < 46rem) {

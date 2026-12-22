@@ -18,7 +18,7 @@ const { text, reviewer, url, platform, avatar, rating } = Astro.props;
 <article class="review" data-js-review>
   <blockquote class="review__quote">
     {rating && (
-      <p class="review__rating" aria-label={`${rating} out of 5 stars`}>
+      <p class="review__rating" role="img" aria-label={`${rating} out of 5 stars`}>
         {"★".repeat(rating)}
       </p>
     )}

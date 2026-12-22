@@ -12,8 +12,9 @@
 .release-notes__section {
   container-type: inline-size;
   display: flex;
-  gap: var(--space);
+  gap: var(--space) var(--size-5);
   flex-wrap: wrap;
+  align-items: baseline;
 }
 
 .release-notes__header {
@@ -36,7 +37,17 @@
 
 .release-notes__version {
   font-size: var(--font-size-4);
+  font-weight: var(--font-weight-7);
   max-inline-size: none;
+}
+
+.release-notes__entries h3 {
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-6);
+}
+
+.release-notes__entries > * + h3 {
+  margin-block-start: var(--size-2);
 }
 
 .release-notes__date {

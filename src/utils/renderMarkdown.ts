@@ -1,3 +1,4 @@
+import type { Element, Root } from "hast";
 import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
@@ -10,16 +11,12 @@ export async function renderMarkdown(markdown: string) {
       .use(remarkParse)
       .use(remarkSmartypants, { dashes: true })
       .use(remarkRehype)
-      .use(() => (tree) => {
-        const nodes = [tree];
+      .use(() => (tree: Root) => {
+        const nodes: (Root | Element)[] = [tree];
 
         for (const node of nodes) {
-          if (!node || !Array.isArray(node.children)) {
-            continue;
-          }
-
-          node.children = node.children.flatMap((child) => {
-            if (child.type === "text" && typeof child.value === "string") {
+          node.children = (node.children as Element["children"]).flatMap<Element["children"][number]>((child) => {
+            if (child.type === "text") {
               child.value = child.value.replaceAll(" - ", " — ");
             }
 
@@ -34,7 +31,7 @@ export async function renderMarkdown(markdown: string) {
               ];
             }
 
-            nodes.push(child);
+            if (child.type === "element") nodes.push(child);
             return [child];
           });
         }

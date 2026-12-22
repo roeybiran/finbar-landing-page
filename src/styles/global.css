@@ -86,18 +86,17 @@ h6 {
 }
 
 h1 {
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-4);
   max-inline-size: var(--size-header-1);
-  line-height: var(--font-lineheight-1);
 }
 
 h2 {
-  font-size: var(--font-size-4);
+  font-size: var(--font-size-5);
   max-inline-size: var(--size-header-2);
 }
 
 h3 {
-  font-size: var(--font-size-4);
+  font-size: var(--font-size-3);
 }
 
 h3,
@@ -132,18 +131,6 @@ p {
   text-wrap: pretty;
 }
 
-h1 {
-  font-size: var(--font-size-4);
-}
-
-h2 {
-  font-size: var(--font-size-5);
-}
-
-h3 {
-  font-size: var(--font-size-3);
-}
-
 .markdown-table-scroll {
   max-inline-size: 100%;
   overflow-x: auto;
@@ -151,8 +138,8 @@ h3 {
 }
 
 .markdown-table-scroll > table {
+  inline-size: 100%;
   border-collapse: collapse;
-  white-space: nowrap;
 }
 
 .markdown-table-scroll th {

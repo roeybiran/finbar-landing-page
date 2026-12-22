@@ -43,7 +43,6 @@
 .cta-button__detail {
   font-size: var(--type-2xs);
   font-weight: var(--font-weight-4);
-  opacity: 0.85;
 }
 
 /* Secondary: a grey fill, as macOS draws it on a window */

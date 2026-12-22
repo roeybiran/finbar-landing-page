@@ -11,7 +11,7 @@
 
   /* Colors */
   --accent: #0a84ff;
-  --accent-fill: #0a7cf2;
+  --accent-fill: #0071e3;
   --accent-tint: rgb(10 132 255 / 0.14);
   --accent-ring: rgb(10 132 255 / 0.5);
   --selection-bg: rgb(10 132 255 / 0.25);
@@ -112,7 +112,6 @@
   --width-intro: 40rem;
   --width-feature: 38rem;
   --width-text: 36rem;
-  --width-help: 18rem;
   --width-review: 17rem;
   --width-extra: 14rem;
   --width-menu: 13rem;

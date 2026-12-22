@@ -31,6 +31,7 @@
     "@cloudflare/vite-plugin": "^2.0.1",
     "@eslint/css": "^1.0.0",
     "@eslint/js": "^10.0.1",
+    "@types/hast": "^3.0.5",
     "@types/node": "^25.5.0",
     "@typescript-eslint/parser": "^8.57.2",
     "astro-eslint-parser": "^1.4.0",
