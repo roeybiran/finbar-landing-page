@@ -63,10 +63,12 @@
 .carousel__dots {
   --head: 0;
   --tail: 0;
+  --stretch: calc(var(--worm-length) - var(--worm-size));
   position: relative;
   display: flex;
   justify-self: center;
   block-size: var(--dot-target);
+  padding-inline-end: var(--stretch);
 
   &:not(:has(button)) {
     visibility: hidden;
@@ -74,6 +76,7 @@
 }
 
 .carousel__dot {
+  position: relative;
   display: grid;
   place-items: center;
   inline-size: var(--dot-step);
@@ -81,7 +84,14 @@
   border: 0;
   border-radius: var(--radius-round);
   background: none;
+  translate: calc(var(--stretch) * clamp(0, var(--index) - var(--tail), 1));
   cursor: pointer;
+
+  &[aria-current="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--stretch) * -1) 0 0;
+  }
 
   &::before {
     content: "";
@@ -100,6 +110,16 @@
     outline: var(--border-size-2) solid var(--accent);
     outline-offset: calc(var(--border-size-2) * -1);
   }
+
+  &[aria-current="true"]:focus-visible {
+    outline: none;
+
+    &::after {
+      border-radius: var(--radius-round);
+      outline: var(--border-size-2) solid var(--accent);
+      outline-offset: calc(var(--border-size-2) * -1);
+    }
+  }
 }
 
 .carousel__worm {
@@ -107,11 +127,19 @@
   z-index: 1;
   inset-block-start: calc((var(--dot-target) - var(--worm-size)) / 2);
   inset-inline-start: calc((var(--dot-step) - var(--worm-size)) / 2 + var(--tail) * var(--dot-step));
-  inline-size: calc(var(--worm-size) + (var(--head) - var(--tail)) * var(--dot-step));
+  inline-size: calc(var(--worm-length) + (var(--head) - var(--tail)) * var(--dot-step));
   block-size: var(--worm-size);
   border-radius: var(--radius-round);
-  background: var(--worm);
+  background: var(--worm-track);
+  overflow: hidden;
   pointer-events: none;
+}
+
+.carousel__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--worm);
 }
 
 @media (forced-colors: active) {
@@ -120,6 +148,11 @@
   }
 
   .carousel__worm {
+    background: Canvas;
+    outline: var(--border-size-1) solid CanvasText;
+  }
+
+  .carousel__fill {
     background: Highlight;
   }
 }

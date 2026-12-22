@@ -31,6 +31,7 @@
   --separator: rgb(60 60 67 / 0.14);
   --dot: #8a8a8f;
   --worm: #55555a;
+  --worm-track: #cbcbd0;
   --border-color: #cecece;
   --border-color-hover: #bbbbbb;
   --monogram-bg: linear-gradient(to bottom, #a5abb4, #858b95);
@@ -128,6 +129,7 @@
   --dot-target: 24px;
   --dot-size: 7px;
   --worm-size: 9px;
+  --worm-length: 36px;
   --site-header-height: var(--size-6);
 
   /* Shapes */
@@ -186,6 +188,7 @@
     --separator: rgb(84 84 88 / 0.6);
     --dot: #7c7c80;
     --worm: #c7c7cc;
+    --worm-track: #55555a;
     --border-color: #474b51;
     --border-color-hover: #5b6067;
     --image-loading-base: 44 44 46;

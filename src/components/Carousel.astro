@@ -3,10 +3,11 @@ import "./Carousel.css";
 
 interface Props {
   label: string;
+  seconds?: number;
   class?: string;
 }
 
-const { label, class: className } = Astro.props;
+const { label, seconds = 7, class: className } = Astro.props;
 ---
 
 <div
@@ -15,12 +16,15 @@ const { label, class: className } = Astro.props;
   aria-roledescription="carousel"
   aria-label={label}
   data-carousel
+  data-seconds={seconds}
 >
   <ul class="carousel__track" role="list" tabindex="0" aria-label={label} data-carousel-track>
     <slot />
   </ul>
   <div class="carousel__dots" data-carousel-dots>
-    <span class="carousel__worm" aria-hidden="true"></span>
+    <span class="carousel__worm" aria-hidden="true">
+      <span class="carousel__fill" data-carousel-fill></span>
+    </span>
   </div>
 </div>
 
