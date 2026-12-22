@@ -24,21 +24,21 @@
   --menu: rgb(246 246 248 / 0.88);
   --panel-edge: rgb(255 255 255 / 0.55);
   --hairline: rgb(0 0 0 / 0.11);
-  --text: #1d1d1f;
-  --secondary: #707074;
-  --tertiary: #9a9aa0;
-  --accent: #0a84ff;
-  --sel: #0058dd;
-  --sel-pill: #006fff;
-  --icon: #2e7cf6;
-  --count-bg: rgb(0 0 0 / 0.07);
-  --count-text: #858589;
-  --quick-bg: rgb(0 110 250 / 0.17);
-  --quick-text: #1478f0;
-  --key-bg: rgb(0 0 0 / 0.07);
-  --key-text: #8a8a8e;
-  --seg: rgb(0 0 0 / 0.07);
+  --text: rgb(0 0 0 / 0.85);
+  --secondary: rgb(0 0 0 / 0.5);
+  --tertiary: rgb(0 0 0 / 0.56);
+  --control: rgb(0 0 0 / 0.7);
+  --accent: #007aff;
+  --sel: #0064e1;
+  --icon: rgb(0 0 0 / 0.5);
+  --badge: rgb(0 0 0 / 0.1);
+  --number: #fff;
+  --number-edge: rgb(0 0 0 / 0.1);
+  --number-text: rgb(0 0 0 / 0.75);
+  --seg: rgb(0 0 0 / 0.08);
+  --scope: rgb(0 0 0 / 0.055);
   --token: rgb(0 0 0 / 0.08);
+  --keycap: rgb(30 30 34 / 0.86);
 
   display: block;
   inline-size: 100%;
@@ -72,20 +72,20 @@
     --menu: rgb(44 45 50 / 0.88);
     --panel-edge: rgb(255 255 255 / 0.16);
     --hairline: rgb(255 255 255 / 0.1);
-    --text: #f2f2f4;
-    --secondary: #a4a4aa;
-    --tertiary: #7d7d84;
-    --sel: #0058dd;
-    --sel-pill: #006fff;
-    --icon: #3b8cff;
-    --count-bg: rgb(255 255 255 / 0.1);
-    --count-text: #a4a4aa;
-    --quick-bg: rgb(10 132 255 / 0.22);
-    --quick-text: #4aa0ff;
-    --key-bg: rgb(255 255 255 / 0.1);
-    --key-text: #9a9aa0;
-    --seg: rgb(255 255 255 / 0.1);
-    --token: rgb(255 255 255 / 0.12);
+    --text: rgb(255 255 255 / 0.85);
+    --secondary: rgb(255 255 255 / 0.55);
+    --tertiary: rgb(255 255 255 / 0.63);
+    --control: #fff;
+    --sel: #0059d1;
+    --icon: rgb(140 140 140 / 0.55);
+    --badge: rgb(255 255 255 / 0.1);
+    --number: #1e1e1e;
+    --number-edge: rgb(255 255 255 / 0.1);
+    --number-text: rgb(255 255 255 / 0.9);
+    --seg: rgb(255 255 255 / 0.08);
+    --scope: rgb(255 255 255 / 0.1);
+    --token: rgb(255 255 255 / 0.07);
+    --keycap: rgb(92 92 102);
   }
 }
 
@@ -141,44 +141,45 @@
   .fd-panel-shadow { fill: var(--window); }
   .fd-material { fill: var(--material); }
   .fd-panel-edge { fill: none; stroke: var(--panel-edge); }
-  .fd-hairline, .fd-row-sep { fill: none; stroke: var(--hairline); }
+  .fd-hairline { fill: none; stroke: var(--hairline); }
   .fd-placeholder { fill: var(--tertiary); font-size: 13px; }
   .fd-query { fill: var(--text); font-size: 13px; }
   .fd-caret { fill: var(--accent); }
   .fd-caret--off { opacity: 0; }
-  .fd-clear { fill: var(--text); }
-  .fd-scope-x { fill: var(--tertiary); }
-  .fd-scope-label { fill: var(--secondary); font-size: 12px; }
+  .fd-clear { fill: var(--control); }
+  .fd-scope-x { fill: var(--control); opacity: 0.8; }
+  .fd-scope-label { fill: var(--text); font-size: 11px; }
   .fd-token { fill: var(--token); }
-  .fd-token-text { fill: var(--text); font-size: 10.5px; font-weight: 500; }
-  .fd-scope-field { fill: var(--seg); opacity: 0.7; }
+  .fd-token-text { fill: var(--text); font-size: 9px; }
+  .fd-scope-field { fill: var(--scope); }
   .fd-seg { fill: var(--seg); }
   .fd-seg-on { fill: var(--accent); }
-  .fd-seg-icon { fill: var(--text); }
+  .fd-seg-icon { fill: var(--control); }
   .fd-seg-icon--on { fill: #fff; }
-  .fd-more { fill: var(--text); }
-  .fd-section { fill: var(--secondary); font-size: 11px; font-weight: 600; }
+  .fd-more { fill: var(--control); }
+  .fd-more-chevron { stroke: var(--control); stroke-width: 0.9; }
+  .fd-section { fill: var(--tertiary); font-size: 11px; font-weight: 700; letter-spacing: -0.14px; }
   .fd-title { fill: var(--text); font-size: 13px; }
-  .fd-match { font-weight: 600; text-decoration: underline; }
+  .fd-match { font-weight: 700; text-decoration: underline; }
   .fd-subtitle { fill: var(--secondary); font-size: 13px; }
-  .fd-chevron { fill: none; stroke: var(--secondary); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .fd-chevron { fill: none; stroke: var(--tertiary); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .fd-icon { fill: var(--icon); }
-  .fd-count rect { fill: var(--count-bg); }
-  .fd-count text { fill: var(--count-text); font-size: 11px; }
-  .fd-quick rect { fill: var(--quick-bg); }
-  .fd-quick path, .fd-quick text { fill: var(--quick-text); }
-  .fd-quick text, .fd-key text { font-size: 11px; font-weight: 600; }
-  .fd-key rect { fill: var(--key-bg); }
-  .fd-key text { fill: var(--key-text); }
+  .fd-apple { fill: var(--text); }
+  .fd-count rect, .fd-badge rect { fill: var(--badge); }
+  .fd-count text, .fd-badge text { fill: var(--secondary); font-size: 11px; }
+  .fd-clock { fill: var(--secondary); }
+  .fd-number rect { fill: var(--number); }
+  .fd-number .fd-number-edge { fill: none; stroke: var(--number-edge); }
+  .fd-number text { fill: var(--number-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .fd-keycap { fill: var(--keycap); }
+  .fd-keycap-text { fill: #fff; font-size: 31px; font-weight: 600; }
   .fd-sel { fill: var(--sel); }
   .fd-row--on {
-    .fd-title, .fd-count text, .fd-quick text, .fd-quick path, .fd-key text { fill: var(--sel-text, #fff); }
-    .fd-subtitle { fill: rgb(255 255 255 / 0.62); }
-    .fd-chevron { stroke: var(--sel-text, #fff); }
-    .fd-icon { fill: var(--sel-text, #fff); }
-    .fd-count rect, .fd-quick rect, .fd-key rect { fill: var(--sel-pill); }
+    .fd-title, .fd-subtitle, .fd-apple, .fd-icon, .fd-clock, .fd-count text, .fd-badge text { fill: var(--sel-text, #fff); }
+    .fd-chevron { stroke: #fff; }
+    .fd-count rect, .fd-badge rect { fill: var(--sel-badge, var(--accent)); }
   }
-  .fd-row--off { opacity: 0.42; }
+  .fd-row--off { opacity: 0.5; }
   .fd-menu-material { fill: var(--menu); }
   .fd-menu-edge { fill: none; stroke: var(--window-edge); }
   .fd-menu-sel { fill: var(--accent); }
@@ -193,9 +194,9 @@
   .fd-bar-apple { fill: var(--text); }
   .fd-bar-open { fill: var(--token); }
   .fd-pointer { fill: #000; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
-  .fd-scrollbar { fill: rgb(127 127 127 / 0.45); }
-  .fd-footer { fill: var(--secondary); font-size: 13px; }
-  .fd-footer-right { fill: var(--secondary); font-size: 11px; }
+  .fd-footer { fill: var(--path, var(--secondary)); font-size: 13px; }
+  .fd-crumb-sep { font-weight: 600; }
+  .fd-footer-right { fill: var(--counter, var(--text)); font-size: 11px; font-variant-numeric: tabular-nums; }
 }
 
 @media (prefers-color-scheme: dark) {

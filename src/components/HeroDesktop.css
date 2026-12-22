@@ -318,6 +318,10 @@
   animation: fh-keycap 0.7s ease-out;
 }
 
+.fh__keycap.is-held {
+  opacity: 1;
+}
+
 @keyframes fh-keycap {
   0% {
     opacity: 0;
@@ -332,6 +336,21 @@
 
   100% {
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fh .fd-number {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fh-number 0.14s ease-out;
+  }
+}
+
+@keyframes fh-number {
+  from {
+    opacity: 0;
+    scale: 0.8;
   }
 }
 

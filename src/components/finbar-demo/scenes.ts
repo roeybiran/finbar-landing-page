@@ -33,6 +33,7 @@ type Still = {
   panel?: { name: PanelName; x: number; y: number };
   menu?: ContextMenu;
   menuBar?: MenuBar;
+  keycap?: { label: string; x: number; y: number };
   /** What to show. Every still is 4:3, so the height follows. */
   crop: { x: number; y: number; width: number };
   /** Where the fade begins, as a percentage of the height. */
@@ -184,6 +185,13 @@ export const stills = {
     panel: { name: "browsing", ...panel },
     crop: { x: corner.x, y: panel.y + 63, width: 340 },
     fade: 74,
+  },
+  "quick-select": {
+    label: "⌘ is held down, and Finbar numbers its first nine menu items over their icons, from 1 to 9.",
+    panel: { name: "quick-select", ...panel },
+    keycap: { label: "⌘", x: 610, y: 482 },
+    crop: { ...corner, width: 560 },
+    fade: 78,
   },
   // Close up on the scope in the search field.
   "menu-bar-scoping": {

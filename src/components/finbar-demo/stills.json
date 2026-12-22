@@ -1,7 +1,7 @@
 {
   "recents-before": {
     "app": "finder",
-    "frame": {"sel": 1, "fl": "File › Compress 2 Items", "fr": ""},
+    "frame": {"sel": 1, "fl": "File › Compress 2 Items", "fr": "14 Items"},
     "rows": [
       {"h": "Recents"},
       {"t": "Compress 2 Items", "s": "File"},
@@ -21,7 +21,7 @@
   },
   "recents": {
     "app": "finder",
-    "frame": {"sel": 1, "fl": "File › Compress 3 Items", "fr": ""},
+    "frame": {"sel": 1, "fl": "File › Compress 3 Items", "fr": "14 Items"},
     "rows": [
       {"h": "Recents"},
       {"t": "Compress 3 Items", "s": "File"},
@@ -44,15 +44,15 @@
     "frame": {"q": "bld", "x": 1, "sel": 2, "fl": "Format › Font › Bold", "fr": "10 Items"},
     "rows": [
       {"h": "Search"},
-      {"t": "Reverse Table Direction", "m": [10, 11, 14], "s": "Format", "x": 1, "q": 1},
-      {"t": "Font › Bold", "m": [7, 9, 10], "s": "Format", "e": "⌘B", "q": 2},
-      {"t": "Baseline › Use Default", "m": [0, 4, 15], "s": "Format › Font", "q": 3},
-      {"t": "Recent Items › Built-in Retina Display 2026-04-12 16/00/19.screenstudio", "m": [15, 18, 31], "s": "Apple", "q": 4},
-      {"t": "Recent Items › Show “Built-in Retina…16/00/19.screenstudio” in Finder", "m": [21, 24], "s": "Apple", "q": 5},
-      {"t": "Recent Items › MenuBarRuleDialogFeature.swift", "m": [19, 24, 26], "s": "Apple", "q": 6},
-      {"t": "Recent Items › Show “MenuBarRuleDialogFeature.swift” in Finder", "m": [25, 30, 32], "s": "Apple", "q": 7},
-      {"t": "Bulleted List", "m": [0, 2, 7], "s": "Format", "e": "⇧⌘7", "q": 8},
-      {"t": "Recent Items › Show “BarberPoleView.swift” in Finder", "m": [21, 29, 49], "s": "Apple", "q": 9}
+      {"t": "Reverse Table Direction", "m": [10, 11, 14], "s": "Format", "x": 1},
+      {"t": "Font › Bold", "m": [7, 9, 10], "s": "Format", "e": "⌘B", "r": 1},
+      {"t": "Baseline › Use Default", "m": [0, 4, 15], "s": "Format › Font"},
+      {"t": "Recent Items › Built-in Retina Display 2026-04-12 16/00/19.screenstudio", "m": [15, 18, 31], "s": "Apple"},
+      {"t": "Recent Items › Show “Built-in Retina…16/00/19.screenstudio” in Finder", "m": [21, 24], "s": "Apple"},
+      {"t": "Recent Items › MenuBarRuleDialogFeature.swift", "m": [19, 24, 26], "s": "Apple"},
+      {"t": "Recent Items › Show “MenuBarRuleDialogFeature.swift” in Finder", "m": [25, 30, 32], "s": "Apple"},
+      {"t": "Bulleted List", "m": [0, 2, 7], "s": "Format", "e": "⇧⌘7"},
+      {"t": "Recent Items › Show “BarberPoleView.swift” in Finder", "m": [21, 29, 49], "s": "Apple"}
     ]
   },
   "searching-outline": {
@@ -60,22 +60,22 @@
     "frame": {"q": "bold", "o": 1, "x": 1, "sel": 3, "fl": "Format › Font › Bold", "fr": "4 Items"},
     "rows": [
       {"h": "Filtering"},
-      {"t": "Format", "i": 0, "c": 1, "o": "e", "q": 1},
-      {"t": "Font", "c": 1, "d": 1, "o": "e", "q": 2},
-      {"t": "Bold", "m": [0, 1, 2, 3], "d": 2, "e": "⌘B", "q": 3}
+      {"t": "Format", "i": 0, "c": 1, "o": "e"},
+      {"t": "Font", "c": 1, "d": 1, "o": "e", "i": 3},
+      {"t": "Bold", "m": [0, 1, 2, 3], "d": 2, "e": "⌘B", "r": 1}
     ]
   },
   "browsing": {
     "app": "notes",
     "frame": {"o": 1, "sel": 6, "fl": "Format › Text › Writing Direction", "fr": "62 Items"},
     "rows": [
-      {"t": "Font", "c": 13, "d": 1, "o": "c"},
-      {"t": "Text", "c": 5, "d": 1, "o": "e"},
+      {"t": "Font", "c": 13, "d": 1, "o": "c", "i": 3},
+      {"t": "Text", "c": 5, "d": 1, "o": "e", "i": 3},
       {"t": "Align Left", "d": 2, "k": 1, "e": "⌘{"},
       {"t": "Center", "d": 2, "e": "⌘|"},
       {"t": "Justify", "d": 2},
       {"t": "Align Right", "d": 2, "e": "⌘}"},
-      {"t": "Writing Direction", "c": 8, "d": 2, "o": "e"},
+      {"t": "Writing Direction", "c": 8, "d": 2, "o": "e", "i": 3},
       {"t": "Paragraph", "d": 3, "x": 1},
       {"t": "Natural", "d": 3},
       {"t": "Left to Right", "d": 3},
@@ -87,21 +87,40 @@
     "app": "notes",
     "frame": {"s": "Text", "sel": 0, "fl": "Format › Text › Align Left", "fr": "5 Items"},
     "rows": [
-      {"t": "Align Left", "s": "Format › Text", "k": 1, "e": "⌘{", "q": 1},
-      {"t": "Center", "s": "Format › Text", "e": "⌘|", "q": 2},
-      {"t": "Justify", "s": "Format › Text", "q": 3},
-      {"t": "Align Right", "s": "Format › Text", "e": "⌘}", "q": 4},
-      {"t": "Writing Direction", "s": "Format › Text", "c": 8, "q": 5}
+      {"t": "Align Left", "s": "Format › Text", "k": 1, "e": "⌘{"},
+      {"t": "Center", "s": "Format › Text", "e": "⌘|"},
+      {"t": "Justify", "s": "Format › Text"},
+      {"t": "Align Right", "s": "Format › Text", "e": "⌘}"},
+      {"t": "Writing Direction", "s": "Format › Text", "c": 8, "i": 3}
     ]
   },
   "scripts": {
     "app": "safari",
-    "frame": {"sel": 1, "fl": "Scripts › Close Tabs to the Left", "fr": "3 Items"},
+    "frame": {"sel": 1, "fl": "Scripts › Close Tabs to the Left", "fr": "4 Items"},
     "rows": [
       {"h": "Scripts"},
-      {"t": "Close Tabs to the Left", "i": 2, "q": 1},
-      {"t": "Close Tabs to the Right", "i": 2, "q": 2},
-      {"t": "Open as Private Tab", "i": 2, "q": 3}
+      {"t": "Close Tabs to the Left", "i": 2, "s": "Scripts"},
+      {"t": "Close Tabs to the Right", "i": 2, "s": "Scripts"},
+      {"t": "Open as Private Tab", "i": 2, "s": "Scripts"}
+    ]
+  },
+  "quick-select": {
+    "app": "notes",
+    "frame": {"n": 1, "sel": 1, "fl": "Format › Checklist", "fr": "13 Items"},
+    "rows": [
+      {"h": "Recents"},
+      {"t": "Checklist", "s": "Format", "e": "⇧⌘L"},
+      {"t": "Font › Bold", "s": "Format", "e": "⌘B"},
+      {"t": "Pin Note", "s": "File"},
+      {"h": "Menu Items"},
+      {"t": "Apple", "i": 0, "c": 15},
+      {"t": "Notes", "i": 0, "c": 8},
+      {"t": "File", "i": 0, "c": 25},
+      {"t": "Edit", "i": 0, "c": 24},
+      {"t": "Format", "i": 0, "c": 16},
+      {"t": "View", "i": 0, "c": 20},
+      {"t": "Window", "i": 0, "c": 20},
+      {"t": "Help", "i": 0, "c": 3}
     ]
   }
 }

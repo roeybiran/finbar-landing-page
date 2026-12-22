@@ -29,7 +29,7 @@ const date = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", ye
 <figure
   class="fh finbar-demo"
   role="img"
-  aria-label="Finbar searching the Notes menu bar: it finds Bold from three letters, scopes into a submenu, browses the menus as an outline and undoes from Recents."
+  aria-label="Finbar searching the Notes menu bar: it finds Bold from three letters, scopes into a submenu, browses the menus as an outline, picks Checklist by its number while ⌘ is held, and undoes from Recents."
   data-hero-desktop
 >
   <div class="fh__stage">
@@ -395,6 +395,29 @@ const date = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", ye
       keycap.classList.add("is-shown");
     };
 
+    const holdKey = (label: string) => {
+      keycap.textContent = label;
+      keycap.classList.remove("is-shown");
+      keycap.classList.add("is-held");
+    };
+
+    const quickSelect = async (title: string, token: number) => {
+      holdKey("⌘");
+      await sleep(250, token);
+      state.numbers = true;
+      render();
+      await sleep(1500, token);
+      const index = rows.findIndex(({ entry }) => entry?.node.title === title);
+      const number = rows.slice(0, index + 1).filter(({ entry }) => entry).length;
+      holdKey(`⌘${number}`);
+      state.selected = index;
+      activate();
+      await sleep(450, token);
+      state.numbers = false;
+      keycap.classList.remove("is-held");
+      await sleep(1150, token);
+    };
+
     const press = async (key: string, label: string, token: number, after = 650) => {
       showKey(label);
       handleKey(key);
@@ -415,6 +438,7 @@ const date = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", ye
       root.classList.remove("has-notes");
       await sleep(350, token);
       panelWrap.classList.remove("is-closed");
+      keycap.classList.remove("is-held");
       state = initialState();
       note = blankNote();
       history.length = 0;
@@ -441,11 +465,13 @@ const date = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", ye
       // Browse the menu bar as an outline.
       toggleOutline(true);
       await sleep(900, token);
-      for (let i = 0; i < 4; i++) await press("ArrowDown", "↓", token, 260);
+      while (rows[state.selected]?.entry?.node.title !== "Format") await press("ArrowDown", "↓", token, 170);
+      await sleep(250, token);
       await press("ArrowRight", "→", token, 1600);
       await press("ArrowLeft", "←", token, 600);
       toggleOutline(false);
-      await sleep(700, token);
+      await sleep(900, token);
+      await quickSelect("Checklist", token);
       // Recents keep what you just used at the top.
       await type("undo", token);
       await sleep(700, token);

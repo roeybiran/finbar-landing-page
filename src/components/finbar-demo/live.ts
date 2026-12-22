@@ -18,6 +18,7 @@ export type LiveState = {
   recents: Entry[];
   selected: number; // index into the visible rows
   scroll: number; // px
+  numbers: boolean; // ⌘ is held
 };
 
 export type VisibleRow = { row: Row; entry?: Entry };
@@ -43,6 +44,7 @@ export const initialState = (): LiveState => ({
   recents: [findEntry("Checklist"), findEntry("Show Fonts"), findEntry("Title")],
   selected: 0,
   scroll: 0,
+  numbers: false,
 });
 
 /* ------------------------------------------------------------------ */
@@ -103,7 +105,7 @@ export const fuzzy = (query: string, text: string): { score: number; indices: nu
 
 const toRow = (entry: Entry, title: string, subtitle: string, indices: number[] = []): Row => {
   const { node } = entry;
-  const row: Row = { t: title, i: entry.script ? 2 : node.children ? 0 : 1 };
+  const row: Row = { t: title, i: entry.script ? 2 : !node.children ? 1 : entry.path.length ? 3 : 0 };
   if (subtitle) row.s = subtitle;
   if (indices.length) row.m = indices;
   if (node.children) row.c = node.children.length;
@@ -125,6 +127,23 @@ const label = (entry: Entry, scope?: MenuNode) => {
   return { title: rest.join(" › "), subtitle: head.join(" › ") };
 };
 
+const isRecent = (state: LiveState, entry: Entry) => state.recents.includes(entry);
+
+const sections = (state: LiveState, menus: VisibleRow[]): VisibleRow[] => {
+  const list = (entries: Entry[]) =>
+    entries.map((entry) => {
+      const { title, subtitle } = label(entry);
+      return { row: toRow(entry, title, subtitle), entry };
+    });
+  return [
+    ...(state.recents.length ? [{ row: { h: "Recents" } }, ...list(state.recents)] : []),
+    { row: { h: "Menu Items" } },
+    ...menus,
+    { row: { h: "Scripts" } },
+    ...list(all.filter((entry) => entry.script)),
+  ];
+};
+
 const listRows = (state: LiveState): VisibleRow[] => {
   const scope = scopeNode(state);
   const q = state.query.trim();
@@ -136,21 +155,15 @@ const listRows = (state: LiveState): VisibleRow[] => {
         return { row: toRow(entry, title, subtitle), entry };
       });
     }
-    const recents = state.recents.map((entry) => {
-      const { title, subtitle } = label(entry);
-      return { row: toRow(entry, title, subtitle), entry };
-    });
-    const menus = menuBar.map((node) => {
-      const entry = all.find((e) => e.node === node)!;
-      return { row: toRow(entry, node.title, ""), entry };
-    });
-    return [
-      ...(recents.length ? [{ row: { h: "Recents" } }, ...recents] : []),
-      { row: { h: "Menu Items" } },
-      ...menus,
-    ];
+    return sections(
+      state,
+      menuBar.map((node) => {
+        const entry = all.find((e) => e.node === node)!;
+        return { row: toRow(entry, node.title, ""), entry };
+      }),
+    );
   }
-  return all
+  const found: VisibleRow[] = all
     .filter((entry) => inScope(entry, scope) && (!entry.script || !scope))
     .map((entry) => {
       const { title, subtitle } = label(entry, scope);
@@ -167,9 +180,10 @@ const listRows = (state: LiveState): VisibleRow[] => {
     .sort((a, b) => b.match.score - a.match.score)
     .slice(0, 40)
     .map(({ entry, title, subtitle, match }) => ({
-      row: toRow(entry, title, subtitle, match.indices),
+      row: { ...toRow(entry, title, subtitle, match.indices), ...(isRecent(state, entry) && { r: 1 as const }) },
       entry,
     }));
+  return [{ row: { h: "Search" } }, ...found];
 };
 
 const outlineRows = (state: LiveState): VisibleRow[] => {
@@ -204,7 +218,8 @@ const outlineRows = (state: LiveState): VisibleRow[] => {
     }
   };
   visit(roots);
-  return rows;
+  if (q) return [{ row: { h: "Filtering" } }, ...rows];
+  return scope ? rows : sections(state, rows);
 };
 
 export const visibleRows = (state: LiveState) =>
@@ -226,12 +241,7 @@ export const MAX_HEIGHT = 452;
 
 export const buildFrame = (state: LiveState, rows: VisibleRow[]) => {
   const outline = state.outline;
-  let n = 0;
-  const shown = rows.map(({ row, entry }) => {
-    if (!entry || row.x) return row;
-    n += 1;
-    return n <= 9 && !entry.node.children ? { ...row, q: n } : row;
-  });
+  const shown = rows.map(({ row }) => row);
   const { placed, height, rowH } = layoutRows(shown, outline, MAX_HEIGHT);
 
   // Keep the selection in view.
@@ -247,16 +257,16 @@ export const buildFrame = (state: LiveState, rows: VisibleRow[]) => {
   }
 
   const entry = rows[state.selected]?.entry;
-  const items = rows.filter((r) => r.entry).length;
   const frame: Frame = {
     t: 0,
     r: shown.map((_, i) => i),
     q: state.query,
     sc: state.scroll / 24,
     fl: entry ? [...entry.path.map((p) => p.title), entry.node.title].join(" › ") : "",
-    fr: `${items} ${items === 1 ? "Item" : "Items"}`,
+    fr: `${rows.length} ${rows.length === 1 ? "Item" : "Items"}`,
   };
   if (outline) frame.o = 1;
+  if (state.numbers) frame.n = 1;
   if (state.query) frame.x = 1;
   if (entry) frame.sel = state.selected;
   if (state.scope.length) frame.s = state.scope.at(-1)!.node.title;

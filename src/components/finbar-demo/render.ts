@@ -13,7 +13,7 @@ import { symbols } from "./symbols";
 export type Row = {
   h?: string; // section header title
   t?: string; // item title
-  i?: 0 | 1 | 2; // icon: menu, menu item (default), script
+  i?: 0 | 1 | 2 | 3; // icon: menu, menu item (default), script, submenu
   m?: number[]; // matched character indices
   s?: string; // subtitle
   c?: number; // child count
@@ -22,7 +22,7 @@ export type Row = {
   k?: 1; // checked
   x?: 1; // disabled
   e?: string; // key equivalent
-  q?: number; // quick key
+  r?: 1; // used recently
 };
 
 export type Frame = {
@@ -32,9 +32,9 @@ export type Frame = {
   q?: string;
   s?: string; // scope token
   o?: 1; // outline mode
-  l?: 1; // the view toggle shows the list view, even with compact outline rows
   x?: 1; // clear button
   sel?: number;
+  n?: 1; // ⌘ is held, so the first nine items show their number
   sc?: number; // rows scrolled off the top
   fl?: string;
   fr?: string;
@@ -308,17 +308,24 @@ export const renderFinder = (id: string, win: FinderWindow, state: FinderState) 
 /* ------------------------------------------------------------------ */
 
 export const WIDTH = 640;
-export const HEADER = 51;
+export const HEADER = 53;
 export const FOOTER = 29;
+const LIST_ROW = 42;
+const LIST_INSET = 10;
+const LIST_FADE = 32;
+const MAX_NUMBERS = 9;
 
 const appIcons = { finder: finderIcon, notes: notesIcon, safari: safariIcon };
 
 const symbol = (name: keyof typeof symbols, cls: string, cx: number, cy: number, scale = 1) =>
   `<path class="${cls}" transform="translate(${f(cx)} ${f(cy)}) scale(${scale.toFixed(3)})" d="${symbols[name].path}"/>`;
 
-const rowIcon = (row: Row, cx: number, cy: number, slot: number) => {
-  const name = (["menu", "item", "script"] as const)[row.i ?? 1];
-  return symbol(name, "fd-icon", cx, cy, slot / symbols[name].width);
+const rowIcon = (row: Row, slotX: number, cy: number, slot: number) => {
+  const name = (["menu", "item", "script", "submenu"] as const)[row.i ?? 1];
+  const { width, path } = symbols[name];
+  const isNarrow = name === "item" && slot === LIST_ROW;
+  const cx = slotX + slot / 2 - (isNarrow ? 0.5 : name === "submenu" ? 1 : 0);
+  return `<path class="fd-icon" transform="translate(${f(cx)} ${f(cy)}) scale(${(slot / (isNarrow ? 19 : width)).toFixed(3)} ${(slot / width).toFixed(3)})" d="${path}"/>`;
 };
 
 const titleSpans = (row: Row) => {
@@ -347,28 +354,34 @@ const titleSpans = (row: Row) => {
 
 /** Where each row of the panel's list sits, and how tall the panel gets. */
 export const layoutRows = (rows: Row[], outline: boolean, maxHeight: number) => {
-  const rowH = () => (outline ? 24 : 42);
+  const rowH = () => (outline ? 24 : LIST_ROW);
   type Placed = { row: Row; index: number; y: number; baseline?: number };
   const placed: Placed[] = [];
   let y = HEADER;
   rows.forEach((row, index) => {
     if (row.h) {
       const first = placed.length === 0;
-      y += first ? 27 : 36;
-      placed.push({ row, index, y, baseline: y - 4 });
+      y += first ? 26 : 36;
+      placed.push({ row, index, y, baseline: y - 3 });
     } else {
-      if (placed.length === 0) y += 12;
+      if (placed.length === 0) y += LIST_INSET;
       placed.push({ row, index, y });
       y += rowH();
     }
   });
   const content = y - HEADER;
-  const height = Math.min(maxHeight, HEADER + content + 17 + FOOTER);
+  const height = Math.min(maxHeight, HEADER + content + LIST_INSET + FOOTER);
   return { placed, content, height, rowH };
 };
 
-const pill = (cls: string, x: number, cy: number, w: number, h: number, body: string) =>
-  `<g class="${cls}"><rect x="${f(x)}" y="${f(cy - h / 2)}" width="${w}" height="${h}" rx="${h / 2}"/>${body}</g>`;
+const DIGIT_WIDTHS = [7.2, 5.5, 6.6, 6.9, 7.2, 6.9, 7.1, 6.3, 7.1, 7.1];
+const BADGE = { width: 54, height: 18 };
+
+const badge = (x: number, cy: number, body: string) =>
+  `<g class="fd-badge"><rect x="${f(x)}" y="${f(cy - BADGE.height / 2)}" width="${BADGE.width}" height="${BADGE.height}" rx="${BADGE.height / 2}"/>${body}</g>`;
+
+const applePath =
+  "M11.6 9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.8-2.7-.8C3.2 4.2 1.9 5 1.2 6.2-.3 8.8.8 12.7 2.3 14.8c.7 1 1.5 2.2 2.6 2.1 1-.04 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2.1.8-1.2 1.1-2.3 1.1-2.4 0 0-2.2-.8-2.2-3.3ZM9.6 2.9C10.2 2.2 10.6 1.2 10.5.2 9.6.3 8.6.8 8 1.5c-.5.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.1Z";
 
 export const renderPanel = (
   id: string,
@@ -385,8 +398,11 @@ export const renderPanel = (
   const listBottom = height - FOOTER;
 
   const selected = frame.sel;
+  const numbers = new Map(
+    frame.n ? placed.filter(({ row }) => !row.h).slice(0, MAX_NUMBERS).map(({ index }, i) => [index, i + 1]) : [],
+  );
   const items = placed
-    .map(({ row, index, y: top, baseline }, k) => {
+    .map(({ row, index, y: top, baseline }) => {
       const ty = top - scroll;
       if (row.h) {
         return `<text class="fd-section" x="27" y="${f(baseline! - scroll)}">${esc(row.h)}</text>`;
@@ -394,57 +410,53 @@ export const renderPanel = (
       const h = rowH();
       if (ty + h < HEADER - 40 || ty > listBottom + 40) return "";
       const on = selected === index;
-      const next = placed[k + 1];
-      const nextOn = next && selected === next.index;
-      const depth = row.d ?? 0;
-      const indent = outline ? depth * 13.5 : 0;
+      const indent = outline ? (row.d ?? 0) * 13 : 0;
+      const slotX = 25 + indent;
       const cy = ty + h / 2;
-      const titleX = outline ? 69 + indent : 87;
-      const titleY = outline ? ty + 16.5 : row.s ? ty + 16.5 : ty + 26.5;
+      const titleX = slotX + h + 20;
+      const titleCy = row.s && !outline ? ty + 12 : cy;
+      const titleY = titleCy + 5;
       const parts: string[] = [];
-      if (on) parts.push(`<rect class="fd-sel" x="10" y="${f(ty + (outline ? 0.5 : 0))}" width="607" height="${outline ? 23 : 42}" rx="${outline ? 6 : 10}"/>`);
-      else if (next && !next.row.h && !nextOn) {
-        const lineX = outline ? 28 + indent : 25;
-        parts.push(`<path class="fd-row-sep" d="M${f(lineX)} ${f(ty + h - 0.5)}H611"/>`);
-      }
+      if (on) parts.push(`<rect class="fd-sel" x="8" y="${f(ty)}" width="624" height="${h}" rx="8"/>`);
       if (outline && row.o) {
-        const dx = 18 + indent;
+        const dx = 18.5 + indent;
         parts.push(
           row.o === "e"
-            ? `<path class="fd-chevron" d="M${f(dx - 4)} ${f(cy - 2)}l4 4 4-4"/>`
-            : `<path class="fd-chevron" d="M${f(dx - 2)} ${f(cy - 4)}l4 4-4 4"/>`,
+            ? `<path class="fd-chevron" d="M${f(dx - 4.1)} ${f(cy - 2)}l3.6 3.7 3.6-3.7"/>`
+            : `<path class="fd-chevron" d="M${f(dx - 1.4)} ${f(cy - 3.9)}l3.7 3.6-3.7 3.6"/>`,
         );
       }
-      parts.push(rowIcon(row, outline ? 36.5 + indent : 45.5, cy, h));
-      if (row.k) parts.push(`<text class="fd-title" x="${f(titleX - 15)}" y="${f(titleY)}">✓</text>`);
-      parts.push(`<text class="fd-title" data-title x="${f(titleX)}" y="${f(titleY)}">${titleSpans(row)}</text>`);
+      parts.push(rowIcon(row, slotX, cy, h));
+      const number = numbers.get(index);
+      if (number) {
+        const size = h - 4;
+        const fontSize = Math.min(15, Math.max(11, Math.floor(size * 0.52)));
+        parts.push(
+          `<g class="fd-number"><rect x="${f(slotX + 2)}" y="${f(ty + 2)}" width="${size}" height="${size}" rx="${f(Math.min(6, size * 0.25))}"/><rect class="fd-number-edge" x="${f(slotX + 2.5)}" y="${f(ty + 2.5)}" width="${size - 1}" height="${size - 1}" rx="${f(Math.min(6, size * 0.25) - 0.5)}"/><text x="${f(slotX + h / 2)}" y="${f(cy + fontSize * 0.355)}" font-size="${fontSize}" text-anchor="middle">${number}</text></g>`,
+        );
+      }
+      if (row.k) parts.push(`<text class="fd-title" x="${f(titleX - 10)}" y="${f(titleY)}" text-anchor="middle">✓</text>`);
+      const isApple = row.i === 0 && row.t === "Apple";
+      parts.push(
+        isApple
+          ? `<path class="fd-apple" transform="translate(${f(titleX + 0.4)} ${f(titleCy - 5.6)}) scale(0.61)" d="${applePath}"/>`
+          : `<text class="fd-title" data-title x="${f(titleX)}" y="${f(titleY)}">${titleSpans(row)}</text>`,
+      );
       if (row.s && !outline) parts.push(`<text class="fd-subtitle" x="${f(titleX)}" y="${f(ty + 35)}">${esc(row.s)}</text>`);
       if (row.c !== undefined) {
         const label = String(row.c);
-        const w = 6 + label.length * 7;
-        const x = titleX + estimateWidth(row.t ?? "", 13) + 5;
+        const w = Math.ceil(8 + [...label].reduce((sum, digit) => sum + DIGIT_WIDTHS[Number(digit)]!, 0));
+        const x = titleX + (isApple ? 9 : estimateWidth(row.t ?? "", 13)) + 4;
         parts.push(
-          `<g class="fd-count" data-after-title transform="translate(${f(x)} 0)"><rect y="${f(titleY - 14.5)}" width="${f(w)}" height="17" rx="8.5"/><text x="${f(w / 2)}" y="${f(titleY - 2.1)}" text-anchor="middle">${label}</text></g>`,
+          `<g class="fd-count"${isApple ? "" : " data-after-title"} transform="translate(${f(x)} 0)"><rect y="${f(titleCy - 9)}" width="${w}" height="18" rx="${f(Math.min(w, 18) / 2)}"/><text x="${f(w / 2)}" y="${f(titleCy + 4)}" text-anchor="middle">${label}</text></g>`,
         );
       }
-      const pillH = outline ? 16 : 18;
-      const pillY = outline ? cy : ty + 20.5;
-      if (row.q !== undefined) {
-        parts.push(
-          pill(
-            "fd-quick",
-            552,
-            pillY,
-            58,
-            pillH,
-            `${symbol("bolt", "fd-bolt", 571.8, pillY, 0.72)}<text x="577" y="${f(pillY + 4)}">⌘${row.q}</text>`,
-          ),
-        );
-      }
+      let badgeX = 564;
       if (row.e) {
-        const x = row.q !== undefined ? 487 : 552;
-        parts.push(pill("fd-key", x, pillY, 58, pillH, `<text x="${x + 29}" y="${f(pillY + 4)}" text-anchor="middle">${esc(row.e)}</text>`));
+        parts.push(badge(badgeX, cy, `<text x="${badgeX + 27}" y="${f(cy + 4)}" text-anchor="middle">${esc(row.e)}</text>`));
+        badgeX -= 58;
       }
+      if (row.r) parts.push(badge(badgeX, cy, symbol("clock", "fd-clock", badgeX + 26.5, cy, 0.93)));
       return `<g class="fd-row${on ? " fd-row--on" : ""}${row.x ? " fd-row--off" : ""}">${parts.join("")}</g>`;
     })
     .join("");
@@ -454,52 +466,59 @@ export const renderPanel = (
   let fieldX = 60;
   let scopeMarkup = "";
   if (frame.s) {
-    const tokenW = estimateWidth(frame.s, 10.5, 500) + 14;
+    const tokenW = estimateWidth(frame.s, 9.5) + 14.5;
     scopeMarkup = `
-      <g class="fd-scope"><rect class="fd-scope-field" x="61" y="15" width="${f(164 + tokenW + 4 - 61)}" height="22" rx="11"/>${symbol("clear", "fd-scope-x", 71, 26)}
+      <g class="fd-scope"><rect class="fd-scope-field" x="60" y="14" width="${f(107.5 + tokenW)}" height="24" rx="4"/>${symbol("clear", "fd-scope-x", 71.5, 26)}
       <text class="fd-scope-label" x="87" y="30">Searching in:</text>
-      <rect class="fd-token" x="164" y="17.5" width="${f(tokenW)}" height="17" rx="4"/>
-      <text class="fd-token-text" x="${f(164 + tokenW / 2)}" y="29.6" text-anchor="middle">${esc(frame.s)}</text></g>`;
-    fieldX = 164 + tokenW + 10;
+      <rect class="fd-token" x="163.5" y="18" width="${f(tokenW)}" height="16" rx="4"/>
+      <text class="fd-token-text" x="${f(163.5 + tokenW / 2)}" y="29.8" text-anchor="middle">${esc(frame.s)}</text></g>`;
+    fieldX = 175.5 + tokenW;
   }
   const queryWidth = estimateWidth(query, 13);
   const field = query
-    ? `<text class="fd-query" data-query x="${fieldX}" y="31.5">${esc(query)}</text>`
-    : `<text class="fd-placeholder" x="${fieldX}" y="31.5">Search</text>`;
+    ? `<text class="fd-query" data-query x="${fieldX}" y="31">${esc(query)}</text>`
+    : `<text class="fd-placeholder" x="${fieldX}" y="31">Search</text>`;
   const caret = `<rect class="fd-caret${caretOn ? "" : " fd-caret--off"}" data-caret x="${f(query ? fieldX + queryWidth + 1 : fieldX - 1.5)}" y="17" width="1.6" height="19"/>`;
   const clear = frame.x
-    ? symbol("clear", "fd-clear", 506, 26, 1.08)
+    ? symbol("clear", "fd-clear", 503.5, 26.5)
     : "";
-  const outlineToggle = outline && !frame.l;
-  const toggles = `
-    <rect class="fd-seg" x="526" y="14" width="52" height="24" rx="6"/>
-    <rect class="fd-seg-on" x="${outlineToggle ? 552 : 526}" y="14" width="26" height="24" rx="6"/>
-    ${symbol("list", `fd-seg-icon${outlineToggle ? "" : " fd-seg-icon--on"}`, 539, 26)}
-    ${symbol("outline", `fd-seg-icon${outlineToggle ? " fd-seg-icon--on" : ""}`, 565, 26)}
-    ${symbol("more", "fd-more", 597, 26, 1.3)}${symbol("chevron", "fd-more", 611.5, 26.2, 0.65)}`;
+    const toggles = `
+    <rect class="fd-seg" x="523" y="14" width="55" height="24" rx="6"/>
+    <rect class="fd-seg-on" x="${outline ? 549 : 523}" y="14" width="${outline ? 29 : 26}" height="24" rx="6"/>
+    ${symbol("list", `fd-seg-icon${outline ? "" : " fd-seg-icon--on"}`, 536, 26)}
+    ${symbol("outline", `fd-seg-icon${outline ? " fd-seg-icon--on" : ""}`, 563.5, 26)}
+    ${symbol("more", "fd-more", 596.5, 26)}${symbol("chevron", "fd-more fd-more-chevron", 610.5, 26.2, 0.65)}`;
 
-  const footerLeft = (frame.fl ?? "").replace(/\s*›\s*/g, " › ");
-  const scroller =
-    content + 17 > height - HEADER - FOOTER
-      ? `<rect class="fd-scrollbar" x="631" y="${f(HEADER + 6 + ((height - HEADER - FOOTER - 12) * scroll) / (content + 17))}" width="5" height="${f(((height - HEADER - FOOTER - 12) * (height - HEADER - FOOTER)) / (content + 17))}" rx="2.5"/>`
-      : "";
+  const [first = "", ...rest] = (frame.fl ?? "").split("›").map((crumb) => esc(crumb.trim()));
+  const isApplePath = first === "Apple";
+  const crumbs = [isApplePath ? "" : first, ...rest]
+    .join(`<tspan class="fd-crumb-sep" dx="5.5">›</tspan><tspan dx="3.7">&#8203;</tspan>`);
+  const visible = listBottom - HEADER;
+  const overflow = content + LIST_INSET - visible;
+  const fadeTop = Math.min(1, Math.max(0, scroll) / LIST_FADE);
+  const fadeBottom = Math.min(1, Math.max(0, overflow - scroll) / LIST_FADE);
+  const fadeEnd = LIST_FADE / visible;
 
   const { x, y: py, scale } = scene.panel;
   return `
   <g class="fd-panel" data-height="${f(height)}" transform="translate(${f(x)} ${f(py)}) scale(${f(scale)})">
     <clipPath id="${id}-clip"><rect width="${WIDTH}" height="${f(height)}" rx="16"/></clipPath>
-    <clipPath id="${id}-list"><rect y="${HEADER}" width="${WIDTH}" height="${f(listBottom - HEADER)}"/></clipPath>
+    <linearGradient id="${id}-fade" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity="${f(1 - fadeTop)}"/><stop offset="${fadeEnd.toFixed(3)}" stop-color="#fff"/>
+      <stop offset="${(1 - fadeEnd).toFixed(3)}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="${f(1 - fadeBottom)}"/>
+    </linearGradient>
+    <mask id="${id}-list" maskUnits="userSpaceOnUse" x="0" y="${HEADER}" width="${WIDTH}" height="${f(visible)}"><rect y="${HEADER}" width="${WIDTH}" height="${f(visible)}" fill="url(#${id}-fade)"/></mask>
     <rect class="fd-panel-shadow" width="${WIDTH}" height="${f(height)}" rx="16" filter="url(#${id}-window-shadow)"/>
     <g clip-path="url(#${id}-clip)">
       <g transform="scale(${f(1 / scale)}) translate(${f(-x)} ${f(-py)})" filter="url(#${id}-backdrop)">${backdrop}</g>
       <rect class="fd-material" width="${WIDTH}" height="${f(height)}"/>
-      <image href="${appIcons[timeline.app].src}" x="22" y="12" width="28" height="28"/>
+      <image href="${appIcons[timeline.app].src}" x="23" y="13" width="26" height="26"/>
       ${scopeMarkup}${field}${caret}${clear}${toggles}
       <path class="fd-hairline" d="M0 ${HEADER - 0.5}H${WIDTH}"/>
-      <g clip-path="url(#${id}-list)">${items}</g>
-      ${scroller}
+      <g mask="url(#${id}-list)">${items}</g>
       <path class="fd-hairline" d="M0 ${f(listBottom + 0.5)}H${WIDTH}"/>
-      <text class="fd-footer" x="24" y="${f(height - 9.5)}" xml:space="preserve">${esc(footerLeft)}</text>
+      ${isApplePath ? `<path class="fd-footer" transform="translate(24.4 ${f(height - 19.9)}) scale(0.61)" d="${applePath}"/>` : ""}
+      <text class="fd-footer" x="${isApplePath ? 33 : 24}" y="${f(height - 9.5)}" >${crumbs}</text>
       <text class="fd-footer-right" x="620" y="${f(height - 10)}" text-anchor="end">${esc(frame.fr ?? "")}</text>
     </g>
     <rect class="fd-panel-edge" x="0.5" y="0.5" width="${WIDTH - 1}" height="${f(height - 1)}" rx="15.5"/>
@@ -595,7 +614,7 @@ export const renderMenuBar = (id: string, { titles, open, menu }: MenuBar, backd
     <g filter="url(#${id}-backdrop)">${backdrop}</g>
     <rect class="fd-menu-material" width="1080" height="${MENU_BAR}"/>
   </g>
-  <path class="fd-bar-apple" transform="translate(21 6.5)" d="M11.6 9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.8-2.7-.8C3.2 4.2 1.9 5 1.2 6.2-.3 8.8.8 12.7 2.3 14.8c.7 1 1.5 2.2 2.6 2.1 1-.04 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2.1.8-1.2 1.1-2.3 1.1-2.4 0 0-2.2-.8-2.2-3.3ZM9.6 2.9C10.2 2.2 10.6 1.2 10.5.2 9.6.3 8.6.8 8 1.5c-.5.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.1Z"/>
+  <path class="fd-bar-apple" transform="translate(21 6.5)" d="${applePath}"/>
   ${labels}`;
   return bar + renderContextMenu(id, { ...menu, x: Math.round(openX), y: MENU_BAR + 3 }, backdrop);
 };
@@ -605,7 +624,7 @@ export const refine = (root: SVGElement) => {
   root.querySelectorAll<SVGGElement>("[data-after-title]").forEach((count) => {
     const title = count.parentElement?.querySelector<SVGTextElement>("[data-title]");
     if (!title) return;
-    const x = Number(title.getAttribute("x")) + title.getComputedTextLength() + 5;
+    const x = Number(title.getAttribute("x")) + Math.ceil(title.getComputedTextLength()) + 4;
     count.setAttribute("transform", `translate(${f(x)} 0)`);
   });
   const query = root.querySelector<SVGTextElement>("[data-query]");

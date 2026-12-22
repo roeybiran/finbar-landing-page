@@ -13,35 +13,51 @@ const { name, palette } = Astro.props;
 const id = `theme-${slug(name)}`;
 
 // The same panel in every theme: Finder's menus, plus two scripts.
-const apple = "";
 const rows: Row[] = [
   { h: "Menu Items" },
-  { t: apple, i: 0, c: 15, q: 1 },
-  { t: "Finder", i: 0, c: 8, q: 2 },
-  { t: "File", i: 0, c: 36, q: 3 },
-  { t: "Edit", i: 0, c: 16, q: 4 },
-  { t: "View", i: 0, c: 20, q: 5 },
-  { t: "Go", i: 0, c: 23, q: 6 },
-  { t: "Window", i: 0, c: 20, q: 7 },
-  { t: "Help", i: 0, c: 2, q: 8 },
+  { t: "Apple", i: 0, c: 15, o: "c" },
+  { t: "Finder", i: 0, c: 8, o: "c" },
+  { t: "File", i: 0, c: 36, o: "c" },
+  { t: "Edit", i: 0, c: 16, o: "c" },
+  { t: "View", i: 0, c: 20, o: "c" },
+  { t: "Go", i: 0, c: 23, o: "c" },
+  { t: "Window", i: 0, c: 20, o: "c" },
+  { t: "Help", i: 0, c: 2, o: "c" },
   { h: "Scripts" },
-  { t: "Duplicate Tab", i: 2, q: 9 },
+  { t: "Duplicate Tab", i: 2 },
   { t: "Invert Selection", i: 2 },
 ];
 const panelScene = {
   timeline: { duration: 0, app: "finder" as const, rows, frames: [] },
   panel: { x: 0, y: 0, scale: 1, maxHeight: 1000 },
 };
-const frame = { t: 0, r: rows.map((_, i) => i), o: 1 as const, l: 1 as const, sel: 1, fl: apple, fr: "12 Items" };
+const frame = { t: 0, r: rows.map((_, i) => i), o: 1 as const, sel: 1, fl: "Apple", fr: "12 Items" };
 
-const variables = (p: Palette) =>
-  [
-    `--material: ${p.bg}`, `--window: ${p.bg}`, `--text: ${p.text}`, `--secondary: ${p.secondary}`,
-    `--tertiary: ${p.secondary}`, `--icon: ${p.icon}`, `--hairline: ${p.hairline}`, `--sel: ${p.sel}`,
-    `--sel-text: ${p.selText}`, `--sel-pill: ${p.accent}`, `--count-text: ${p.count}`,
-    `--count-bg: ${p.countBg}`, `--quick-text: ${p.quick}`, `--quick-bg: ${p.quickBg}`, `--seg: ${p.seg}`,
-    `--panel-edge: rgb(255 255 255 / 0.08)`,
-  ].join("; ");
+const variables = ({ scheme, bg, hairline, sel, selText, accent, text, secondary }: Palette) => {
+  const isDark = scheme === "dark";
+  const ink = (light: number, dark: number) => (isDark ? `rgb(255 255 255 / ${dark})` : `rgb(0 0 0 / ${light})`);
+  return Object.entries({
+    material: bg,
+    window: bg,
+    hairline,
+    sel,
+    "sel-text": selText,
+    "sel-badge": accent,
+    accent: "#007aff",
+    control: ink(0.7, 0.9),
+    seg: ink(0.08, 0.08),
+    text: text ?? ink(0.85, 0.85),
+    secondary: secondary ?? ink(0.5, 0.55),
+    path: secondary ? ink(0.5, 0.5) : ink(0.5, 0.55),
+    tertiary: secondary ? ink(0.75, 0.8) : ink(0.56, 0.63),
+    counter: secondary ?? ink(0.85, 0.85),
+    icon: secondary ?? (isDark ? "rgb(140 140 140 / 0.55)" : ink(0.5, 0.5)),
+    badge: `color-mix(in srgb, ${secondary ?? ink(1, 1)} 10%, transparent)`,
+    "panel-edge": "rgb(255 255 255 / 0.08)",
+  })
+    .map(([name, value]) => `--${name}: ${value}`)
+    .join("; ");
+};
 const { height } = layoutRows(rows, true, panelScene.panel.maxHeight);
 ---
 

@@ -10,7 +10,7 @@ interface Props {
 
 const { name } = Astro.props;
 const id = `still-${name}`;
-const { host, panel, menu, menuBar, crop } = getStill(name);
+const { host, panel, menu, menuBar, keycap, crop } = getStill(name);
 
 let picture = renderWallpaper(id, { scale: 1, x: 0, y: 0 });
 if (host) picture += renderFinder(id, host, host.states[0]!);
@@ -29,4 +29,12 @@ if (menuBar) picture += renderMenuBar(id, menuBar, picture);
 >
   <Fragment set:html={renderDefs(id)} />
   <Fragment set:html={picture} />
+  {
+    keycap && (
+      <g transform={`translate(${keycap.x} ${keycap.y})`}>
+        <rect class="fd-keycap" x="-32" y="-32" width="64" height="64" rx="15" filter={`url(#${id}-pill-shadow)`} />
+        <text class="fd-keycap-text" y="11" text-anchor="middle">{keycap.label}</text>
+      </g>
+    )
+  }
 </svg>
