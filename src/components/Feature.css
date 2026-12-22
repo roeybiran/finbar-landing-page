@@ -173,8 +173,12 @@
     text-align: start;
   }
 
-  .feature__subtitle {
-    font-size: var(--type-tile);
+  .feature__title {
+    color: var(--text-heading);
+  }
+
+  .feature__body {
+    margin-block-start: 0;
   }
 
   .feature__row {
@@ -210,13 +214,6 @@
 
     > :not(.feature__row) {
       grid-column: 1 / -1;
-    }
-
-    > .feature__row:only-of-type {
-      grid-column: 1 / -1;
-      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-      align-items: center;
-      column-gap: var(--size-7);
     }
   }
 }

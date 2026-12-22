@@ -58,7 +58,6 @@
   --type-menubar-compact: calc(13rem / 15);
   --type-intro: clamp(1.15rem, 2vw, 1.35rem);
   --type-tagline: clamp(1.2rem, 2.4vw, 1.55rem);
-  --type-tile: clamp(var(--font-size-4), 2.6vw, 1.9rem);
   --type-feature: clamp(1.6rem, 3vw, 2.1rem);
   --type-comparison: clamp(var(--font-size-5), 5vw, 3.2rem);
   --type-slogan: clamp(2.2rem, 5.5vw, 3.6rem);

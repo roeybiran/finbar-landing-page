@@ -150,8 +150,8 @@ export const stills = {
     label: "Finder’s View menu is open in the Mac’s menu bar, down to Sort By › Date Modified, which is highlighted.",
     host: { ...finder(1), x: 60, y: 110 },
     menuBar: revealed,
-    crop: { x: 0, y: 0, width: 630 },
-    fade: 74,
+    crop: { x: 100, y: 0, width: 520 },
+    fade: 84,
   },
   "context-menu": {
     label: "Three files are selected in Finder, and its whole menu bar is open as a context menu at the pointer, showing the File menu.",
@@ -188,7 +188,7 @@ export const stills = {
   "quick-select": {
     label: "⌘ is held down, and Finbar numbers its first nine menu items over their icons, from 1 to 9.",
     panel: { name: "quick-select", ...panel },
-    crop: { ...corner, width: 560 },
+    crop: { ...corner, width: 440 },
     fade: 78,
   },
   // Close up on the scope in the search field.

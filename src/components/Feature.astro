@@ -11,14 +11,14 @@ type Shot = {
   image: StillName | "rules";
   /** The side the screenshot sits on. */
   side: "left" | "right";
-  text: string;
+  text?: string;
   /** Large proves the headline, small supports it. */
   size?: "large" | "medium" | "small";
 };
 
 interface Props {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   size?: "large" | "medium";
   /** Centred text, for a feature that brings its own art in the slot. */
   body?: string;
@@ -29,7 +29,7 @@ interface Props {
 const { title, subtitle, size = "medium", body, shots = [], class: className } = Astro.props;
 const bodyHTML = body && (await renderMarkdown(body));
 const renderedShots = await Promise.all(
-  shots.map(async (shot) => ({ ...shot, textHTML: await renderMarkdown(shot.text) })),
+  shots.map(async (shot) => ({ ...shot, textHTML: shot.text && (await renderMarkdown(shot.text)) })),
 );
 const rules = {
   label: "Finbar’s rule editor, excluding Safari’s History and Bookmarks menus from search",
@@ -45,7 +45,7 @@ const about = (image: Shot["image"]) => (image === "rules" ? rules : getStill(im
 <section class:list={["section feature", `feature--${size}`, className]} id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
   <header class="feature__header">
     <h3 class="feature__title">{title}</h3>
-    <p class="feature__subtitle">{subtitle}</p>
+    {subtitle && <p class="feature__subtitle">{subtitle}</p>}
     {bodyHTML && <div class="feature__body" set:html={bodyHTML} />}
   </header>
   {
@@ -54,7 +54,7 @@ const about = (image: Shot["image"]) => (image === "rules" ? rules : getStill(im
         <div class="feature__shot" style={`--fade-close: ${about(image).fade}%${wideFade(image)}`}>
           <FeatureImage name={image} alt={about(image).label} size={size} />
         </div>
-        <div class="feature__text" set:html={textHTML} />
+        {textHTML && <div class="feature__text" set:html={textHTML} />}
       </div>
     ))
   }
