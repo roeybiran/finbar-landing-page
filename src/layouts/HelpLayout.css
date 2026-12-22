@@ -5,8 +5,14 @@
 }
 
 .help-page__title {
-  font-size: var(--font-size-5);
-  padding: var(--space);
+  flex-basis: 100%;
+  max-inline-size: none;
+  margin-block-end: var(--size-6);
+  font-size: var(--type-headline);
+  font-weight: var(--font-weight-7);
+  letter-spacing: var(--tracking-headline);
+  line-height: var(--leading-headline);
+  text-align: center;
 }
 
 .page-support--legal {

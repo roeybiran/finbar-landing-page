@@ -2,7 +2,7 @@
 // A still "screenshot" of Finbar at work.
 import "../components/finbar-demo/finbar-demo.css";
 import { getPanel, getStill, type StillName } from "../components/finbar-demo/scenes";
-import { renderContextMenu, renderDefs, renderFinder, renderPanel, renderWallpaper } from "../components/finbar-demo/render";
+import { renderContextMenu, renderMenuBar, renderDefs, renderFinder, renderPanel, renderWallpaper } from "../components/finbar-demo/render";
 
 interface Props {
   name: StillName;
@@ -10,7 +10,7 @@ interface Props {
 
 const { name } = Astro.props;
 const id = `still-${name}`;
-const { host, panel, menu, crop } = getStill(name);
+const { host, panel, menu, menuBar, crop } = getStill(name);
 
 let picture = renderWallpaper(id, { scale: 1, x: 0, y: 0 });
 if (host) picture += renderFinder(id, host, host.states[0]!);
@@ -20,6 +20,7 @@ if (panel) {
   picture += renderPanel(id, scene, frame, picture);
 }
 if (menu) picture += renderContextMenu(id, menu, picture);
+if (menuBar) picture += renderMenuBar(id, menuBar, picture);
 ---
 
 <svg

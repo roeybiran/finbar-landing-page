@@ -9,7 +9,6 @@ intro: >-
 releaseDate: 2022-11-12
 appIcon: ./media/app-icon.png
 appIconDark: ./media/app-icon-dark.png
-gumroadId: mgpnr
 metaDescription: Finbar is a Mac app for supercharged menu bar searching.
 siteUrl: https://www.finbarapp.com
 downloadName: Finbar
@@ -36,9 +35,6 @@ extraFeatures:
       menu with one click.
   - title: Global Hot Key
     content: Summon Finbar from anywhere.
-  - title: Reveal Menu Items
-    content: >-
-      Highlight menu items in the live menu bar without clicking them — great for viewing items in context or when dealing with dynamic menus.
 comparison:
   title: Finbar vs. the Mac’s built‑in menu bar search
   other: Built-in search

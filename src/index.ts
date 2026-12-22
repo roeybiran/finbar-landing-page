@@ -41,7 +41,6 @@ export function createAppSchema(
     releaseDate: z.date(),
     appIcon: image(),
     appIconDark: image().optional(),
-    gumroadId: z.string(),
     metaDescription: z.string(),
     siteUrl: z.url(),
     downloadName: z.string(),

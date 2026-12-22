@@ -39,20 +39,21 @@
   ]}
 />
 
-<div class="bento">
-
 <Feature
-  class="tile--wide"
   title="Context Menu"
+  size="large"
   subtitle="The menu bar, at your pointer."
   shots={[
     {
       image: "context-menu",
+      size: "large",
       side: "left",
-      text: `Hold a modifier and right-click, or press a hotkey, to open the current app's entire menu bar right where your mouse is.`,
+      text: `Hold a modifier and right-click, or press a hotkey, to open the current app's entire menu bar right where your mouse is, synced with your recents and scripts.`,
     },
   ]}
 />
+
+<div class="bento">
 
 <Feature
   class="tile--wide"
@@ -70,6 +71,19 @@
       size: "small",
       side: "right",
       text: "**Menu bar scoping.** Select a container menu item to focus on a subset of the menu bar, and view and search just the hierarchy of that menu item.",
+    },
+  ]}
+/>
+
+<Feature
+  class="tile--wide"
+  title="Reveal Menu Items"
+  subtitle="See where it lives."
+  shots={[
+    {
+      image: "reveal",
+      side: "left",
+      text: `Press ⌘↩ to highlight a menu item in the live menu bar without clicking it — great for viewing items in context or when dealing with dynamic menus.`,
     },
   ]}
 />
