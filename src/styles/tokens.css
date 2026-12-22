@@ -120,6 +120,7 @@
   --width-menu-compact: 12rem;
   --width-button: 9.5rem;
   --width-hero-icon: clamp(7rem, 16vw, var(--size-12));
+  --width-theme: min(66vw, var(--size-14));
   --size-footer-icon: 8rem;
   --size-avatar: var(--size-7);
   --size-mark: 1.4rem;
@@ -172,6 +173,7 @@
   --duration-press: 0.15s;
   --duration-blink: 0.18s;
   --duration-shimmer: 1.2s;
+  --duration-marquee: 60s;
 }
 
 @media (prefers-color-scheme: dark) {

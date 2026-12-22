@@ -1,0 +1,73 @@
+/* The themes drift past on a loop, fading out at the sheet's edges. Every item
+   starts in the same grid cell and runs the same animation, each a step ahead
+   of the next, so nothing has to be duplicated to close the loop. */
+.theme-marquee {
+  --edge-fade: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  display: grid;
+  grid-template-columns: var(--width-theme);
+  margin: 0;
+  margin-inline: calc(var(--sheet-pad) * -1);
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  -webkit-mask-image: var(--edge-fade);
+  mask-image: var(--edge-fade);
+}
+
+.theme-marquee__item {
+  grid-area: 1 / 1;
+  animation: theme-marquee var(--duration-marquee) linear infinite;
+  animation-delay: calc(var(--duration-marquee) * (var(--index) + 1 - var(--count)) / var(--count));
+  will-change: transform;
+}
+
+.theme-marquee:hover .theme-marquee__item {
+  animation-play-state: paused;
+}
+
+@keyframes theme-marquee {
+  from {
+    transform: translateX(calc((var(--count) - 1) * 100%));
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.theme-marquee__figure {
+  display: grid;
+  gap: var(--size-5);
+  margin: 0;
+  padding: var(--space-lg) var(--size-3) 0;
+}
+
+.theme-marquee__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 2.5% / 4%; /* the panel's own corners */
+  box-shadow: var(--theme-shadow);
+}
+
+.theme-marquee__label {
+  color: var(--text-secondary);
+  font-size: var(--type-sm);
+  text-align: center;
+}
+
+/* Without motion, the same row scrolls by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .theme-marquee {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: inline proximity;
+  }
+
+  .theme-marquee__item {
+    flex: 0 0 var(--width-theme);
+    scroll-snap-align: center;
+    animation: none;
+    will-change: auto;
+  }
+}
