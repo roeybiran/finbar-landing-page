@@ -13,9 +13,8 @@ const { heading, pageClass, pageDescription, pageTitle } = Astro.props;
 ---
 
 <SiteLayout pageTitle={pageTitle} pageDescription={pageDescription}>
-  <h1 class="help-page__title | sr-only">{heading}</h1>
-
   <div class:list={["page-support", pageClass]}>
+    <h1 class="help-page__title">{heading}</h1>
     <slot />
   </div>
 </SiteLayout>
