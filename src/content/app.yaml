@@ -56,15 +56,15 @@ reviews:
     url: https://creativerly.com/meetings-made-for-remote-teams/#finbar-→
     platform: Creativerly
     avatar: ./media/review-philipp.png
+  - text: It's the built-in menu search, but with the knob turned to 11…
+    reviewer: Nige_S
+    url: https://forum.keyboardmaestro.com/t/finbar-app-for-menu-bar-search/51727/14
+    platform: Keyboard Maestro Forum
   - text: ... offers several practical features compared to Apple's Help menu.
     reviewer: Nicolas
     url: https://www.macg.co/logiciels/2023/07/finbar-un-nouvel-utilitaire-qui-cherche-des-commandes-dans-les-menus-de-macos-138369
     platform: MacGeneration
     avatar: ./media/review-macgeneration.svg
-  - text: It's the built-in menu search, but with the knob turned to 11…
-    reviewer: Nige_S
-    url: https://forum.keyboardmaestro.com/t/finbar-app-for-menu-bar-search/51727/14
-    platform: Keyboard Maestro Forum
   - text: Finbar is a treasure… The app is best in class.
     reviewer: Rick
     url: https://www.producthunt.com/products/finbar/reviews?review=646983
