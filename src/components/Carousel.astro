@@ -1,0 +1,27 @@
+---
+import "./Carousel.css";
+
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<div
+  class:list={["carousel", className]}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={label}
+  data-carousel
+>
+  <ul class="carousel__track" role="list" tabindex="0" aria-label={label} data-carousel-track>
+    <slot />
+  </ul>
+  <div class="carousel__dots" data-carousel-dots>
+    <span class="carousel__worm" aria-hidden="true"></span>
+  </div>
+</div>
+
+<script src="../scripts/carousel.ts"></script>

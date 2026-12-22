@@ -1,5 +1,6 @@
 ---
 import "./index.css";
+import Carousel from "../components/Carousel.astro";
 import Feature from "../components/Feature.astro";
 import Comparison from "../components/Comparison.astro";
 import CTAButton from "../components/CTAButton.astro";
@@ -7,7 +8,7 @@ import ExtraFeature from "../components/ExtraFeature.astro";
 import Hero from "../components/Hero.astro";
 import Review from "../components/Review.astro";
 import ThemedImage from "../components/ThemedImage.astro";
-import ThemeMarquee from "../components/ThemeMarquee.astro";
+import ThemeCarousel from "../components/ThemeCarousel.astro";
 import { render } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getAppDocumentEntry } from "../utils/getAppDocumentEntry";
@@ -50,13 +51,13 @@ const extraFeatures = await Promise.all(
           <header class="section__header | center">
             <h2 class="section__title sr-only">What People are Saying</h2>
           </header>
-          <ul class="reviews__list">
+          <Carousel label="Reviews" class="carousel--reviews">
             {app.reviews.map((review) => (
               <li>
                 <Review {...review} />
               </li>
             ))}
-          </ul>
+          </Carousel>
         </section>
       )
     }
@@ -64,7 +65,7 @@ const extraFeatures = await Promise.all(
     <h2 class="section__title sr-only">Features</h2>
 
     <div class="features">
-      <Content components={{ Feature, ThemeMarquee }} />
+      <Content components={{ Feature, ThemeCarousel }} />
     </div>
 
     {
@@ -111,5 +112,3 @@ const extraFeatures = await Promise.all(
     </section>
   </div>
 </SiteLayout>
-
-<script src="../scripts/reviews-masonry.ts"></script>

@@ -187,10 +187,6 @@
   .feature__shot {
     order: 0;
   }
-
-  .theme-marquee {
-    margin-inline: calc(var(--tile-pad) * -1);
-  }
 }
 
 @container (inline-size > 46rem) {

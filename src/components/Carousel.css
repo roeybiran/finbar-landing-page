@@ -1,0 +1,149 @@
+.carousel {
+  --bleed: var(--sheet-pad);
+  --gap: var(--size-4);
+  --per-view: 1;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-4);
+}
+
+.carousel--reviews {
+  --bleed: calc(var(--sheet-pad) + var(--space));
+}
+
+.carousel__track {
+  --edge-fade: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--bleed),
+    #000 calc(100% - var(--bleed)),
+    transparent
+  );
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  margin-inline: calc(var(--bleed) * -1);
+  padding: 0;
+  padding-inline: var(--bleed);
+  scroll-padding-inline: var(--bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  -webkit-mask-image: var(--edge-fade);
+  mask-image: var(--edge-fade);
+
+  > li {
+    flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+    min-inline-size: 0;
+    max-inline-size: none;
+    scroll-snap-align: start;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--accent-ring);
+    outline-offset: calc(var(--focus-width) * -1);
+    border-radius: var(--radius-card);
+  }
+}
+
+@media (scripting: enabled) {
+  .carousel__track {
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel__track {
+    scroll-behavior: smooth;
+  }
+}
+
+.carousel__dots {
+  --head: 0;
+  --tail: 0;
+  position: relative;
+  display: flex;
+  justify-self: center;
+  block-size: var(--dot-step);
+
+  &:not(:has(button)) {
+    visibility: hidden;
+  }
+}
+
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  inline-size: var(--dot-step);
+  block-size: var(--dot-step);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: none;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    inline-size: var(--dot-size);
+    block-size: var(--dot-size);
+    border-radius: inherit;
+    background: var(--dot);
+    transition: background-color var(--duration-press);
+  }
+
+  &:hover::before {
+    background: var(--text-secondary);
+  }
+
+  &:focus-visible {
+    outline: var(--border-size-2) solid var(--accent);
+    outline-offset: calc(var(--border-size-2) * -1);
+  }
+}
+
+.carousel__worm {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc((var(--dot-step) - var(--worm-size)) / 2);
+  inset-inline-start: calc((var(--dot-step) - var(--worm-size)) / 2 + var(--tail) * var(--dot-step));
+  inline-size: calc(var(--worm-size) + (var(--head) - var(--tail)) * var(--dot-step));
+  block-size: var(--worm-size);
+  border-radius: var(--radius-round);
+  background: var(--text-heading);
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .carousel__dot::before {
+    background: GrayText;
+  }
+
+  .carousel__worm {
+    background: Highlight;
+  }
+}
+
+@container (inline-size > 32rem) {
+  .carousel__track {
+    --per-view: 2;
+
+    > li:not(:nth-child(2n + 1)) {
+      scroll-snap-align: none;
+    }
+  }
+}
+
+@container (inline-size > 46rem) {
+  .carousel--reviews .carousel__track {
+    --per-view: 3;
+
+    > li {
+      scroll-snap-align: none;
+    }
+
+    > li:nth-child(3n + 1) {
+      scroll-snap-align: start;
+    }
+  }
+}
