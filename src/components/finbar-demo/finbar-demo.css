@@ -38,7 +38,6 @@
   --seg: rgb(0 0 0 / 0.08);
   --scope: rgb(0 0 0 / 0.055);
   --token: rgb(0 0 0 / 0.08);
-  --keycap: rgb(30 30 34 / 0.86);
 
   display: block;
   inline-size: 100%;
@@ -85,7 +84,6 @@
     --seg: rgb(255 255 255 / 0.08);
     --scope: rgb(255 255 255 / 0.1);
     --token: rgb(255 255 255 / 0.07);
-    --keycap: rgb(92 92 102);
   }
 }
 
@@ -171,8 +169,6 @@
   .fd-number rect { fill: var(--number); }
   .fd-number .fd-number-edge { fill: none; stroke: var(--number-edge); }
   .fd-number text { fill: var(--number-text); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .fd-keycap { fill: var(--keycap); }
-  .fd-keycap-text { fill: #fff; font-size: 31px; font-weight: 600; }
   .fd-sel { fill: var(--sel); }
   .fd-row--on {
     .fd-title, .fd-subtitle, .fd-apple, .fd-icon, .fd-clock, .fd-count text, .fd-badge text { fill: var(--sel-text, #fff); }
