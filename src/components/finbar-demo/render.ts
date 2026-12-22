@@ -81,8 +81,15 @@ export type ContextMenu = {
   width: number;
   items: ContextMenuItem[];
   open: number;
-  pointer: { x: number; y: number };
-  submenu: { width: number; items: ContextMenuItem[] };
+  pointer?: { x: number; y: number };
+  submenu: { width: number; items: ContextMenuItem[]; open?: number };
+};
+
+/** The Mac's menu bar, with one of its menus open. */
+export type MenuBar = {
+  titles: string[];
+  open: string;
+  menu: Omit<ContextMenu, "x" | "y" | "pointer">;
 };
 
 export type Scene = {
@@ -562,7 +569,35 @@ export const renderContextMenu = (id: string, menu: ContextMenu, backdrop: strin
   ${renderDefs(`${id}-menu`)}${renderDefs(`${id}-submenu`)}
   ${renderMenu(`${id}-menu`, menu, backdrop)}
   ${renderMenu(`${id}-submenu`, submenu, backdrop)}
-  <path class="fd-pointer" transform="translate(${menu.x + menu.pointer.x} ${rowTop + menu.pointer.y})" d="M0 0V17.2L3.9 13.6L6.5 19.6L9.3 18.4L6.7 12.5H12.2Z"/>`;
+  ${menu.pointer ? `<path class="fd-pointer" transform="translate(${menu.x + menu.pointer.x} ${rowTop + menu.pointer.y})" d="M0 0V17.2L3.9 13.6L6.5 19.6L9.3 18.4L6.7 12.5H12.2Z"/>` : ""}`;
+};
+
+const MENU_BAR = 30;
+const MENU_BAR_GAP = 22;
+
+export const renderMenuBar = (id: string, { titles, open, menu }: MenuBar, backdrop: string) => {
+  let x = 54;
+  let openX = 0;
+  const labels = titles
+    .map((title, index) => {
+      const width = estimateWidth(title, 13, index ? 400 : 700);
+      const left = x;
+      x += width + MENU_BAR_GAP;
+      const on = title === open;
+      if (on) openX = left - MENU_BAR_GAP / 2;
+      return `${on ? `<rect class="fd-bar-open" x="${f(left - MENU_BAR_GAP / 2)}" y="3" width="${f(width + MENU_BAR_GAP)}" height="${MENU_BAR - 6}" rx="12"/>` : ""}
+      <text class="fd-title${index ? "" : " fd-bar-app"}" x="${f(left + width / 2)}" y="${MENU_BAR / 2 + 4.6}" text-anchor="middle">${esc(title)}</text>`;
+    })
+    .join("");
+  const bar = `
+  <clipPath id="${id}-bar"><rect width="1080" height="${MENU_BAR}"/></clipPath>
+  <g clip-path="url(#${id}-bar)">
+    <g filter="url(#${id}-backdrop)">${backdrop}</g>
+    <rect class="fd-menu-material" width="1080" height="${MENU_BAR}"/>
+  </g>
+  <path class="fd-bar-apple" transform="translate(21 6.5)" d="M11.6 9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.8-2.7-.8C3.2 4.2 1.9 5 1.2 6.2-.3 8.8.8 12.7 2.3 14.8c.7 1 1.5 2.2 2.6 2.1 1-.04 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2.1.8-1.2 1.1-2.3 1.1-2.4 0 0-2.2-.8-2.2-3.3ZM9.6 2.9C10.2 2.2 10.6 1.2 10.5.2 9.6.3 8.6.8 8 1.5c-.5.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.1Z"/>
+  ${labels}`;
+  return bar + renderContextMenu(id, { ...menu, x: Math.round(openX), y: MENU_BAR + 3 }, backdrop);
 };
 
 /** Correct estimated text positions with real measurements (browser only). */

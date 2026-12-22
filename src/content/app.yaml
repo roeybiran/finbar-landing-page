@@ -35,9 +35,6 @@ extraFeatures:
       menu with one click.
   - title: Global Hot Key
     content: Summon Finbar from anywhere.
-  - title: Reveal Menu Items
-    content: >-
-      Highlight menu items in the live menu bar without clicking them — great for viewing items in context or when dealing with dynamic menus.
 comparison:
   title: Finbar vs. the Mac’s built‑in menu bar search
   other: Built-in search

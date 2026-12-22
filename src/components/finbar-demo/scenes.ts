@@ -1,7 +1,7 @@
 // The feature stills: Finbar's panel, on its own or over a Finder window.
 // Positions are in a 1080 × 1080 desktop; each still crops the part that tells
 // its story best.
-import type { ContextMenu, FinderWindow, Frame, Row, Timeline } from "./render";
+import type { ContextMenu, FinderWindow, Frame, MenuBar, Row, Timeline } from "./render";
 import panels from "./stills.json";
 
 const files = ["file1.txt", "file2.txt", "file3.txt"].map((name) => ({
@@ -32,6 +32,7 @@ type Still = {
   host?: FinderWindow;
   panel?: { name: PanelName; x: number; y: number };
   menu?: ContextMenu;
+  menuBar?: MenuBar;
   /** What to show. Every still is 4:3, so the height follows. */
   crop: { x: number; y: number; width: number };
   /** Where the fade begins, as a percentage of the height. */
@@ -100,7 +101,58 @@ const contextMenu: ContextMenu = {
   },
 };
 
+// Finder's View menu, open at the item that Finbar reveals.
+const revealed: MenuBar = {
+  titles: ["Finder", "File", "Edit", "View", "Go", "Window", "Help"],
+  open: "View",
+  menu: {
+    width: 200,
+    open: 6,
+    items: [
+      { title: "as Icons", key: "⌘1" },
+      { title: "as List", key: "⌘2" },
+      { title: "as Columns", key: "⌘3" },
+      { title: "as Gallery", key: "⌘4" },
+      "separator",
+      { title: "Use Groups", key: "⌃⌘0" },
+      { title: "Sort By", submenu: true },
+      { title: "Clean Up" },
+      { title: "Clean Up By", submenu: true },
+      "separator",
+      { title: "Hide Sidebar", key: "⌃⌘S" },
+      { title: "Show Preview", key: "⇧⌘P" },
+      "separator",
+      { title: "Hide Toolbar", key: "⌥⌘T" },
+      { title: "Show All Tabs", key: "⇧⌘\\" },
+      { title: "Show Tab Bar", key: "⇧⌘T" },
+    ],
+    submenu: {
+      width: 210,
+      open: 6,
+      items: [
+        { title: "None", key: "⌃⌥⌘0" },
+        "separator",
+        { title: "Name", key: "⌃⌥⌘1" },
+        { title: "Kind", key: "⌃⌥⌘2" },
+        { title: "Date Last Opened", key: "⌃⌥⌘3" },
+        { title: "Date Added", key: "⌃⌥⌘4" },
+        { title: "Date Modified", key: "⌃⌥⌘5" },
+        { title: "Date Created" },
+        { title: "Size", key: "⌃⌥⌘6" },
+        { title: "Tags", key: "⌃⌥⌘7" },
+      ],
+    },
+  },
+};
+
 export const stills = {
+  reveal: {
+    label: "Finder’s View menu is open in the Mac’s menu bar, down to Sort By › Date Modified, which is highlighted.",
+    host: { ...finder(1), x: 60, y: 110 },
+    menuBar: revealed,
+    crop: { x: 0, y: 0, width: 630 },
+    fade: 74,
+  },
   "context-menu": {
     label: "Three files are selected in Finder, and its whole menu bar is open as a context menu at the pointer, showing the File menu.",
     host: finder(3),
