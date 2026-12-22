@@ -3,6 +3,7 @@
 .review {
   block-size: 100%;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   gap: var(--size-4);
   padding: var(--card-pad);
@@ -32,10 +33,18 @@
 }
 
 .review__cite {
-  display: inline-flex;
+  display: flex;
   gap: var(--size-2);
   align-items: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
   font-size: var(--type-sm);
+}
+
+.review__source {
+  display: flex;
+  min-inline-size: 0;
+  white-space: nowrap;
 }
 
 .review__cite,
@@ -55,11 +64,12 @@
 
 /* Raised like a superscript, right after the last word */
 .review__external {
-  display: inline;
+  flex: none;
+  align-self: flex-start;
   inline-size: 0.6em;
   block-size: 0.6em;
+  margin-block-start: 0.25em;
   margin-inline-start: 0.15em;
-  vertical-align: 0.55em;
   fill: none;
   stroke: currentColor;
   stroke-width: var(--icon-stroke-thin);
@@ -77,16 +87,21 @@
 }
 
 .review__reviewer {
+  flex: none;
   font-weight: var(--font-weight-6);
   color: var(--text-primary);
 }
 
 .review__reviewer::after {
   content: ", ";
+  white-space: pre;
   font-weight: normal;
 }
 
 .review__platform {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-style: normal;
 }
 
